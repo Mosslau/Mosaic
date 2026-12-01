@@ -1,62 +1,59 @@
 # Mosaic
 
-**通用数据平台 + AI 平台数据中心。**
+**智能电动车算法路线 + 工程系统 + 语言笔记，放在同一个仓库。**
 
-把三件事放进同一个仓库：**怎么造语言工具**、**人怎么走到那个位置**、**系统怎么真正跑起来**。
-
-## 三个部分
-
-| 部分 | 目录 | 内容 | 规模 | 状态 |
-|---|---|---|---|---|
-| ① 开发语言部分 | [`languages/`](languages/) | 学（多语言阶段式学习路线）/ 析（语言设计解剖）/ 合（Tenet 语言与编译器）；另有计算机经典书单 | 6 语言 × 126 阶段 | 已建成（正文 + 示例 + 文档站；Tenet 三后端 2405 项测试） |
-| ② 路线图部分 | [`roadmap/`](roadmap/) | [`ph01-路线图/`](roadmap/ph01-路线图/)（智能电动车算法三年路线与全景）+ [`ph02-AI能力/`](roadmap/ph02-AI能力/)（从个人 AI 能力到企业底座五篇） | 2 层 / 7 篇 | 文档完成 |
-| ③ 工程系统部分 | [`engineering/`](engineering/) | [`ai-platform.md`](engineering/ai-platform/ai-platform.md)（AI 平台，D0–D10）+ [`data-platform.md`](engineering/data-platform/data-platform.md)（通用数据平台，D0–D12）；每篇含设计与业务域诉求/增量 | 2 个平台 / 24 个阶段 | 只有设计：24 个阶段 0 个完成，实现代码不在本仓库 |
-
-## 这个仓库服务什么
-
-| 层 | 表面说法 | 实际功能 | 证据 |
-|---|---|---|---|
-| **表层** | 两个技术域的知识库 | 自我训练 + 能力证明 | 6 语言 × 126 阶段、2405 项编译器测试 |
-| **中层** | 工程系统建设 | 职业叙事与个体路线 | roadmap 两层：[路线图](roadmap/ph01-路线图/) / [AI 能力](roadmap/ph02-AI能力/)；平台设计在 [engineering](engineering/README.md)，职业路线在 [ph02-AI能力](roadmap/ph02-AI能力/) |
-| **深层** | 车联网与机器人数据域 | 组织内的话语权 | 从"通用平台"转向[真实业务域](engineering/data-platform/data-platform.md)（两篇的「下篇」） |
-
-## 朝哪个方向走
-
-| 阶段 | 动作 | 在做的事 |
-|---|---|---|
-| ① 广度 | 6 语言铺开 | 证明"我能学" |
-| ② 设计 | 2 个平台、D0–D12 共 24 个阶段、约 800 行设计 | 证明"我能设计" |
-| ③ 领域 | 车联网/机器人、三轴模型 | 证明"我懂业务" |
-
-方向很清晰：**从通用能力的证明，走向业务话语的构建**。重心从"知识"移到了"主张"。
-
-## 结构判断：不是拼图，是梯子
+## 仓库结构
 
 ```text
-roadmap（目标函数）        ← 成长路线与能力分级（人怎么走到这里）
-      ↑
-engineering（主线）     ← 两个平台设计 + 业务域增量，D1–D12 未开始
-      ↑
-languages                  ← 已建成，边际收益接近 0
+vehicle-data/ … projects/   Vehicle-AI-Path 的 9 个能力块（见下）
+engineering/                两个平台的设计与验收口径
+languages/                  6 门语言学习路线 + Tenet + 书单
+roadmap/                    ph01 车辆路线文档、ph02 能力系列
 ```
+
+## Vehicle-AI-Path
+
+智能电动车算法三年路线（36 个月 / 12 个季度）的工程化目录。目录不带序号，按依赖顺序排列；路线主文档见 [智能电动车算法技术成长路线.md](roadmap/ph01-路线图/智能电动车算法技术成长路线.md)，另有[技术全景](roadmap/ph01-路线图/智能电动车算法技术全景.md)与[路线图总览](roadmap/ph01-路线图/智能电动车算法成长路线图.png)。
+
+| 能力块 | 目录 | 主题 | 对应季度 |
+|---|---|---|---|
+| 车辆数据 | [vehicle-data/](vehicle-data/) | CAN、BMS、GPS、DTC、时序 | 第 1 季度 |
+| 数学基础 | [mathematics/](mathematics/) | 线性代数、统计、概率、优化 | 第 1 季度 |
+| 机器学习 | [machine-learning/](machine-learning/) | 回归、分类、聚类、异常检测 | 第 2 季度 |
+| 车辆算法 | [vehicle-algorithms/](vehicle-algorithms/) | 驾驶行为、能耗、电池、诊断、健康 | 第 3–4、7 季度 |
+| 深度学习 | [deep-learning/](deep-learning/) | PyTorch、CNN、LSTM、TCN、Transformer | 第 5–6 季度 |
+| 车辆 AI | [vehicle-ai/](vehicle-ai/) | 时序 AI、多模态、Agent、评估 | 第 6、8 季度 |
+| 嵌入式与端侧 AI | [embedded-ai/](embedded-ai/) | C++、Linux、ARM、ONNX、量化 | 第 9–10 季度 |
+| 汽车电子与架构 | [automotive/](automotive/) | CAN、AUTOSAR、ECU、整车架构 | 第 11 季度 |
+| 项目 | [projects/](projects/) | 能耗、诊断、电池、Agent、端侧 | 贯穿 |
+
+每个目录（含子目录）一篇 README，固定三节：**学什么 / 产出 / 验收**；跨能力块的项目统一放 [projects/](projects/)。
+
+## 其他部分
+
+| 部分 | 目录 | 内容 | 状态 |
+|---|---|---|---|
+| 开发语言 | [`languages/`](languages/) | 学（6 语言 × 126 阶段）/ 析（语言设计解剖）/ 合（Tenet + 3 编译器）+ 书单 | 已建成（Tenet 2405 项测试） |
+| 路线图 | [`roadmap/`](roadmap/) | ph01 车辆路线文档；ph02「从个人 AI 能力到企业底座」五篇 | 文档完成 |
+| 工程系统 | [`engineering/`](engineering/) | [AI 平台](engineering/ai-platform/ai-platform.md) D0–D10 + [数据平台](engineering/data-platform/data-platform.md) D0–D12 | 只有设计，0/24 |
+
+## 怎么用
+
+1. **走车辆算法**：读成长路线确定季度 → 进对应能力块 README → 综合项目放 `projects/`；
+2. **做工程**：读 `engineering/` 两篇（设计与验收口径，代码不在仓库）；
+3. **学语言**：从 `languages/` 的六条路线进入。
 
 ## 校验
 
-各域用自己的环境独立跑：
+| 域 | 命令 |
+|---|---|
+| Tenet 编译器 | `make test`（cpp、arm64）、`cargo test`（rs） |
+| 语言文档站 | `npm run build`（`languages/website`） |
 
-| 域 | 命令 | 工作目录 |
-|---|---|---|
-| Tenet 编译器 | `make test`（cpp、arm64）、`cargo test`（rs） | `languages/tenet/compiler-*` |
-| 语言文档站 | `npm run build` | `languages/website` |
+文档的断链与索引覆盖为人工检查；`engineering/` 目前只有设计，没有可跑代码。
 
-文档的断链与索引覆盖目前是人工检查；`engineering/` 目前只有设计文档，没有可跑的代码。
+## 约定
 
-## 边界
-
-`languages/` 承载**语义与教学**（"应该怎么做、为什么"），`engineering/` 承载**系统设计与验收口径**（"按什么建、什么算做到"），`roadmap/` 承载**人的路线**（"先学什么、走到哪"）。同一个概念在多处出现时，各自讲自己那一层——不重复造文档。
-
-**状态以各域 README / 设计文档为准；未实现的不按"已跑通"叙述。**
-
-## 为什么叫 Mosaic
-
-三块各自独立的图块拼成一张完整图景：语言、路线、工程。每块可以单独看，合起来才是全貌。
+- 目录不加 `01-` 之类序号，顺序靠依赖关系保证。
+- 每个目录一篇 README；没有可运行示例与指标的项目不算完成。
+- 状态以各目录 README 为准，未实现的不按「已跑通」叙述。
