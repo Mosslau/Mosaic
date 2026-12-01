@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | ① 开发语言部分 | [`languages/`](languages/) | 学（多语言阶段式学习路线）/ 析（语言设计解剖）/ 合（Tenet 语言与编译器）；另有计算机经典书单 | 6 语言 × 126 阶段 | 已建成（正文 + 示例 + 文档站；Tenet 三后端 2405 项测试） |
 | ② 路线图部分 | [`roadmap/`](roadmap/) | [`ph01-路线图/`](roadmap/ph01-路线图/)（智能电动车算法三年路线与全景）+ [`ph02-AI能力/`](roadmap/ph02-AI能力/)（从个人 AI 能力到企业底座五篇） | 2 层 / 7 篇 | 文档完成 |
-| ③ 工程系统部分 | [`10-engineering/`](10-engineering/) | [`ai-platform.md`](10-engineering/ai-platform.md)（AI 平台，D0–D10）+ [`data-platform.md`](10-engineering/data-platform.md)（通用数据平台，D0–D12）；每篇含设计、建设状态与业务域诉求/增量 | 2 个平台 / 24 个阶段 | 只有设计：24 个阶段 0 个完成，实现代码不在本仓库 |
+| ③ 工程系统部分 | [`10-engineering/`](10-engineering/) | [`ai-platform.md`](10-engineering/ai-platform.md)（AI 平台，D0–D10）+ [`data-platform.md`](10-engineering/data-platform.md)（通用数据平台，D0–D12）；每篇含设计与业务域诉求/增量 | 2 个平台 / 24 个阶段 | 只有设计：24 个阶段 0 个完成，实现代码不在本仓库 |
 
 ## 这个仓库服务什么
 
