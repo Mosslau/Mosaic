@@ -10,15 +10,15 @@
 |---|---|---|---|---|
 | ① 开发语言部分 | [`languages/`](languages/) | 学（多语言阶段式学习路线）/ 析（语言设计解剖）/ 合（Tenet 语言与编译器）；另有计算机经典书单 | 6 语言 × 126 阶段 | 已建成（正文 + 示例 + 文档站；Tenet 三后端 2405 项测试） |
 | ② 路线图部分 | [`roadmap/`](roadmap/) | [`ph01-路线图/`](roadmap/ph01-路线图/)（智能电动车算法三年路线与全景）+ [`ph02-AI能力/`](roadmap/ph02-AI能力/)（从个人 AI 能力到企业底座五篇） | 2 层 / 7 篇 | 文档完成 |
-| ③ 工程系统部分 | [`10-engineering/`](10-engineering/) | [`ai-platform.md`](10-engineering/ai-platform.md)（AI 平台，D0–D10）+ [`data-platform.md`](10-engineering/data-platform.md)（通用数据平台，D0–D12）；每篇含设计与业务域诉求/增量 | 2 个平台 / 24 个阶段 | 只有设计：24 个阶段 0 个完成，实现代码不在本仓库 |
+| ③ 工程系统部分 | [`engineering/`](engineering/) | [`ai-platform.md`](engineering/ai-platform/ai-platform.md)（AI 平台，D0–D10）+ [`data-platform.md`](engineering/data-platform/data-platform.md)（通用数据平台，D0–D12）；每篇含设计与业务域诉求/增量 | 2 个平台 / 24 个阶段 | 只有设计：24 个阶段 0 个完成，实现代码不在本仓库 |
 
 ## 这个仓库服务什么
 
 | 层 | 表面说法 | 实际功能 | 证据 |
 |---|---|---|---|
 | **表层** | 两个技术域的知识库 | 自我训练 + 能力证明 | 6 语言 × 126 阶段、2405 项编译器测试 |
-| **中层** | 工程系统建设 | 职业叙事与个体路线 | roadmap 两层：[路线图](roadmap/ph01-路线图/) / [AI 能力](roadmap/ph02-AI能力/)；平台设计在 [10-engineering](10-engineering/README.md)，职业路线在 [ph02-AI能力](roadmap/ph02-AI能力/) |
-| **深层** | 车联网与机器人数据域 | 组织内的话语权 | 从"通用平台"转向[真实业务域](10-engineering/data-platform.md)（两篇的「下篇」） |
+| **中层** | 工程系统建设 | 职业叙事与个体路线 | roadmap 两层：[路线图](roadmap/ph01-路线图/) / [AI 能力](roadmap/ph02-AI能力/)；平台设计在 [engineering](engineering/README.md)，职业路线在 [ph02-AI能力](roadmap/ph02-AI能力/) |
+| **深层** | 车联网与机器人数据域 | 组织内的话语权 | 从"通用平台"转向[真实业务域](engineering/data-platform/data-platform.md)（两篇的「下篇」） |
 
 ## 朝哪个方向走
 
@@ -35,7 +35,7 @@
 ```text
 roadmap（目标函数）        ← 成长路线与能力分级（人怎么走到这里）
       ↑
-10-engineering（主线）     ← 两个平台设计 + 业务域增量，D1–D12 未开始
+engineering（主线）     ← 两个平台设计 + 业务域增量，D1–D12 未开始
       ↑
 languages                  ← 已建成，边际收益接近 0
 ```
@@ -49,11 +49,11 @@ languages                  ← 已建成，边际收益接近 0
 | Tenet 编译器 | `make test`（cpp、arm64）、`cargo test`（rs） | `languages/tenet/compiler-*` |
 | 语言文档站 | `npm run build` | `languages/website` |
 
-文档的断链与索引覆盖目前是人工检查；`10-engineering/` 目前只有设计文档，没有可跑的代码。
+文档的断链与索引覆盖目前是人工检查；`engineering/` 目前只有设计文档，没有可跑的代码。
 
 ## 边界
 
-`languages/` 承载**语义与教学**（"应该怎么做、为什么"），`10-engineering/` 承载**系统设计与验收口径**（"按什么建、什么算做到"），`roadmap/` 承载**人的路线**（"先学什么、走到哪"）。同一个概念在多处出现时，各自讲自己那一层——不重复造文档。
+`languages/` 承载**语义与教学**（"应该怎么做、为什么"），`engineering/` 承载**系统设计与验收口径**（"按什么建、什么算做到"），`roadmap/` 承载**人的路线**（"先学什么、走到哪"）。同一个概念在多处出现时，各自讲自己那一层——不重复造文档。
 
 **状态以各域 README / 设计文档为准；未实现的不按"已跑通"叙述。**
 
