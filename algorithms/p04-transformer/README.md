@@ -148,7 +148,7 @@ uv run python p04-transformer/attention/demo.py
 - 当前 **8/8**，p04 全族完成；
 - 下一步：engineering 纵切（本族作为原理底座）；阶段质量轮已收口；
 - 每个算法完成后同步：本表状态、[`algorithms/README.md`](../README.md) 索引、根 README 计数；
-- 遗留项统一记在本文件"范围边界"和 `.dsh/memory/`。
+- 遗留项统一记在本文件"范围边界"。
 
 ## 10. 阶段横向对照（架构级）
 

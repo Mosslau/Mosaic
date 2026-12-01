@@ -212,7 +212,7 @@ uv run python p03-deep-learning/perceptron/demo.py
 
 - 当前 **11/11**（p03 全族完成）；下一步：engineering 纵切（本族作为 oracle）；
 - 每个算法完成后同步：本表状态、[`algorithms/README.md`](../README.md) 索引、根 README 计数；
-- 遗留项统一记在本文件"补强"表和 `.dsh/memory/`，不散落在各算法。
+- 遗留项统一记在本文件"补强"表，不散落在各算法。
 - **感知机遗留**：torch 版只验证“线性可分”一致性；XOR/重叠/项目仍用 sklearn；
   `TorchPerceptron` 输入校验比手写版少；`margin` 只在同一原始空间内可比。
 - **MLP 遗留**：dropout/L2 的反向没有有限差分测试；`TorchMLP` 早停不恢复最优权重；

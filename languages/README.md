@@ -40,12 +40,6 @@ ph<NN>-<slug>/
 cd languages/website && npm run build
 ```
 
-## 校验
-
-```bash
-python3 .dsh/skills/tenetlang-notes/scripts/validate.py --links
-```
-
 ## 写作规范
 
-`languages/studies/` 下所有文档受 `.dsh/skills/tenetlang-notes/` 管辖；`analysis/` 与 `tenet/` 不在其列。
+`languages/studies/` 下所有文档遵循同一套笔记规范（阶段划分、两篇式 README、可视化素材、练习与题解分离、迁移项目）；`analysis/` 与 `tenet/` 不在其列。

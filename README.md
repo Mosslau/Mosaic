@@ -42,14 +42,15 @@ languages + algorithms   ← 已封顶，边际收益接近 0
 
 ## 校验
 
-一条命令跑全部，各域使用自己的运行环境与 pytest 配置：
+各域用自己的环境独立跑：
 
-```bash
-./scripts/verify.sh  # 文档契约（语言/算法/路线图）+ 算法测试 + Agent 运行时
-./scripts/verify.sh --site   # 追加语言域文档站构建（需网络）
-```
+| 域 | 命令 | 工作目录 |
+|---|---|---|
+| 算法 | `uv run pytest` | `algorithms/` |
+| Tenet 编译器 | `make test`（cpp、arm64）、`cargo test`（rs） | `languages/tenet/compiler-*` |
+| Agent 运行时 | `./scripts/verify.sh` | `engineering/ai-platform/agent-platform/agent-service/python-agent-runtime/` |
 
-退出码：`0` 全部通过 / `1` 有域失败 / `2` 无失败但有域跳过（跳过的域不算通过）。
+文档的断链与索引覆盖目前是人工检查。
 
 ## 边界
 

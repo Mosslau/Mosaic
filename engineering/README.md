@@ -84,7 +84,6 @@
 - 跨平台背景文档：[`docs/`](docs/) —— 演进叙事、业务域需求（车联网/机器人）、领域技术增量；索引见 [docs/README.md](docs/README.md)
 - 跨平台契约：见本页「跨平台契约（数据 ↔ AI）」
 - 跨平台闭环：见本页「跨平台闭环（数据 ↔ AI ↔ 业务）」
-- 规范：[`engineering-docs`](../.dsh/skills/engineering-docs/)（四层文档模型；D 阶段落地后按需补 L4）
 
 ---
 
