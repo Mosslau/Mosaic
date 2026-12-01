@@ -14,7 +14,7 @@ Mosaic
 
 ## 车辆算法工程（根目录 9 个目录）
 
-按三年路线（36 个月 / 12 个季度）组织的工程目录，目录不带序号、按依赖顺序排列。路线主文档：[智能电动车算法技术成长路线.md](roadmap/ph01-路线图/智能电动车算法技术成长路线.md)，另有[技术全景](roadmap/ph01-路线图/智能电动车算法技术全景.md)与[路线图总览](roadmap/ph01-路线图/智能电动车算法成长路线图.png)。
+按三年路线（36 个月 / 12 个季度）组织的工程目录。路线主文档：[智能电动车算法技术成长路线.md](roadmap/ph01-路线图/智能电动车算法技术成长路线.md)，另有[技术全景](roadmap/ph01-路线图/智能电动车算法技术全景.md)与[路线图总览](roadmap/ph01-路线图/智能电动车算法成长路线图.png)。
 
 | 能力块 | 目录 | 主题 | 对应季度 |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Mosaic
 
 ## 平台工程（[`engineering/`](engineering/)）
 
-两篇长文，各自「设计 + 验收」：[AI 平台](engineering/ai-platform/ai-platform.md)（D0–D10，11 段）与[数据平台](engineering/data-platform/data-platform.md)（D0–D12，13 段）。当前只有设计，24 个阶段 0 个完成，实现代码不在仓库。
+两篇长文，各自「设计 + 验收」：[AI 平台](engineering/ai-platform/ai-platform.md)（D0–D10，11 段）与[数据平台](engineering/data-platform/data-platform.md)（D0–D12，13 段）。当前只有设计，24 个阶段 0 个完成。
 
 ## 语言学习（[`languages/`](languages/)）
 
@@ -42,10 +42,3 @@ Mosaic
 
 - [`ph01-路线图/`](roadmap/ph01-路线图/)：车辆算法三年成长路线、技术全景、路线图总览；
 - [`ph02-AI能力/`](roadmap/ph02-AI能力/)：「从个人 AI 能力到企业底座」五篇（个人 → FDE → 企业 → 数据底座 → 一人公司）。
-
-## 怎么用
-
-1. **走车辆算法**：读成长路线确定季度 → 进对应能力块 README → 综合项目放 `projects/`；
-2. **做平台**：读 `engineering/` 两篇的设计与验收口径；
-3. **学语言**：从 `languages/` 的六条路线进入。
-
