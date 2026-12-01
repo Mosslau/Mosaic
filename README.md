@@ -49,17 +49,3 @@ Mosaic
 2. **做平台**：读 `engineering/` 两篇的设计与验收口径；
 3. **学语言**：从 `languages/` 的六条路线进入。
 
-## 校验
-
-| 域 | 命令 |
-|---|---|
-| Tenet 编译器 | `make test`（cpp、arm64）、`cargo test`（rs） |
-| 语言文档站 | `npm run build`（`languages/website`） |
-
-文档的断链与索引覆盖为人工检查；`engineering/` 目前只有设计，没有可跑代码。
-
-## 约定
-
-- 目录不加 `01-` 之类序号，顺序靠依赖关系保证。
-- 每个目录一篇 README；没有可运行示例与指标的项目不算完成。
-- 状态以各目录 README 为准，未实现的不按「已跑通」叙述。
