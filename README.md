@@ -10,14 +10,14 @@
 |---|---|---|---|---|
 | ① 开发语言部分 | [`languages/`](languages/) | 学（多语言阶段式学习路线）/ 析（语言设计解剖）/ 合（Tenet 语言与编译器）；另有计算机经典书单 | 6 语言 × 126 阶段 | 已建成（正文 + 示例 + 文档站；Tenet 三后端 2405 项测试） |
 | ② 工程系统部分 | [`engineering/`](engineering/) | [`ai-platform.md`](engineering/ai-platform.md)（AI 平台，D0–D10 共 11 阶段）+ [`data-platform.md`](engineering/data-platform.md)（通用数据平台，D0–D12 共 13 阶段）；每篇含平台设计、建设状态、职业路线与业务域附录 | 2 个平台 / 24 个阶段 | 只有设计与职业路线：24 个阶段 0 个完成，实现代码不在本仓库 |
-| ③ 路线图部分 | [`roadmap/`](roadmap/) | [`01-路线图/`](roadmap/01-路线图/)（智能电动车算法三年路线与全景）+ [`02-AI能力/`](roadmap/02-AI能力/)（从个人 AI 能力到企业底座五篇） | 2 层 / 7 篇 | 文档完成 |
+| ③ 路线图部分 | [`roadmap/`](roadmap/) | [`ph01-路线图/`](roadmap/ph01-路线图/)（智能电动车算法三年路线与全景）+ [`ph02-AI能力/`](roadmap/ph02-AI能力/)（从个人 AI 能力到企业底座五篇） | 2 层 / 7 篇 | 文档完成 |
 
 ## 这个仓库服务什么
 
 | 层 | 表面说法 | 实际功能 | 证据 |
 |---|---|---|---|
 | **表层** | 两个技术域的知识库 | 自我训练 + 能力证明 | 6 语言 × 126 阶段、2405 项编译器测试 |
-| **中层** | 工程系统建设 | 职业叙事与个体路线 | roadmap 两层：[路线图](roadmap/01-路线图/) / [AI 能力](roadmap/02-AI能力/)；平台方向与职业路线在 [AI 平台](engineering/ai-platform.md) 与 [数据平台](engineering/data-platform.md) 的下篇；入口见 [roadmap/README.md](roadmap/README.md) |
+| **中层** | 工程系统建设 | 职业叙事与个体路线 | roadmap 两层：[路线图](roadmap/ph01-路线图/) / [AI 能力](roadmap/ph02-AI能力/)；平台方向与职业路线在 [AI 平台](engineering/ai-platform.md) 与 [数据平台](engineering/data-platform.md) 的下篇；入口见 [roadmap/README.md](roadmap/README.md) |
 | **深层** | 车联网与机器人数据域 | 组织内的话语权 | 从"通用平台"转向[真实业务域](engineering/data-platform.md) |
 
 ## 朝哪个方向走
