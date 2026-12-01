@@ -58,7 +58,7 @@ Go 版本、工具链阶段的目标是（引用 Roadmap）：**理解 Go 版本
 
 > 先给一个本阶段的结论：**生产项目应把 go.mod 的 go 行定在"语言功能够用"的最低版本（见 3.6），并用 CI 锁一个受支持的 minor**；跟不跟最新 minor 是团队节奏，但停在已 EOL 的线 = 没有安全修复。
 
-**如何读一份 Go release notes**（升级决策的依据，官方 [go.dev/doc/go1.N](https://golang.google.cn/doc/go1.N) 按此结构组织）：① **语言变化**——决定 go 行是否要抬（3.6 的 range-over-int 就是 Go 1.22 的语言变化）；② **标准库**——行为变化（可能触发 4.2 的 GODEBUG 开关）与新增 API；③ **工具链**——`go` 子命令行为变化；④ **runtime**——GC/调度/内存相关。升级纪律：**同 minor 内升补丁只看安全公告**（补丁只修不增，3.1），**跨 minor 升级必读这四段**再决定"go 行抬不抬、行为有没有变"。
+**如何读一份 Go release notes**（升级决策的依据，官方 [Go release notes](https://go.dev/doc/devel/release) 按此结构组织）：① **语言变化**——决定 go 行是否要抬（3.6 的 range-over-int 就是 Go 1.22 的语言变化）；② **标准库**——行为变化（可能触发 4.2 的 GODEBUG 开关）与新增 API；③ **工具链**——`go` 子命令行为变化；④ **runtime**——GC/调度/内存相关。升级纪律：**同 minor 内升补丁只看安全公告**（补丁只修不增，3.1），**跨 minor 升级必读这四段**再决定"go 行抬不抬、行为有没有变"。
 
 ### 3.2 go env：环境变量与四类路径
 
