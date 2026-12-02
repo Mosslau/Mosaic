@@ -51,9 +51,9 @@ engineering/
 
 | 路线目标 | 原文 | 拆成 |
 |---|---|---|
-| 第一年 | 车辆数据**+算法**平台（第 24 行） | 数据平台 + 模型平台 |
-| 第二年 | **Vehicle AI Platform**（第 30 行） | 模型平台（训练/微调/评估）+ 应用平台（RAG/Agent） |
-| 第三年 | **Vehicle Edge AI / Vehicle AI System**（第 36 行） | 部署平台 + 协同平台 |
+| 第一年 | 车辆数据+算法平台（第 24 行） | 数据平台 + 模型平台 |
+| 第二年 | Vehicle AI Platform（第 30 行） | 模型平台（训练/微调/评估）+ 应用平台（RAG/Agent） |
+| 第三年 | Vehicle Edge AI / Vehicle AI System（第 36 行） | 部署平台 + 协同平台 |
 | 全周期 | 工程方向：可训练、可部署、可监控、可迭代（第 12 行） | 公共规范 |
 | 全周期（展示） | 无单独条目 | 统一门户（微前端 + SSO） |
 
@@ -88,8 +88,8 @@ engineering/
 
 ## SSO 一览
 
-- **IdP**（OIDC，默认 Keycloak）在[公共规范 C3](common/README.md)：realm `mosaic`、6 个客户端（portal + 5 个平台）、角色、服务账号、设备证书、审计；
-- **接入**在[门户 P1](platforms/portal-platform/README.md)：登录/回调/会话/登出/401 由门户 BFF 统一处理，**token 不进浏览器**；
+- IdP（OIDC，默认 Keycloak）在[公共规范 C3](common/README.md)：realm `mosaic`、6 个客户端（portal + 5 个平台）、角色、服务账号、设备证书、审计；
+- 接入在[门户 P1](platforms/portal-platform/README.md)：登录/回调/会话/登出/401 由门户 BFF 统一处理，token 不进浏览器；
 - 一次登录：门户登录后，点任一子应用不再要密码；
 - 每个平台仍有自己的 `viewer / operator / admin`，API 侧二次校验；
 - 车端设备用 mTLS 证书，不走 SSO。
