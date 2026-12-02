@@ -7,7 +7,7 @@
 ```text
 Mosaic
 ├── vehicle-data/ … projects/    车辆算法工程：9 个领域目录
-├── engineering/                 平台工程：AI 平台 + 数据平台
+├── engineering/                 平台工程：6 平台 + 1 份规范
 ├── languages/                   语言学习：6 门语言 + Tenet + 书单
 └── roadmap/                     路线文档：ph01 车辆路线、ph02 能力系列
 ```
@@ -32,7 +32,7 @@ Mosaic
 
 ## 平台工程（[`engineering/`](engineering/)）
 
-两篇长文，各自「设计 + 验收」：[AI 平台](engineering/ai-platform/ai-platform.md)（D0–D10，11 段）与[数据平台](engineering/data-platform/data-platform.md)（D0–D12，13 段）。当前只有设计，24 个阶段 0 个完成。
+按 ph01 路线组织成 **6 个平台 + 1 份公共规范**：[统一门户](engineering/platforms/portal-platform/README.md)（接入，P0–P3）、[4 个业务平台](engineering/platforms/)（数据 V0–V3 / 模型 M0–M4 / 应用 A0–A3 / 部署 E0–E3）、[云边协同平台](engineering/platforms/vehicle-system-platform/README.md)（集成，S0–S1）、[公共规范](engineering/common/README.md)（C0–C3，含 IdP）。共 27 个阶段，当前只有设计，0 个完成。
 
 ## 语言学习（[`languages/`](languages/)）
 

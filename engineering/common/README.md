@@ -1,0 +1,125 @@
+# 公共规范（Platform Common）
+
+> 规范 Common · **不是平台**，是 6 个平台共用的规范与参考实现 · 状态 **⬜ 0/4**（设计，无实现）
+> 总图：[engineering](../README.md) ｜ 使用者：[门户](../platforms/portal-platform/README.md)、[数据](../platforms/vehicle-data-platform/README.md)、[模型](../platforms/vehicle-model-platform/README.md)、[应用](../platforms/vehicle-application-platform/README.md)、[部署](../platforms/vehicle-edge-platform/README.md)、[协同](../platforms/vehicle-system-platform/README.md)
+
+## 1. 一句话与边界
+
+一句话：让 6 个平台**用同一条命令起来、同一套契约对话、同一条 trace 排查、同一套身份配置认证**。
+
+| 做 | 不做 |
+|---|---|
+| 环境与起停（C0） | 任何业务能力 |
+| 契约与命名（C1） | 浏览器登录页、菜单、会话（在[门户 P1](../platforms/portal-platform/README.md)） |
+| 可观测与 CI（C2） | 业务指标看板 |
+| 身份基础设施（C3）：IdP、客户端、角色、服务账号、设备证书、审计 | 代替平台做权限判定 |
+
+## 2. 为什么是「规范」而不是平台
+
+它不作为独立业务服务部署，只提供三样东西：**规范**（schema、角色、trace 格式）、**脚本**（compose、CI）、**配置**（Keycloak realm 与客户端）。6 个平台各自实现适配层，但 schema、角色、环境只有一份，避免 6 份副本漂移。
+
+## 3. 段与验收
+
+| 段 | 能力 | 验收 | 状态 |
+|---|---|---|---|
+| **C0** 环境与起停 | compose 一键起 IdP、Postgres、MinIO、portal 与 5 个服务；健康检查；一键清理；种子数据可重建 | C0-1 一条命令起全部且健康检查全绿 · C0-2 一键清理后能重建 · C0-3 密钥/环境变量不入库 | ⬜ |
+| **C1** 契约与命名 | 8 个 `Ref` 的 schema、版本规则、命名规则；CI 校验 | C1-1 schema 冻结 · C1-2 兼容规则可判定（新增字段不破坏） · C1-3 CI 跑通契约校验 | ⬜ |
+| **C2** 可观测与 CI | 日志/指标/trace 统一；构建与测试流水线 | C2-1 `trace_id` 贯穿 portal → 平台 → 平台 · C2-2 日志/指标看板可用 · C2-3 CI 跑通单测与契约检查 | ⬜ |
+| **C3** 身份基础设施 | Keycloak realm、6 个客户端、角色模型、服务账号、设备证书、审计 | C3-1…C3-6（见 4.6） | ⬜ |
+
+## 4. 身份基础设施（C3）
+
+### 4.1 选型与 realm
+
+- **IdP**：Keycloak（OIDC / OAuth2），realm `mosaic`；备选 Dex / Authentik，**契约不变**，只换实现。
+- **本地端口**：auth `8080`、portal `8081`、数据 `8082`、模型 `8083`、应用 `8084`、部署 `8085`、协同 `8086`；生产按子域配置 `redirect_uri` 白名单。
+- **token 策略**：access 15 分钟、refresh 8 小时滑动；签名算法与密钥轮换由 IdP 管理。
+
+### 4.2 客户端与角色
+
+| client_id | 平台 | redirect_uri | 角色 | 受保护资源 |
+|---|---|---|---|---|
+| `portal` | 统一门户 | `/auth/callback` | —（只读入口） | 平台入口、菜单 |
+| `vdp` | 车辆数据平台 | `/auth/callback` | `data-viewer` / `data-operator` / `data-admin` | 数据集、特征、管理接口 |
+| `vmp` | 车辆模型平台 | `/auth/callback` | `model-viewer` / `model-trainer` / `model-admin` | 训练、评估、仓库、推理 |
+| `vap` | 车辆 AI 应用平台 | `/auth/callback` | `app-user` / `app-operator` / `app-admin` | 问答、Agent、审计 |
+| `vep` | 车端部署平台 | `/auth/callback` | `edge-operator` / `edge-admin` | 转换、包、指标、下发申请 |
+| `vsys` | 云边协同平台 | `/auth/callback` | `sys-operator` / `sys-admin` | 下发、账本、演练 |
+
+角色规则：`viewer` 只读；`operator` 可执行本平台的写操作；`admin` 管配置与权限。**管理接口只认 admin**，其余角色返回 403，匿名返回 401。
+
+### 4.3 服务账号
+
+| 账号 | 调用方 | 被调方 | scope |
+|---|---|---|---|
+| `svc-vmp` | 模型平台 | 数据平台 | `dataset:read`、`feature:read` |
+| `svc-vap` | 应用平台 | 模型平台 | `model:predict` |
+| `svc-vep` | 部署平台 | 模型平台 | `model:read` |
+| `svc-vsys` | 协同平台 | 部署平台、模型平台 | `package:read`、`deploy:write`、`model:read` |
+
+用 client credentials，密钥轮换；需要用户上下文的审计场景再做 token exchange（RFC 8693），MVP 不做。
+
+### 4.4 设备身份
+
+车端设备**不走 SSO**：注册时发设备证书 + 一次性注册码，之后 mTLS；`device_id` 写入 `TelemetryRef`；证书可吊销。下发包必须签名，设备验签后才安装。
+
+### 4.5 审计与安全基线
+
+- **审计**：IdP 事件（登录/登出/失败/令牌刷新/管理操作）+ 平台访问日志；统一字段 `who(sub)`、`when`、`platform`、`action`、`resource`、`result`、`trace_id`。
+- **基线**：PKCE S256、`state`/`nonce`、HttpOnly + SameSite=Lax + Secure、CSRF token、CORS 白名单、token 不落浏览器存储、生产强制 HTTPS、登录限流与锁定、最小权限、密钥不入库。
+
+### 4.6 验收（IdP 侧）
+
+| 编号 | 验收 |
+|---|---|
+| C3-1 | realm `mosaic` 下 6 个客户端注册齐全，`redirect_uri` 白名单按环境配置 |
+| C3-2 | 5 个业务平台的三档角色可用，token 带 `roles` claim |
+| C3-3 | 4 个服务账号能换取限定 scope 的 token，越权 scope 被拒 |
+| C3-4 | 设备证书注册与吊销可演练，mTLS 握手成功 |
+| C3-5 | 登录、登出、失败、越权事件进审计，字段齐全 |
+| C3-6 | token 生命周期（15 分钟 / 8 小时）与密钥轮换可配置并生效 |
+
+> 浏览器登录流、会话、token 注入、登出广播与 401 回跳在[门户 P1](../platforms/portal-platform/README.md)；本段只提供 IdP 与配置。
+
+## 5. 契约（C1）
+
+平台之间只认这 8 个 `Ref`；字段名 snake_case，版本 semver，新增字段升 minor、破坏性变更升 major，保留一个 minor 兼容窗口。
+
+| 契约 | 生产方 | 消费方 | 关键字段 |
+|---|---|---|---|
+| `DatasetRef` | 数据平台 | 模型平台、应用平台 | `dataset_id`、`version`、`schema_hash`、`rows`、`time_range`、`source`、`snapshot_hash`、`owner`、`license` |
+| `FeatureRef` | 数据平台 | 模型平台 | `feature_set_id`、`version`、`definition_hash`、`dataset_refs[]`、`owner` |
+| `ModelRef` | 模型平台 | 应用平台、部署平台、协同平台 | `model_id`、`version`、`task`、`metrics`、`data_refs[]`、`code_ref`、`config_hash`、`stage`、`created_at` |
+| `EvalReport` | 模型平台 | 协同平台、项目验收 | `eval_id`、`model_ref`、`slices`（车辆/场景/时间）、`metrics`、`pass`、`dataset_refs[]`、`report_url` |
+| `AnswerRef` | 应用平台 | 用户、审计 | `answer_id`、`question`、`answer`、`evidence[]`、`model_refs[]`、`policy`、`confidence` |
+| `ModelPackage` | 部署平台 | 协同平台、车端 | `package_id`、`model_ref`、`format`、`quant`、`runtime`、`input_spec`、`output_spec`、`size_bytes`、`sha256`、`manifest` |
+| `DeployRef` | 协同平台 | 部署平台、模型平台 | `deploy_id`、`package_id`、`targets[]`、`version`、`status`、`rollout`、`rollback_to`、`deployed_at` |
+| `TelemetryRef` | 车端 / 协同平台 | 数据平台、模型平台 | `telemetry_id`、`device_id`、`package_id`、`window`、`metrics`、`anomalies[]`、`trace_id` |
+
+## 6. 各平台适配清单
+
+规范定一次，各平台自己实现适配层；这张表是「谁必须实现什么」的对账依据。
+
+| 平台 | 必须自己实现 | 依赖规范 |
+|---|---|---|
+| 统一门户 | OIDC 客户端、BFF 会话、token 注入、菜单过滤 | realm、client_id、角色、token 策略 |
+| 车辆数据平台 | token 中间件、`DatasetRef`/`FeatureRef` SDK、`/healthz`、OTel 导出 | 契约 schema、trace 格式 |
+| 车辆模型平台 | token 中间件、`ModelRef`/`EvalReport`、训练任务归属 | 同上 |
+| 车辆 AI 应用平台 | token 中间件、`AnswerRef`、审计字段 | 同上 |
+| 车端部署平台 | token 中间件、`ModelPackage`、设备 mTLS、包验签 | 同上 + 设备证书规则 |
+| 云边协同平台 | token 中间件、`DeployRef`/`TelemetryRef`、双人审批 | 同上 |
+
+## 7. 环境与可观测（C0 / C2）
+
+- **C0**：docker compose 起 IdP、Postgres、MinIO、portal 与 5 个服务；每个服务 `/healthz`；`make up / down / clean / seed` 四个入口；密钥从 `.env.example` 复制，不入库。
+- **C2**：OpenTelemetry 统一 trace；Prometheus + Grafana 指标；Loki 日志；GitHub Actions 跑单测与契约校验；portal → 平台 → 平台的调用链必须能在 trace 里串起来。
+
+## 8. 状态
+
+| 项 | 值 |
+|---|---|
+| 段 | ⬜ 0/4 |
+| 代码 | 无 |
+| 最近完成 | — |
+
+> 下一步：先落 C0 + C3（realm/客户端/角色），门户 P1 才有东西可接。

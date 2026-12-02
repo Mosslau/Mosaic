@@ -1,78 +1,134 @@
-# engineering —— 工程系统
+# engineering —— 平台工程
 
-> Mosaic 第 ③ 部分的两个并列平台：[AI 平台](ai-platform/ai-platform.md)（模型与智能侧）与[数据平台](data-platform/data-platform.md)（数据供给侧）。两者都以「成熟开源集成 + 薄自研胶水」构建，按**能力域 D 阶段**推进：一个阶段建一个能力域，阶段结束必须有一条端到端证明。
+> **6 个可独立部署的平台**（1 接入 + 4 业务 + 1 集成）+ **1 份公共规范**；以 [ph01 路线](../roadmap/ph01-路线图/智能电动车算法技术成长路线.md) 为唯一主线，设计先行，实现从 0 开始。
+>
+> 状态：**0/27 段**（6 个平台 23 段 + 公共规范 4 段，全部未开工，无代码）。
 
-## 两个平台
+## 平台清单
 
-| 平台 | 定位 | 阶段 | 验收编号 | 完成度 | 篇幅 |
-|---|---|---|---|---|---|
-| [AI 平台](ai-platform/ai-platform.md) | 数据 + 算力 + 模型 + 应用共栈 | D0–D10（11 段） | `A0-1` … `A10-9` | 0/11 | 约 220 行 |
-| [数据平台](data-platform/data-platform.md) | 湖仓为真相源 + 控制面 + 语义层 | D0–D12（13 段） | `V0-1` … `V12-6` | 0/13 | 约 460 行 |
+| 类型 | 平台 | 做什么 | 承接域 | 承接季度 · 项目 | 段 | 状态 |
+|---|---|---|---|---|---|---|
+| **接入** | [统一门户](platforms/portal-platform/README.md) | 一个入口、一次登录 | —（展示层） | 全周期（无单独条目） | P0–P3 | ⬜ 0/4 |
+| **业务** | [车辆数据平台](platforms/vehicle-data-platform/README.md) | 数据怎么来 | [vehicle-data](../vehicle-data/README.md) | Q1·A、Q3·C、Q4·D、Q12·L | V0–V3 | ⬜ 0/4 |
+| **业务** | [车辆模型平台](platforms/vehicle-model-platform/README.md) | 模型怎么来 | [machine-learning](../machine-learning/README.md)、[deep-learning](../deep-learning/README.md)、[vehicle-algorithms](../vehicle-algorithms/README.md) | Q2·B、Q3·C、Q4·D、Q5·E、Q6·F、Q7·G、Q8·H 微调、Q10·J 评估 | M0–M4 | ⬜ 0/5 |
+| **业务** | [车辆 AI 应用平台](platforms/vehicle-application-platform/README.md) | 模型怎么用 | [vehicle-ai](../vehicle-ai/README.md) | Q8·H、Q12·L | A0–A3 | ⬜ 0/4 |
+| **业务** | [车端部署平台](platforms/vehicle-edge-platform/README.md) | 模型怎么上车 | [embedded-ai](../embedded-ai/README.md)、[automotive](../automotive/README.md) | Q9·I、Q10·J、Q11·K、Q12·L 车端 | E0–E3 | ⬜ 0/4 |
+| **集成** | [云边协同平台](platforms/vehicle-system-platform/README.md) | 云和端怎么对话 | [projects](../projects/README.md) | Q11·K 车云通信、Q12·L | S0–S1 | ⬜ 0/2 |
 
-## 当前状态
+> 6 个平台合计 23 段。只有「业务」那 4 个有业务能力；门户是接入平台，协同是集成平台；三者都是可独立构建、独立部署的应用。
 
-- **两个平台都只有设计，没有实现代码**：24 个 D 阶段全部未开始（0/24）。
+## 公共规范
 
-## 共享与分工
+[公共规范](common/README.md)（C0–C3，4 段）不是平台，也不作为业务服务部署：
 
-| 共享物 | 归属 | 使用方 |
-|---|---|---|
-| K8s 集群 | AI 平台（D6） | 两平台共用、队列分开 |
-| 对象存储（RustFS/云 S3·OSS）+ Iceberg 湖（含 Polaris REST Catalog） | 数据平台（D2/D3） | AI 平台 D4 |
-| Vault / 可观测 | AI 平台 D0/D8 | 两平台共用 |
-| 模型网关 / MCP / 沙箱 | AI 平台 D8 | 数据平台 D10 调用 |
-| 数据任务调度（DolphinScheduler） | 数据平台 D5 | — |
-| 模型/集成任务调度（Airflow） | AI 平台 D9 | — |
+| 提供 | 内容 |
+|---|---|
+| C0 环境与起停 | compose、健康检查、一键清理、种子数据 |
+| C1 契约与命名 | 8 个 `Ref` 的 schema、版本规则、命名规则 |
+| C2 可观测与 CI | 日志/指标/trace、构建与测试流水线 |
+| C3 身份基础设施 | Keycloak realm、6 个客户端、角色、服务账号、设备证书、审计 |
 
-## 跨平台契约（数据 ↔ AI）
+各平台自己实现「适配层」：token 校验、契约 SDK、健康检查、日志导出。规范只定义一次，平台各自适配，见[各平台适配清单](common/README.md)。
 
-| 契约 | 方向 | 关键字段 | 规则 |
-|---|---|---|---|
-| `EntityRef` | 数据 → AI | `entity_type`、`entity_id`、`version`、`source`、`policy` | 文档中的设备/合同/工单必须能挂到实体；无实体不编造 |
-| `MetricRef` | 数据 → AI | `metric_id`、`definition_version`、`snapshot`、`dimensions` | 指标必须引用已发布 `metric_def`；禁止 AI 自造口径 |
-| `EvidenceRef` | 双向 | `source_type`、`locator`、`snapshot`、`hash`、`policy` | 任何事实性结论必须带证据；证据可回到原表/原文/原片段 |
-| `Policy` | 共享 | `subject`、`resource`、`action`、`tenant`、`purpose` | 检索与回答都校验；默认拒绝，越权内容不返回 |
-
-**四条硬规则**：① 涉及结构化事实的 AI 回答至少带一个 `EntityRef` 或 `MetricRef`；② 事实性结论必须带 `EvidenceRef`，没有证据只能标「推测」；③ 检索、生成、建议动作都必须过 `Policy`；④ 两条线共用同一套评测（实体链接、口径、引用、越权）。
-
-## 跨平台闭环（数据 ↔ AI ↔ 业务）
-
-> 设计闭环、运行开环：两个平台能连成「数据 → 语义 → 知识 → 行动 → 反馈」，但业务动作/结果在平台外。
+## 分层
 
 ```text
-数据 D3 接入 → D2 湖 → D4 计算 → D6 本体/指标 → D9 服务
-                                              │ EntityRef / MetricRef
-AI D2 文档/多模态 → AI D3 知识引擎 → AI D5 推理 → AI D8 Agent
-                                              │
-                                  业务动作：工单/派单/调度   ← 外部系统
-                                              │
-数据 D6/D8 修正 ← AI D9 反馈 ← AI D10 飞轮 ← 业务结果
+engineering/
+├── README.md                              # 本文件：总图 + 范围边界
+├── platforms/
+│   ├── portal-platform/README.md          # 接入平台（P0–P3）
+│   ├── vehicle-data-platform/README.md    # 业务平台（V0–V3）
+│   ├── vehicle-model-platform/README.md   # 业务平台（M0–M4）
+│   ├── vehicle-application-platform/README.md # 业务平台（A0–A3）
+│   ├── vehicle-edge-platform/README.md    # 业务平台（E0–E3）
+│   └── vehicle-system-platform/README.md  # 集成平台（S0–S1）
+├── common/README.md                       # 公共规范（C0–C3，不是平台）
 ```
 
-| 段 | 主要落点 | 产物 |
+## 路线怎么落到平台
+
+> ph01 只写了 3 个平台名：第一年「车辆数据+算法平台」、第二年「Vehicle AI Platform」、第三年「Vehicle Edge AI / Vehicle AI System」。本目录按**工程职责**拆成 5 个业务/集成平台，另加接入平台与公共规范。
+
+| 路线目标 | 原文 | 拆成 |
 |---|---|---|
-| 数据进入 | 数据 D3/D2/D4 | 原始事件、湖表、DWD/DWS |
-| 语义 | 数据 D6/D7/D8 | 实体、关系、指标、血缘、权限 |
-| 服务 | 数据 D9 | API/BI、`EntityRef`/`MetricRef` |
-| 知识 | AI D2/D3 | 文档块、知识检索、实体链接、引用 |
-| 行动 | AI D5/D8 + 业务系统 | 诊断/建议、工单/派单/调度 |
-| 反馈 | AI D9/D10 → 数据 D6/D8 | 反馈日志、评测集、本体/指标修正 |
+| 第一年 | 车辆数据**+算法**平台（第 24 行） | 数据平台 + 模型平台 |
+| 第二年 | **Vehicle AI Platform**（第 30 行） | 模型平台（训练/微调/评估）+ 应用平台（RAG/Agent） |
+| 第三年 | **Vehicle Edge AI / Vehicle AI System**（第 36 行） | 部署平台 + 协同平台 |
+| 全周期 | 工程方向：可训练、可部署、可监控、可迭代（第 12 行） | 公共规范 |
+| 全周期（展示） | 无单独条目 | 统一门户（微前端 + SSO） |
 
-**三条硬连接**：
+逐条原句对照见各平台文档的「承接路线」节；门户与规范不承接具体季度，只负责把平台跑起来、连起来、呈现出来。
 
-① 数据 D6 `V6-5` + AI D3 `A3-5`–`A3-7` + `EntityRef`/`MetricRef`：业务语义到知识引擎；
-② AI D8 `A8-1`–`A8-3` + 业务系统：答案到动作；
-③ AI D9 `A9-5`/`A9-6` + D10 `A10-7`/`A10-8` + 数据 D6/D8：结果到下一轮。
+## 边界
+
+| 平台 | 做 | 不做 |
+|---|---|---|
+| 统一门户 | 微前端基座、登录、菜单、子应用注册表 | 业务逻辑、训练、推理、存储 |
+| 车辆数据平台 | 信号接入、时序湖、特征、数据集服务 | 训练、推理、知识、端侧 |
+| 车辆模型平台 | 实验、训练、评估、模型仓库、推理监控 | 数据接入、知识检索、端侧运行时 |
+| 车辆 AI 应用平台 | 知识接入、检索与引用、生成评测、Agent | 训练（调模型平台）、端侧 |
+| 车端部署平台 | 转换量化、端侧运行时、端侧指标、下发包 | 云端训练、湖仓 |
+| 云边协同平台 | 下发编排、数据回流、版本账本、联调演练 | 新的训练/推理/存储能力 |
+| 公共规范 | 环境、契约、可观测、IdP | 业务能力、登录页、菜单、平台权限判定 |
+
+## 契约
+
+平台之间只认 8 个 `Ref`，schema、版本规则由[公共规范 C1](common/README.md) 定死：
+
+| 契约 | 生产方 | 消费方 | 关键字段 |
+|---|---|---|---|
+| `DatasetRef` | 数据平台 | 模型平台、应用平台 | `dataset_id`、`version`、`schema_hash`、`snapshot_hash` |
+| `FeatureRef` | 数据平台 | 模型平台 | `feature_set_id`、`version`、`definition_hash` |
+| `ModelRef` | 模型平台 | 应用平台、部署平台、协同平台 | `model_id`、`version`、`metrics`、`data_refs` |
+| `EvalReport` | 模型平台 | 协同平台、项目验收 | `model_ref`、`slices`、`metrics`、`pass` |
+| `AnswerRef` | 应用平台 | 用户、审计 | `answer`、`evidence[]`、`model_refs[]`、`policy` |
+| `ModelPackage` | 部署平台 | 协同平台、车端 | `package_id`、`format`、`quant`、`sha256`、`manifest` |
+| `DeployRef` | 协同平台 | 部署平台、模型平台 | `deploy_id`、`package_id`、`targets[]`、`rollback_to` |
+| `TelemetryRef` | 车端 / 协同平台 | 数据平台、模型平台 | `device_id`、`package_id`、`window`、`metrics[]` |
+
+## SSO 一览
+
+- **IdP**（OIDC，默认 Keycloak）在[公共规范 C3](common/README.md)：realm `mosaic`、6 个客户端（portal + 5 个平台）、角色、服务账号、设备证书、审计；
+- **接入**在[门户 P1](platforms/portal-platform/README.md)：登录/回调/会话/登出/401 由门户 BFF 统一处理，**token 不进浏览器**；
+- 一次登录：门户登录后，点任一子应用不再要密码；
+- 每个平台仍有自己的 `viewer / operator / admin`，API 侧二次校验；
+- 车端设备用 mTLS 证书，不走 SSO。
+
+## 范围边界（不做什么）
+
+以下企业能力**不建**，只登记；只有 ph01 某个季度/项目明确需要、且能写成一条验收时，才升格进对应平台的段表。
+
+| 能力 | 为什么不在 ph01 | 何时考虑 |
+|---|---|---|
+| 多租户 / 多区域 | 个人三年路线，单用户 | 对外提供服务时 |
+| 保修反欺诈 / 合同 / 门店 | 项目 A–L 没有这些交付物 | 企业车联网项目 |
+| NL→MQL | 没有 BI / 自助分析需求 | 有指标查询入口时 |
+| 13 个主数据域 | 只需车辆/电池/故障码/工单 | 企业主数据治理 |
+| R155 / R156 合规 | 个人路线不涉及量产认证 | 量产/出海合规 |
+| HA/DR、FinOps | 单机、单用户 | 生产化、成本核算 |
+| 语义本体 | 只需指标与实体，不需要本体推理 | 企业知识图谱 |
+| Flink / Spark 流批 | 项目 A/C/D 离线批处理足够 | 实时数据量上来 |
+| 企业知识引擎（合同/会议） | 项目 H 只需 DTC/维修知识 | 企业文档场景 |
 
 ## 文档纪律
 
-- **主语判据**：平台 / 系统 / 业务域 → 本目录；人 / 岗位 / 成长路线 → `roadmap/`。
-- **单一权威**：架构、选型、D 阶段与验收只在平台长文里写一次；索引页只维护状态与导航。
-- **状态纪律**：⬜ 未开始 / 🚧 进行中 / ✅ 已完成（必须带日期与实测证据）；未实现的不按「已跑通」叙述。
+- **主语判据**：平台 / 规范 / 业务域 → 本目录；人 / 岗位 / 成长路线 → [`roadmap/`](../roadmap/)；领域知识与练习 → 9 个域目录。
+- **单一权威**：每个平台的架构、段与验收只在它自己的文档里写一次；本 README 只维护清单、边界、契约与范围。
+- **状态纪律**：⬜ 未开始 / 🚧 进行中 / ✅ 已完成（必须带日期与实测证据）；未实现的绝不按「已跑通」叙述。
+- **企业能力隔离**：多租户、合规、工单、主数据等只进本文「范围边界」，不计入 ph01 完成度。
 
 ## 相关目录
 
 | 目录 | 内容 |
 |---|---|
-| [roadmap/ph02-AI能力/](../roadmap/ph02-AI能力/) | 个人能力 → FDE → 企业 → 数据底座 → 一人公司五篇；平台方向的职业路线 |
-| [roadmap/ph01-路线图/](../roadmap/ph01-路线图/) | 智能电动车算法三年路线与全景（本目录两篇「下篇」服务的项目来源） |
+| [roadmap/ph01-路线图/](../roadmap/ph01-路线图/) | 智能电动车算法三年路线与全景；本目录的唯一主线 |
+| [projects/](../projects/README.md) | 项目 A–L 的验收物，各平台的最终落点 |
+
+## 状态
+
+| 项 | 值 |
+|---|---|
+| 平台 | 6 个（接入 1 + 业务 4 + 集成 1） |
+| 段 | 0/27（P4 + V4 + M5 + A4 + E4 + S2 + C4） |
+| 代码 | 无 |
+| 最近完成 | — |
