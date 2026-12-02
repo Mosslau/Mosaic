@@ -195,7 +195,7 @@ engineering/
 | 目录 | 内容 |
 |---|---|
 | [roadmap/ph01-路线图/](../roadmap/ph01-路线图/) | 智能电动车算法三年路线与全景；本目录的唯一主线 |
-| [projects/](../projects/README.md) | 项目 A–L 的验收物，各平台的最终落点 |
+| [projects/](../projects/README.md) | 项目 A–L 的验收物，各平台的最终落点（L 为跨平台集成，验收见[协同平台 S1](platforms/vehicle-system-platform/README.md)） |
 
 ## 状态
 

@@ -1,6 +1,6 @@
 # vehicle-diagnostics —— 车辆故障诊断项目
 
-> 所属：[projects](../README.md) ｜ 路线：[贯穿 36 个月：项目 A–L](../../roadmap/ph01-路线图/智能电动车算法技术成长路线.md)
+> 所属：[projects](../README.md) ｜ 路线：[第 4 季度 · 项目 D](../../roadmap/ph01-路线图/智能电动车算法技术成长路线.md)
 
 ## 学什么
 
