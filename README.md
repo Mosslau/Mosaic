@@ -43,11 +43,3 @@ Lattice
 
 [`ph01-路线图/`](roadmap/ph01-路线图/)：车辆算法三年成长路线、技术全景、路线图总览；与[`ph02-AI能力/`](roadmap/ph02-AI能力/)：「从个人 AI 能力到企业底座」五篇（个人 → FDE → 企业 → 数据底座 → 一人公司）。
 
-## 仓库校验
-
-```bash
-python3 scripts/check-proto-rawdesc.py
-```
-
-逐个解析 `*.pb.go` 内嵌的 protobuf 描述符，验证三件事：长度前缀自洽、`go_package` 与同目录 `.proto` 一致、`go_package` 导入路径与模块布局一致。这类损坏编译时发现不了，只在运行期 `init` 解析描述符时 panic——改过 `.proto` 或批量改过模块路径后跑一遍。
-
