@@ -139,7 +139,7 @@ const sidebar = {
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'Mosaic · 语言域',
+  title: 'Lattice · 语言域',
   description: '万语归宗——六门语言的学习笔记、设计分析与 Tenet 语言实现',
   srcDir: 'docs',
   cleanUrls: true,
@@ -193,7 +193,7 @@ export default defineConfig({
     sidebar,
     // 仓库入口。默认会排在亮暗切换之后，样式里用 order 把它提到「语言域总览」正后方。
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/Mosslau/Mosaic', ariaLabel: 'GitHub 仓库' },
+      { icon: 'github', link: 'https://github.com/Mosslau/lattice', ariaLabel: 'GitHub 仓库' },
     ],
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一节', next: '下一节' },

@@ -1,7 +1,7 @@
 # vehicle-algorithms —— 车辆领域算法
 
 > 把通用算法落到车辆问题上：驾驶行为、能耗、电池、诊断与健康。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

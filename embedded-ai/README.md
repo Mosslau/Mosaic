@@ -1,7 +1,7 @@
 # embedded-ai —— 嵌入式与端侧 AI
 
 > 让模型离开 Notebook，在车端设备上稳定跑起来。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

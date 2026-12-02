@@ -1,7 +1,7 @@
 # vehicle-ai —— 车辆 AI
 
 > 从单个模型升级为车辆 AI 应用：时序 AI、多模态、Agent 与评估。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

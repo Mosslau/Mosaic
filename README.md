@@ -1,11 +1,11 @@
-# Mosaic
+# Lattice
 
 **一个仓库，四块内容：车辆算法工程、平台工程、语言学习、路线文档。**
 
 ## 仓库结构
 
 ```text
-Mosaic
+Lattice
 ├── vehicle-data/ … projects/    车辆算法工程：9 个领域目录
 ├── engineering/                 平台工程：6 平台 + 1 份规范
 ├── languages/                   语言学习：6 门语言 + Tenet + 书单

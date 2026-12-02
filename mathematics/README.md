@@ -1,7 +1,7 @@
 # mathematics —— 数学基础
 
 > 线性代数、概率统计与最优化——看懂算法推导、判断模型是否成立的前提。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

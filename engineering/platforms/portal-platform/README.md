@@ -89,7 +89,7 @@ export async function unmount(props) {}
 | `onLogout()` | 触发统一登出 |
 | `onToast(msg)` | 统一提示 |
 
-**事件**（子应用 → 壳）：`mosaic:navigate`、`mosaic:logout`、`mosaic:toast`、`mosaic:session-expired`；全部走 `window` 自定义事件，命名空间固定，禁止共享全局 store。
+**事件**（子应用 → 壳）：`lattice:navigate`、`lattice:logout`、`lattice:toast`、`lattice:session-expired`；全部走 `window` 自定义事件，命名空间固定，禁止共享全局 store。
 
 **路由与样式**：壳拥有顶级路由，子应用使用自己的 basename（如 `/data`）；样式走 qiankun 沙箱 + CSS 变量（设计 token 由壳注入），子应用不得写全局 reset。
 
@@ -104,7 +104,7 @@ export async function unmount(props) {}
 5. 壳调 `/auth/me` 拿用户与角色，渲染菜单，按注册表加载子应用。
 6. 子应用调同源 `/api/{app}/*`；BFF 校验会话，取该平台的 access token（必要时做 token exchange）转发，**token 不进浏览器**。
 7. access token 过期由 BFF 用 refresh token 续；刷新失败 → 清会话，回登录页并带 `continue`。
-8. 登出：`/auth/logout` → IdP `end_session_endpoint` → 销毁会话 → 广播 `mosaic:logout`，子应用清本地状态。
+8. 登出：`/auth/logout` → IdP `end_session_endpoint` → 销毁会话 → 广播 `lattice:logout`，子应用清本地状态。
 9. 任一 API 返回 401 → 壳跳登录并保留 `continue`，登录后回到原路由。
 
 **安全基线**：会话 cookie HttpOnly / SameSite=Lax / Secure；状态变更请求带 CSRF token；CORS 白名单；不在 localStorage/sessionStorage 放 token；登录与登出都记审计。

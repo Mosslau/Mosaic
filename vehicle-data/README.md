@@ -1,7 +1,7 @@
 # vehicle-data —— 车辆数据
 
 > 把 CAN、BMS、GPS、DTC 的原始信号变成可分析的数据。第 1 季度（M3）的核心输入，后面所有算法的燃料。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

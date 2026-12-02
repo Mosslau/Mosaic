@@ -31,7 +31,7 @@
 
 ### 4.1 选型与 realm
 
-- **IdP**：Keycloak（OIDC / OAuth2），realm `mosaic`；备选 Dex / Authentik，**契约不变**，只换实现。
+- **IdP**：Keycloak（OIDC / OAuth2），realm `lattice`；备选 Dex / Authentik，**契约不变**，只换实现。
 - **本地端口**：auth `8080`、portal `8081`、数据 `8082`、模型 `8083`、应用 `8084`、部署 `8085`、协同 `8086`；生产按子域配置 `redirect_uri` 白名单。
 - **token 策略**：access 15 分钟、refresh 8 小时滑动；签名算法与密钥轮换由 IdP 管理。
 
@@ -72,7 +72,7 @@
 
 | 编号 | 验收 |
 |---|---|
-| C3-1 | realm `mosaic` 下 6 个客户端注册齐全，`redirect_uri` 白名单按环境配置 |
+| C3-1 | realm `lattice` 下 6 个客户端注册齐全，`redirect_uri` 白名单按环境配置 |
 | C3-2 | 5 个业务平台的三档角色可用，token 带 `roles` claim |
 | C3-3 | 4 个服务账号能换取限定 scope 的 token，越权 scope 被拒 |
 | C3-4 | 设备证书注册与吊销可演练，mTLS 握手成功 |

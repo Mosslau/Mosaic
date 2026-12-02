@@ -1,7 +1,7 @@
 # machine-learning —— 机器学习
 
 > 从特征到模型的完整流程：回归、分类、聚类、异常检测，以及对的评价指标。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

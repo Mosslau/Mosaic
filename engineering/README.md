@@ -161,7 +161,7 @@ engineering/
 
 ## SSO 一览
 
-- IdP（OIDC，默认 Keycloak）在[公共规范 C3](common/README.md)：realm `mosaic`、6 个客户端（portal + 5 个平台）、角色、服务账号、设备证书、审计；
+- IdP（OIDC，默认 Keycloak）在[公共规范 C3](common/README.md)：realm `lattice`、6 个客户端（portal + 5 个平台）、角色、服务账号、设备证书、审计；
 - 接入在[门户 P1](platforms/portal-platform/README.md)：登录/回调/会话/登出/401 由门户 BFF 统一处理，token 不进浏览器；
 - 一次登录：门户登录后，点任一子应用不再要密码；
 - 每个平台仍有自己的 `viewer / operator / admin`，API 侧二次校验；

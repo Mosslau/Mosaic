@@ -1,7 +1,7 @@
 # deep-learning —— 深度学习
 
 > 从 MLP 到 Transformer：用 PyTorch 把时序建模做扎实。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 

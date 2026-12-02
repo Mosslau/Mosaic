@@ -1,7 +1,7 @@
 # automotive —— 汽车电子与架构
 
 > 理解车端运行环境：总线、AUTOSAR、ECU 与整车电子架构。
-> 上级：[Mosaic](../README.md)
+> 上级：[Lattice](../README.md)
 
 ## 子目录
 
