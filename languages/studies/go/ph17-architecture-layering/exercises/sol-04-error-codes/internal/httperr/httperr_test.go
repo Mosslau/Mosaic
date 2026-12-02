@@ -14,7 +14,7 @@ import (
 	"net/http"
 	"testing"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
+	"lattice/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
 )
 
 func TestMapKnownCodes(t *testing.T) {

@@ -245,7 +245,7 @@ const file_proto_user_proto_rawDesc = "" +
 	"\vUserService\x126\n" +
 	"\aGetUser\x12\x14.user.GetUserRequest\x1a\x15.user.GetUserResponse\x121\n" +
 	"\tListUsers\x12\x16.user.ListUsersRequest\x1a\n" +
-	".user.User0\x01BJZHtenetlang/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto;pbb\x06proto3"
+	".user.User0\x01BHZFlattice/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto;pbb\x06proto3"
 
 var (
 	file_proto_user_proto_rawDescOnce sync.Once

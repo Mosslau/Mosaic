@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"time"
 
-	"tenetlang/go/ph18-api-design-compat/project/internal/devices"
+	"lattice/go/ph18-api-design-compat/project/internal/devices"
 )
 
 func main() {

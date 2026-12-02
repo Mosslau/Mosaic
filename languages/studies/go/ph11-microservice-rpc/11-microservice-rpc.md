@@ -209,7 +209,7 @@ func (b *tokenBucket) allow() bool {
 // 完整可运行版见 examples/ex06-grpc-ecosystem/proto/user.proto
 syntax = "proto3";
 package user;
-option go_package = "tenetlang/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto;pb";
+option go_package = "lattice/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto;pb";
 
 service UserService {
   rpc GetUser(GetUserRequest) returns (GetUserResponse); // 一元 RPC

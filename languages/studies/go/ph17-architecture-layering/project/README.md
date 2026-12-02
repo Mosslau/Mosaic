@@ -116,8 +116,8 @@ $ GOCACHE=/tmp/gocache-goph17 GOPATH=/tmp/gopath-goph17 go build ./...
 $ GOCACHE=/tmp/gocache-goph17 GOPATH=/tmp/gopath-goph17 go vet ./...
 （无输出，退出码 0）
 $ GOCACHE=/tmp/gocache-goph17 GOPATH=/tmp/gopath-goph17 go test ./...
-ok  	tenetlang/go/ph17-architecture-layering/project/internal/handler	0.008s
-ok  	tenetlang/go/ph17-architecture-layering/project/internal/service	0.006s
+ok  	lattice/go/ph17-architecture-layering/project/internal/handler	0.008s
+ok  	lattice/go/ph17-architecture-layering/project/internal/service	0.006s
 （cmd/deviceapi、config、domain、errs、store 无测试文件）
 $ gofmt -l .
 （无输出）

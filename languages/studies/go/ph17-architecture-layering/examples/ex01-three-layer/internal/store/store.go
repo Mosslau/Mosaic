@@ -15,7 +15,7 @@ import (
 	"errors"
 	"sync"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/todo"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/todo"
 )
 
 // ErrNotFound 是存储层哨兵错误（仿 sql.ErrNoRows 的角色）：表示"没有这条数据"。

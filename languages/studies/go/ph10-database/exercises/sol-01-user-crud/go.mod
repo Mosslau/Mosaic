@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/exercises/sol-01-user-crud
+module lattice/go/ph10-database/exercises/sol-01-user-crud
 
 go 1.25.0
 

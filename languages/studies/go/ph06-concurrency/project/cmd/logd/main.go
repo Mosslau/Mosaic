@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"tenetlang/go/ph06-concurrency/project/internal/logproc"
+	"lattice/go/ph06-concurrency/project/internal/logproc"
 )
 
 func main() {

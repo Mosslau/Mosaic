@@ -21,8 +21,8 @@ import (
 	"fmt"
 	"log"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/service"
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/store"
+	"lattice/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/service"
+	"lattice/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/store"
 )
 
 // 编译期断言：两个具体实现都满足消费方接口 service.Store。

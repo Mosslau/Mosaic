@@ -9,8 +9,8 @@ package check
 import (
 	"fmt"
 
-	"tenetlang/go/ph15-version-toolchain/project/internal/gomodfile"
-	"tenetlang/go/ph15-version-toolchain/project/internal/vercmp"
+	"lattice/go/ph15-version-toolchain/project/internal/gomodfile"
+	"lattice/go/ph15-version-toolchain/project/internal/vercmp"
 )
 
 // Status 是三态结论。

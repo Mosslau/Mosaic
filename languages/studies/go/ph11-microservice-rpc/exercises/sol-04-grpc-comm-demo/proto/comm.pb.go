@@ -262,7 +262,7 @@ const file_proto_comm_proto_rawDesc = "" +
 	"\aGetUser\x12\x14.comm.GetUserRequest\x1a\n" +
 	".comm.User2>\n" +
 	"\fOrderService\x12.\n" +
-	"\bGetOrder\x12\x15.comm.GetOrderRequest\x1a\v.comm.OrderBMZKtenetlang/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto;pbb\x06proto3"
+	"\bGetOrder\x12\x15.comm.GetOrderRequest\x1a\v.comm.OrderBKZIlattice/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto;pbb\x06proto3"
 
 var (
 	file_proto_comm_proto_rawDescOnce sync.Once

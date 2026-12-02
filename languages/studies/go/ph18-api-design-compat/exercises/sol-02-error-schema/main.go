@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"tenetlang/go/ph18-api-design-compat/exercises/sol-02-error-schema/errs"
-	"tenetlang/go/ph18-api-design-compat/exercises/sol-02-error-schema/httperr"
+	"lattice/go/ph18-api-design-compat/exercises/sol-02-error-schema/errs"
+	"lattice/go/ph18-api-design-compat/exercises/sol-02-error-schema/httperr"
 )
 
 func main() {

@@ -12,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
-	"tenetlang/go/ph20-config-release/project/internal/config"
-	"tenetlang/go/ph20-config-release/project/internal/feature"
-	"tenetlang/go/ph20-config-release/project/internal/release"
-	"tenetlang/go/ph20-config-release/project/internal/version"
+	"lattice/go/ph20-config-release/project/internal/config"
+	"lattice/go/ph20-config-release/project/internal/feature"
+	"lattice/go/ph20-config-release/project/internal/release"
+	"lattice/go/ph20-config-release/project/internal/version"
 )
 
 // 复用仓库内 configs 样例目录做多环境切换测试（目录是模块自身资源）。

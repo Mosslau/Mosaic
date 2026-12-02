@@ -19,8 +19,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"tenetlang/go/ph05-pkg-structure/project/internal/config"
-	"tenetlang/go/ph05-pkg-structure/project/internal/device"
+	"lattice/go/ph05-pkg-structure/project/internal/config"
+	"lattice/go/ph05-pkg-structure/project/internal/device"
 )
 
 func main() {

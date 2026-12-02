@@ -11,9 +11,9 @@ import (
 	"net/http"
 	"time"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/platform"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/version"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/platform"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/version"
 )
 
 // Server 接入 API 服务。

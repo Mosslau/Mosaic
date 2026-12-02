@@ -1,4 +1,4 @@
-module tenetlang/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo
+module lattice/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo
 
 go 1.25.0
 

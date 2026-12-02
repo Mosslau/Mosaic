@@ -14,7 +14,7 @@ import (
 	"errors"
 	"sync"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/todo"
 )
 
 // ErrNotFound 存储层哨兵：service 用 errors.Is 判断，handler 映射 404。

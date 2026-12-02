@@ -24,7 +24,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
-	pb "tenetlang/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto"
+	pb "lattice/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto"
 )
 
 // ---- 服务 B：用户服务 ----

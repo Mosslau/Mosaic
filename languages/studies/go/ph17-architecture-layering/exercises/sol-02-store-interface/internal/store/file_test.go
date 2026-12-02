@@ -15,7 +15,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
 )
 
 func TestFileStoreRoundTrip(t *testing.T) {

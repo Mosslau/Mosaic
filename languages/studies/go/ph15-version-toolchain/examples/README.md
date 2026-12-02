@@ -13,12 +13,12 @@
 
 数字随机器与 Go 版本波动，以本机重跑为准；本表全部为本环境实测输出。
 
-### ex01：构建信息实测（go run .，位于 TenetLang git 仓库内）
+### ex01：构建信息实测（go run .，位于 Lattice git 仓库内）
 
 ```
 runtime.Version(): go1.25.6
 version var      : dev
-main module      : tenetlang/go/ph15-version-toolchain/examples/ex01-buildinfo (devel)
+main module      : lattice/go/ph15-version-toolchain/examples/ex01-buildinfo (devel)
 go version(build): go1.25.6
 ```
 
@@ -72,9 +72,9 @@ $ go env GOWORK
 $ go run ./service-a
 Hello from sharedlib, service-a!
 $ go test ./service-a/... ./sharedlib/...
-ok  	tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/service-a	0.005s
-ok  	tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib	0.005s
-$ go list -m -json tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib | head -3
+ok  	lattice/go/ph15-version-toolchain/examples/ex04-workspace/service-a	0.005s
+ok  	lattice/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib	0.005s
+$ go list -m -json lattice/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib | head -3
 { "Path": "…/ex04-workspace/sharedlib",
   "Main": true,
   "Dir": "…/ex04-workspace/sharedlib" }
@@ -86,4 +86,4 @@ $ go list -m -json tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/s
 
 - 全部示例 `go vet ./...`、`go test ./...`、`go test -race ./...` 通过（ex04 为 `go vet/test/-race ./service-a/... ./sharedlib/...`；race 零数据竞争）
 - 实测环境：go1.25.6 darwin/arm64，Apple M4 Pro；GOCACHE/GOMODCACHE/GOPATH 重定位到 /tmp；零第三方依赖，可离线复现
-- ex01 在 TenetLang 仓库内构建时 VCS 印章取 TenetLang 的 HEAD（vcs.modified=true 因为本阶段文件尚未提交）；打 tag 场景的干净输出见主文档 6 节示例 1
+- ex01 在 Lattice 仓库内构建时 VCS 印章取 Lattice 的 HEAD（vcs.modified=true 因为本阶段文件尚未提交）；打 tag 场景的干净输出见主文档 6 节示例 1

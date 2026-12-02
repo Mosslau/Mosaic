@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"tenetlang/go/ph11-microservice-rpc/project/internal/registry"
+	"lattice/go/ph11-microservice-rpc/project/internal/registry"
 )
 
 func main() {

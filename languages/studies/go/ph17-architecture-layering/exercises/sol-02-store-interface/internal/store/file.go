@@ -19,7 +19,7 @@ import (
 	"sort"
 	"sync"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
 )
 
 // File 文件实现：JSON 数组持久化，每次写操作整表落盘。

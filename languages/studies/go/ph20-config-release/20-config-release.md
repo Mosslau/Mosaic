@@ -276,7 +276,7 @@ go build -ldflags "-X main.version=v1.2.3 -X main.commit=9f1a2b3 \
 
 | 技术点 | 说明 |
 |--------|------|
-| 注入目标要写对 | 变量在 main 包 → `-X main.version`；在子包 → `-X <模块路径>/<包路径>.变量名`（project 用 `tenetlang/go/ph20-config-release/project/internal/version.Version`，需是包级**导出** string 变量；-X 对导出变量同样生效，实测可行） |
+| 注入目标要写对 | 变量在 main 包 → `-X main.version`；在子包 → `-X <模块路径>/<包路径>.变量名`（project 用 `lattice/go/ph20-config-release/project/internal/version.Version`，需是包级**导出** string 变量；-X 对导出变量同样生效，实测可行） |
 | 值里不要带空格 | `-X` 值含空格会破坏命令行解析，注意引号与转义（时间戳没空格则无碍） |
 | VCS 信息是自动兜底 | `runtime/debug.ReadBuildInfo()` 读构建元数据——`go build`/`go run` 会自动写入主模块路径与 `vcs.revision`/`vcs.time`（在 git 仓库内构建时）。即使忘传 ldflags，也能答出"构建的是哪个提交" |
 

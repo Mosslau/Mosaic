@@ -13,8 +13,8 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 
-const KEY_COLLAPSED = 'tenetlang:sidebar-collapsed'
-const KEY_WIDTH = 'tenetlang:sidebar-width'
+const KEY_COLLAPSED = 'lattice:sidebar-collapsed'
+const KEY_WIDTH = 'lattice:sidebar-width'
 const DEFAULT_WIDTH = 276
 const MIN_WIDTH = 200
 const MAX_WIDTH = 440

@@ -17,9 +17,9 @@ import (
 	"log"
 	"os"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
-	"tenetlang/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/report"
-	"tenetlang/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/sites"
+	"lattice/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
+	"lattice/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/report"
+	"lattice/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/sites"
 )
 
 // 编译期断言：sites.Store 确实满足 report.ReportStore。

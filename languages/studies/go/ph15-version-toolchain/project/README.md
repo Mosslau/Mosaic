@@ -42,7 +42,7 @@ go run ./cmd/toolcheck -mod ../exercises/sol-03-goreq/testdata/gohigh.mod   # �
 
 ```
 go.mod    : …/project/go.mod
-module    : tenetlang/go/ph15-version-toolchain/project
+module    : lattice/go/ph15-version-toolchain/project
 go 行     : 1.25.0
 toolchain : -（未声明）
 当前工具链: go1.25.6（编译本程序的 go）
@@ -63,7 +63,7 @@ exit=1
 ```json
 {
   "mod_file": "…/project/go.mod",
-  "module": "tenetlang/go/ph15-version-toolchain/project",
+  "module": "lattice/go/ph15-version-toolchain/project",
   "go_line": "1.25.0",
   "toolchain": "",
   "current": "go1.25.6",

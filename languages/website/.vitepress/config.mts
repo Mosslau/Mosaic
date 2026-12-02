@@ -13,7 +13,7 @@ function loadCurriculum() {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'))
   } catch {
-    console.warn('[tenetlang] 未找到 .vitepress/data/curriculum.json，请先运行 `npm run sync`')
+    console.warn('[lattice] 未找到 .vitepress/data/curriculum.json，请先运行 `npm run sync`')
     return { languages: [], analysis: [], tenet: { compilers: [] }, stats: {}, ignoredLinks: [] }
   }
 }
@@ -32,13 +32,13 @@ const pad = (n) => String(n).padStart(2, '0')
  */
 function tokenize(text: string): string[] {
   const g = globalThis as any
-  let segmenter = g.__tenetLangSegmenter
+  let segmenter = g.__latticeSegmenter
   if (segmenter === undefined) {
     segmenter =
       typeof Intl !== 'undefined' && 'Segmenter' in Intl
         ? new (Intl as any).Segmenter('zh-Hans', { granularity: 'word' })
         : null
-    g.__tenetLangSegmenter = segmenter
+    g.__latticeSegmenter = segmenter
   }
   if (!segmenter) return String(text).split(/[\n\r\p{Z}\p{P}]+/u)
 
@@ -152,8 +152,8 @@ export default defineConfig({
       'script',
       {},
       `(function(){try{var d=document.documentElement;` +
-        `if(localStorage.getItem('tenetlang:sidebar-collapsed')==='1'){d.classList.add('sidebar-collapsed');}` +
-        `var w=parseInt(localStorage.getItem('tenetlang:sidebar-width')||'',10);` +
+        `if(localStorage.getItem('lattice:sidebar-collapsed')==='1'){d.classList.add('sidebar-collapsed');}` +
+        `var w=parseInt(localStorage.getItem('lattice:sidebar-width')||'',10);` +
         `if(w>=200&&w<=440){d.style.setProperty('--vp-sidebar-width',w+'px');}` +
         `}catch(e){}})();`,
     ],

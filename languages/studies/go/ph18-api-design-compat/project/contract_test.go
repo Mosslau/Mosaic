@@ -14,8 +14,8 @@ package project
 import (
 	"testing"
 
-	"tenetlang/go/ph18-api-design-compat/project/internal/devices"
-	"tenetlang/go/ph18-api-design-compat/project/internal/spec"
+	"lattice/go/ph18-api-design-compat/project/internal/devices"
+	"lattice/go/ph18-api-design-compat/project/internal/spec"
 )
 
 // TestRoutesMatchSpec：文档与实现的路由双向一一对应。

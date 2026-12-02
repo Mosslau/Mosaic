@@ -20,7 +20,7 @@ package main
 import (
 	"fmt"
 
-	"tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib"
+	"lattice/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib"
 )
 
 // run 组装问候语；抽出来便于 main_test 直接断言（无需子进程）。

@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"tenetlang/go/ph10-database/project/internal/cache"
-	"tenetlang/go/ph10-database/project/internal/store"
+	"lattice/go/ph10-database/project/internal/cache"
+	"lattice/go/ph10-database/project/internal/store"
 )
 
 // newTestService 用临时 SQLite 库 + 内存缓存构造完整服务（不依赖 Redis）

@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"tenetlang/go/ph09-web-backend/project/internal/device"
+	"lattice/go/ph09-web-backend/project/internal/device"
 )
 
 const testSecret = "project-test-secret"

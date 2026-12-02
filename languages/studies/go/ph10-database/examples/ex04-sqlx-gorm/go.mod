@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/examples/ex04-sqlx-gorm
+module lattice/go/ph10-database/examples/ex04-sqlx-gorm
 
 go 1.25
 

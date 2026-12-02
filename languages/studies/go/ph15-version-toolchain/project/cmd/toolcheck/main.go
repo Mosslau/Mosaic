@@ -22,8 +22,8 @@ import (
 	"os"
 	"runtime"
 
-	"tenetlang/go/ph15-version-toolchain/project/internal/check"
-	"tenetlang/go/ph15-version-toolchain/project/internal/gomodfile"
+	"lattice/go/ph15-version-toolchain/project/internal/check"
+	"lattice/go/ph15-version-toolchain/project/internal/gomodfile"
 )
 
 func main() {

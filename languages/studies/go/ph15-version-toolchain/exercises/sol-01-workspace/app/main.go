@@ -9,7 +9,7 @@
 //	go run ./app                          # 输出 Hello, world! (lib v0.0.0-workspace)
 //	go test ./app/... ./lib/...           # workspace 双模块全测
 //	go env GOWORK                         # 打印 go.work 绝对路径（workspace 生效证明）
-//	go list -m -json tenetlang/go/ph15-version-toolchain/exercises/sol-01-workspace/lib
+//	go list -m -json lattice/go/ph15-version-toolchain/exercises/sol-01-workspace/lib
 //	                                      # Main:true + Dir=本地目录
 //
 // 验证块（go1.25.6 实测，2026-09-02，命令在 sol-01-workspace 根执行）：
@@ -17,14 +17,14 @@
 //	$ go run ./app
 //	Hello, world! (lib v0.0.0-workspace)
 //	$ go test ./app/... ./lib/...
-//	ok  	tenetlang/go/ph15-version-toolchain/exercises/sol-01-workspace/app	0.006s
-//	ok  	tenetlang/go/ph15-version-toolchain/exercises/sol-01-workspace/lib	0.006s
+//	ok  	lattice/go/ph15-version-toolchain/exercises/sol-01-workspace/app	0.006s
+//	ok  	lattice/go/ph15-version-toolchain/exercises/sol-01-workspace/lib	0.006s
 //	$ go vet ./app/... ./lib/... && go test -race ./app/... ./lib/...
 //	（vet 零输出；race 两包 ok，无数据竞争报告）
 //	$ go env GOWORK
 //	…/languages/go/ph15-version-toolchain/exercises/sol-01-workspace/go.work
-//	$ go list -m -json tenetlang/go/ph15-version-toolchain/exercises/sol-01-workspace/lib | head -3
-//	{ "Path": "tenetlang/go/ph15-version-toolchain/exercises/sol-01-workspace/lib",
+//	$ go list -m -json lattice/go/ph15-version-toolchain/exercises/sol-01-workspace/lib | head -3
+//	{ "Path": "lattice/go/ph15-version-toolchain/exercises/sol-01-workspace/lib",
 //	  "Main": true,
 //	  "Dir": "…/exercises/sol-01-workspace/lib" }
 //	（Main:true = 该模块由 workspace 提供，来自本地目录而非 proxy；相对路径
@@ -35,7 +35,7 @@ import (
 	"fmt"
 	"os"
 
-	"tenetlang/go/ph15-version-toolchain/exercises/sol-01-workspace/lib"
+	"lattice/go/ph15-version-toolchain/exercises/sol-01-workspace/lib"
 )
 
 func run(name string) string {

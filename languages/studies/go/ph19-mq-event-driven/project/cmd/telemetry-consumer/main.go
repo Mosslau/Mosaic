@@ -26,11 +26,11 @@ import (
 	"sort"
 	"time"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/broker"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/consumer"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/dataset"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/process"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/store"
+	"lattice/go/ph19-mq-event-driven/project/internal/broker"
+	"lattice/go/ph19-mq-event-driven/project/internal/consumer"
+	"lattice/go/ph19-mq-event-driven/project/internal/dataset"
+	"lattice/go/ph19-mq-event-driven/project/internal/process"
+	"lattice/go/ph19-mq-event-driven/project/internal/store"
 )
 
 func main() {

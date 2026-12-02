@@ -1,3 +1,3 @@
-module tenetlang/go/ph07-stdlib/exercises/sol-04-todo-cli
+module lattice/go/ph07-stdlib/exercises/sol-04-todo-cli
 
 go 1.22

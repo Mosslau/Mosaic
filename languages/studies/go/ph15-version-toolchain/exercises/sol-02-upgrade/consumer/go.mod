@@ -1,4 +1,4 @@
-module tenetlang/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer
+module lattice/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer
 
 go 1.25.0
 

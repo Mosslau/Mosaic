@@ -26,11 +26,11 @@ import (
 	"fmt"
 	"os"
 
-	"tenetlang/go/ph14-advanced-go/project/internal/chanx"
-	"tenetlang/go/ph14-advanced-go/project/internal/deferx"
-	"tenetlang/go/ph14-advanced-go/project/internal/gcstats"
-	"tenetlang/go/ph14-advanced-go/project/internal/gmp"
-	"tenetlang/go/ph14-advanced-go/project/internal/slicegrow"
+	"lattice/go/ph14-advanced-go/project/internal/chanx"
+	"lattice/go/ph14-advanced-go/project/internal/deferx"
+	"lattice/go/ph14-advanced-go/project/internal/gcstats"
+	"lattice/go/ph14-advanced-go/project/internal/gmp"
+	"lattice/go/ph14-advanced-go/project/internal/slicegrow"
 )
 
 func main() {

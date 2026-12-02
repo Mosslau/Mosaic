@@ -11,9 +11,9 @@ ARG VERSION=dev
 ARG COMMIT=none
 ARG BUILDTIME=unknown
 RUN CGO_ENABLED=0 go build -trimpath \
-    -ldflags "-X tenetlang/go/ph21-data-ingest-gateway/project/internal/version.Version=${VERSION} \
-              -X tenetlang/go/ph21-data-ingest-gateway/project/internal/version.Commit=${COMMIT} \
-              -X tenetlang/go/ph21-data-ingest-gateway/project/internal/version.BuildTime=${BUILDTIME}" \
+    -ldflags "-X lattice/go/ph21-data-ingest-gateway/project/internal/version.Version=${VERSION} \
+              -X lattice/go/ph21-data-ingest-gateway/project/internal/version.Commit=${COMMIT} \
+              -X lattice/go/ph21-data-ingest-gateway/project/internal/version.BuildTime=${BUILDTIME}" \
     -o /edge-platform ./cmd/platform
 
 FROM scratch

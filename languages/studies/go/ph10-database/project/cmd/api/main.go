@@ -26,9 +26,9 @@ import (
 	"syscall"
 	"time"
 
-	"tenetlang/go/ph10-database/project/internal/api"
-	"tenetlang/go/ph10-database/project/internal/cache"
-	"tenetlang/go/ph10-database/project/internal/store"
+	"lattice/go/ph10-database/project/internal/api"
+	"lattice/go/ph10-database/project/internal/cache"
+	"lattice/go/ph10-database/project/internal/store"
 )
 
 func main() {

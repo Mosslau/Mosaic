@@ -12,9 +12,9 @@ import (
 	"fmt"
 	"log"
 
-	"tenetlang/go/ph05-pkg-structure/examples/ex02-device-server/internal/bus"
-	"tenetlang/go/ph05-pkg-structure/examples/ex02-device-server/internal/config"
-	"tenetlang/go/ph05-pkg-structure/examples/ex02-device-server/internal/device"
+	"lattice/go/ph05-pkg-structure/examples/ex02-device-server/internal/bus"
+	"lattice/go/ph05-pkg-structure/examples/ex02-device-server/internal/config"
+	"lattice/go/ph05-pkg-structure/examples/ex02-device-server/internal/device"
 )
 
 func main() {

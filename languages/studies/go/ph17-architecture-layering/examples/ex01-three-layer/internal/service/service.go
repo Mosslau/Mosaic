@@ -19,8 +19,8 @@ import (
 	"sort"
 	"strings"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/store"
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/todo"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/store"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/todo"
 )
 
 // ErrBadRequest 是"调用方参数不合规"的业务错误（handler 据此回 400）。

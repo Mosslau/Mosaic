@@ -17,7 +17,7 @@ import (
 	"strings"
 	"testing"
 
-	"tenetlang/go/ph08-testing/project/internal/device"
+	"lattice/go/ph08-testing/project/internal/device"
 )
 
 // newTestHandler 辅助：带一条种子数据的 handler；t.Helper 让失败定位到调用处

@@ -14,7 +14,7 @@
 //
 //	# 状态 1：v1.0.0 锁定
 //	$ go test ./... && go run .
-//	ok  	tenetlang/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer	0.006s
+//	ok  	lattice/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer	0.006s
 //	Hello, service-a!
 //	# 状态 2：升级声明到 v1.1.0，并把 replace 切到 v1.1.0 目录
 //	$ go mod edit -require=example.com/greet@v1.1.0
@@ -33,10 +33,10 @@
 //	$ go mod edit -require=example.com/greet@v1.0.0
 //	$ go mod edit -replace=example.com/greet=../greet-v1.0.0
 //	$ go mod tidy && go test ./...
-//	ok  	tenetlang/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer	(cached)
+//	ok  	lattice/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer	(cached)
 //	# 状态 3b：适配新契约（断言改 "Hey, " 前缀）再升 v1.1.0 → 全绿
 //	$ go test ./...
-//	ok  	tenetlang/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer	0.005s
+//	ok  	lattice/go/ph15-version-toolchain/exercises/sol-02-upgrade/consumer	0.005s
 //
 // 验证状态：已验证（go1.25.6，2026-09-02，演练在 /tmp/sol02-drill 副本实测）
 package main

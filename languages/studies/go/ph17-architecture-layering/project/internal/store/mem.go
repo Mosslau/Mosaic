@@ -14,7 +14,7 @@ package store
 import (
 	"sync"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/domain"
+	"lattice/go/ph17-architecture-layering/project/internal/domain"
 )
 
 // Mem 内存 repository：map + 互斥锁。

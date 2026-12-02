@@ -15,7 +15,7 @@ import (
 	"errors"
 	"net/http"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
+	"lattice/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
 )
 
 // Body 统一错误响应结构（与 roadmap §18 示例同构）。

@@ -19,10 +19,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/domain"
-	"tenetlang/go/ph17-architecture-layering/project/internal/errs"
-	"tenetlang/go/ph17-architecture-layering/project/internal/service"
-	"tenetlang/go/ph17-architecture-layering/project/internal/store"
+	"lattice/go/ph17-architecture-layering/project/internal/domain"
+	"lattice/go/ph17-architecture-layering/project/internal/errs"
+	"lattice/go/ph17-architecture-layering/project/internal/service"
+	"lattice/go/ph17-architecture-layering/project/internal/store"
 )
 
 func newTestHandler() (*Handler, *http.ServeMux) {

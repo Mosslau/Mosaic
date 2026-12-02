@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"tenetlang/go/ph05-pkg-structure/exercises/sol-01-split-program/internal/student"
+	"lattice/go/ph05-pkg-structure/exercises/sol-01-split-program/internal/student"
 )
 
 func main() {

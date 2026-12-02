@@ -9,12 +9,12 @@ package project
 import (
 	"testing"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/broker"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/consumer"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/dataset"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/process"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/store"
+	"lattice/go/ph19-mq-event-driven/project/internal/broker"
+	"lattice/go/ph19-mq-event-driven/project/internal/consumer"
+	"lattice/go/ph19-mq-event-driven/project/internal/dataset"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/process"
+	"lattice/go/ph19-mq-event-driven/project/internal/store"
 )
 
 // telemetryConsumer 组装消费服务（与 cmd 相同），返回可断言的部件。

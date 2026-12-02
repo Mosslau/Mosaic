@@ -13,7 +13,7 @@ import (
 	"errors"
 	"testing"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
+	"lattice/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
 )
 
 func TestPayUnknownOrderKeepsRootCause(t *testing.T) {

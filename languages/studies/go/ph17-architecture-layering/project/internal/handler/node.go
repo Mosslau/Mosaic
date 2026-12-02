@@ -18,8 +18,8 @@ import (
 	"log/slog"
 	"net/http"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/errs"
-	"tenetlang/go/ph17-architecture-layering/project/internal/service"
+	"lattice/go/ph17-architecture-layering/project/internal/errs"
+	"lattice/go/ph17-architecture-layering/project/internal/service"
 )
 
 // Handler 接入层：只依赖 service 接口的具象门面 + 日志器。

@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/exercises/sol-02-device-status
+module lattice/go/ph10-database/exercises/sol-02-device-status
 
 go 1.25.0
 

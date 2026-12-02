@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"tenetlang/go/ph18-api-design-compat/project/internal/apierr"
+	"lattice/go/ph18-api-design-compat/project/internal/apierr"
 )
 
 const (

@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/examples/ex01-sql-crud
+module lattice/go/ph10-database/examples/ex01-sql-crud
 
 go 1.25.0
 

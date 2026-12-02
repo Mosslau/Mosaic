@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"tenetlang/go/ph11-microservice-rpc/project/internal/registry"
+	"lattice/go/ph11-microservice-rpc/project/internal/registry"
 )
 
 // testEnv 进程内起注册中心

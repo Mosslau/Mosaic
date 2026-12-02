@@ -14,7 +14,7 @@ import (
 	"log"
 	"net/http"
 
-	"tenetlang/go/ph08-testing/project/internal/device"
+	"lattice/go/ph08-testing/project/internal/device"
 )
 
 // NewHandler 返回带路由的 handler；Store 注入，测试可替换为 stub

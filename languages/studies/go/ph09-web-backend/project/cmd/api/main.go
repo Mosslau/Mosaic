@@ -29,8 +29,8 @@ import (
 	"syscall"
 	"time"
 
-	"tenetlang/go/ph09-web-backend/project/internal/api"
-	"tenetlang/go/ph09-web-backend/project/internal/device"
+	"lattice/go/ph09-web-backend/project/internal/api"
+	"lattice/go/ph09-web-backend/project/internal/device"
 )
 
 // jwtSecret 生产放环境变量并定期轮换（演示用固定值）

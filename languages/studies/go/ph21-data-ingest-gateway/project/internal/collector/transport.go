@@ -15,8 +15,8 @@ import (
 	"net/http"
 	"time"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/auth"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/auth"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
 )
 
 // HTTPUplink 经 HTTP 上报批的传输。

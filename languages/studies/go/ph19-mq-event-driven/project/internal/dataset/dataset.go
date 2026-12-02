@@ -10,8 +10,8 @@ package dataset
 import (
 	"fmt"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/broker"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/broker"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
 )
 
 // FlakyDevice 抖动设备：processor 会对其前 flakyFailures 次处理返回可重试错误。

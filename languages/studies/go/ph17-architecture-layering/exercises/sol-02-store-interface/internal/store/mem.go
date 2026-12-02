@@ -13,7 +13,7 @@ package store
 import (
 	"sync"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
 )
 
 // Mem 内存实现：进程重启即丢失（与 File 形成对照——换实现证明接口真的隔离了存储）。

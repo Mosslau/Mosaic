@@ -18,10 +18,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/api"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/collector"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/platform"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/api"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/collector"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/platform"
 )
 
 // cloudHandler 云端 handler + 断网开关（对 /api/v1/batches 返回 503）。

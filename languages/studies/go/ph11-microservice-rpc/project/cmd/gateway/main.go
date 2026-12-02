@@ -10,8 +10,8 @@ import (
 	"log"
 	"time"
 
-	"tenetlang/go/ph11-microservice-rpc/project/internal/device"
-	"tenetlang/go/ph11-microservice-rpc/project/internal/registry"
+	"lattice/go/ph11-microservice-rpc/project/internal/device"
+	"lattice/go/ph11-microservice-rpc/project/internal/registry"
 )
 
 func main() {

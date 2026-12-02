@@ -26,8 +26,8 @@ import (
 	"syscall"
 	"time"
 
-	"tenetlang/go/ph12-cloud-native/project/internal/config"
-	"tenetlang/go/ph12-cloud-native/project/internal/server"
+	"lattice/go/ph12-cloud-native/project/internal/config"
+	"lattice/go/ph12-cloud-native/project/internal/server"
 )
 
 func main() {

@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"tenetlang/go/ph05-pkg-structure/project/pkg/status"
+	"lattice/go/ph05-pkg-structure/project/pkg/status"
 )
 
 // ErrNotFound 哨兵错误：操作不存在的设备时返回，调用方用 errors.Is 判断

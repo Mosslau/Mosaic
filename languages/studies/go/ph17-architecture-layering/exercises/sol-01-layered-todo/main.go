@@ -18,9 +18,9 @@ import (
 	"os"
 	"time"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/handler"
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/service"
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/store"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/handler"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/service"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/store"
 )
 
 func main() {

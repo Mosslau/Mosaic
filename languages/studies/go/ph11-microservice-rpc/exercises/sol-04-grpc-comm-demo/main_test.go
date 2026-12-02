@@ -9,7 +9,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
-	pb "tenetlang/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto"
+	pb "lattice/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto"
 )
 
 // newEnv 起服务 B（用户服务）+ 服务 A（订单服务，注入 B 客户端），返回 A 的 client 与清理

@@ -16,8 +16,8 @@ import (
 	"errors"
 	"testing"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-03-service-unit-tests/internal/service"
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-03-service-unit-tests/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-03-service-unit-tests/internal/service"
+	"lattice/go/ph17-architecture-layering/exercises/sol-03-service-unit-tests/internal/todo"
 )
 
 // stubStore 测试替身：map 存数据，可按用例注入 Get/Save 失败。

@@ -8,8 +8,8 @@
 // 演示全绿（模拟注入）：go run ./cmd/release-server -profile test -as-version v2.1.0
 // 真实注入构建：
 //
-//	go build -ldflags "-X tenetlang/go/ph20-config-release/project/internal/version.Version=v2.1.0 \
-//	  -X tenetlang/go/ph20-config-release/project/internal/version.Commit=abc1234" -o /tmp/ph20-server ./cmd/release-server
+//	go build -ldflags "-X lattice/go/ph20-config-release/project/internal/version.Version=v2.1.0 \
+//	  -X lattice/go/ph20-config-release/project/internal/version.Commit=abc1234" -o /tmp/ph20-server ./cmd/release-server
 //	/tmp/ph20-server -profile prod         验证状态：已验证（go1.25.6 本机实测全绿，gofmt 合规）
 package main
 
@@ -19,10 +19,10 @@ import (
 	"os"
 	"strings"
 
-	"tenetlang/go/ph20-config-release/project/internal/config"
-	"tenetlang/go/ph20-config-release/project/internal/feature"
-	"tenetlang/go/ph20-config-release/project/internal/release"
-	"tenetlang/go/ph20-config-release/project/internal/version"
+	"lattice/go/ph20-config-release/project/internal/config"
+	"lattice/go/ph20-config-release/project/internal/feature"
+	"lattice/go/ph20-config-release/project/internal/release"
+	"lattice/go/ph20-config-release/project/internal/version"
 )
 
 func main() {

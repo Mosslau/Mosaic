@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/project
+module lattice/go/ph10-database/project
 
 go 1.25.0
 

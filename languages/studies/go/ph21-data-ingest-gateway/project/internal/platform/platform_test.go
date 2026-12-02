@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/auth"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/auth"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
 )
 
 // batch 构造上行批：样本 seq 从 seqBase 起单调（模拟数据源 seq 跨批递增，避免撞去重窗）。

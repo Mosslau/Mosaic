@@ -9,9 +9,9 @@ import (
 	"errors"
 	"testing"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/process"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/store"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/process"
+	"lattice/go/ph19-mq-event-driven/project/internal/store"
 )
 
 // stubLog 测试替身：实现 Log（内部包可直接构造）。

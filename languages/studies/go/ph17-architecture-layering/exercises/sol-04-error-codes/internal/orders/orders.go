@@ -14,7 +14,7 @@ package orders
 import (
 	"errors"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
+	"lattice/go/ph17-architecture-layering/exercises/sol-04-error-codes/internal/errs"
 )
 
 // errNoOrder 存储层哨兵（模拟 sql.ErrNoRows；根因，不对外）。

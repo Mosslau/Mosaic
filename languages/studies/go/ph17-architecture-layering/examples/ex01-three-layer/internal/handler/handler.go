@@ -16,8 +16,8 @@ import (
 	"errors"
 	"net/http"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/service"
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/store"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/service"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/store"
 )
 
 // Handler 只依赖 service；service 依赖 store；store 依赖 domain——依赖单向向内。

@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/exercises/sol-04-db-transaction
+module lattice/go/ph10-database/exercises/sol-04-db-transaction
 
 go 1.25.0
 

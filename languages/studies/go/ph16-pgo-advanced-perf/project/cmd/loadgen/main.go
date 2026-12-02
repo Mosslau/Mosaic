@@ -16,7 +16,7 @@ import (
 	"os"
 	"time"
 
-	"tenetlang/go/ph16-pgo-advanced-perf/project/internal/workload"
+	"lattice/go/ph16-pgo-advanced-perf/project/internal/workload"
 )
 
 func main() {

@@ -10,8 +10,8 @@ import (
 	"errors"
 	"fmt"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/store"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/store"
 )
 
 // 毒消息分类哨兵：ErrDecode（载荷无法解析）/ ErrSchema（未知未来 schema 版本）

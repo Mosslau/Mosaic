@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/examples/ex02-connpool
+module lattice/go/ph10-database/examples/ex02-connpool
 
 go 1.25.0
 

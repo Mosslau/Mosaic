@@ -23,10 +23,10 @@ import (
 	"os"
 	"time"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/config"
-	"tenetlang/go/ph17-architecture-layering/project/internal/handler"
-	"tenetlang/go/ph17-architecture-layering/project/internal/service"
-	"tenetlang/go/ph17-architecture-layering/project/internal/store"
+	"lattice/go/ph17-architecture-layering/project/internal/config"
+	"lattice/go/ph17-architecture-layering/project/internal/handler"
+	"lattice/go/ph17-architecture-layering/project/internal/service"
+	"lattice/go/ph17-architecture-layering/project/internal/store"
 )
 
 // 编译期断言：两个存储实现都满足消费方接口 service.NodeStore。

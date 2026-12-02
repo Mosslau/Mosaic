@@ -18,9 +18,9 @@ import (
 	"os"
 	"time"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/handler"
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/service"
-	"tenetlang/go/ph17-architecture-layering/examples/ex01-three-layer/internal/store"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/handler"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/service"
+	"lattice/go/ph17-architecture-layering/examples/ex01-three-layer/internal/store"
 )
 
 func main() {

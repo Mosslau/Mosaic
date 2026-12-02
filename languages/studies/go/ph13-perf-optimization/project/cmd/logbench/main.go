@@ -24,8 +24,8 @@ import (
 	"runtime"
 	"time"
 
-	"tenetlang/go/ph13-perf-optimization/project/internal/genlog"
-	"tenetlang/go/ph13-perf-optimization/project/internal/parser"
+	"lattice/go/ph13-perf-optimization/project/internal/genlog"
+	"lattice/go/ph13-perf-optimization/project/internal/parser"
 )
 
 func main() {

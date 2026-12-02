@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"tenetlang/go/ph15-version-toolchain/project/internal/gomodfile"
+	"lattice/go/ph15-version-toolchain/project/internal/gomodfile"
 )
 
 func mkReq(goLine, tc string) *gomodfile.Requirement {

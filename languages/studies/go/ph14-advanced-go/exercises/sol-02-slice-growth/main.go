@@ -13,7 +13,7 @@
 // 验证状态：已验证（go1.25.6）
 // 验证块（go test ./... 实测，2026-09-01）：
 //
-//	PASS  ok  tenetlang/go/ph14-advanced-go/exercises/sol-02-slice-growth  0.006s
+//	PASS  ok  lattice/go/ph14-advanced-go/exercises/sol-02-slice-growth  0.006s
 //	go vet ./... 零输出；go test -race ./... 通过
 //	go run . 输出（go1.25.6 / darwin / arm64）：
 //	  []int     : [1 2 4 8 16 32 64 128 256 512 848 1280 1792 2560]

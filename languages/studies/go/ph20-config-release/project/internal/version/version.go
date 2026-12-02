@@ -1,9 +1,9 @@
 // Package version 聚合构建版本信息：ldflags -X 注入 + runtime/debug 兜底。
 // 注入变量为包级导出 string，便于发布流水线用 -X 精确赋值：
 //
-//	go build -ldflags "-X tenetlang/go/ph20-config-release/project/internal/version.Version=v2.1.0 \
-//	   -X tenetlang/go/ph20-config-release/project/internal/version.Commit=abc1234 \
-//	   -X tenetlang/go/ph20-config-release/project/internal/version.BuildDate=2026-09-03T00:00:00Z"
+//	go build -ldflags "-X lattice/go/ph20-config-release/project/internal/version.Version=v2.1.0 \
+//	   -X lattice/go/ph20-config-release/project/internal/version.Commit=abc1234 \
+//	   -X lattice/go/ph20-config-release/project/internal/version.BuildDate=2026-09-03T00:00:00Z"
 //
 // 未注入时默认 dev/none/unknown——诚实暴露"没走发布流水线"。
 package version

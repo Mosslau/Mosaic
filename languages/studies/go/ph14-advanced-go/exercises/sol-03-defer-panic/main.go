@@ -13,7 +13,7 @@
 // 验证状态：已验证（go1.25.6）
 // 验证块（go test ./... 实测，2026-09-01）：
 //
-//	PASS  ok  tenetlang/go/ph14-advanced-go/exercises/sol-03-defer-panic  0.006s
+//	PASS  ok  lattice/go/ph14-advanced-go/exercises/sol-03-defer-panic  0.006s
 //	go vet ./... 零输出；go test -race ./... 通过
 //	go run . 输出节选：
 //	  order: [body defer3 defer2 defer1]        ← LIFO

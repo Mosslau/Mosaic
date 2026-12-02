@@ -15,9 +15,9 @@ import (
 	"errors"
 	"net/http"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/service"
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/store"
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/service"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/store"
+	"lattice/go/ph17-architecture-layering/exercises/sol-01-layered-todo/internal/todo"
 )
 
 type Handler struct {

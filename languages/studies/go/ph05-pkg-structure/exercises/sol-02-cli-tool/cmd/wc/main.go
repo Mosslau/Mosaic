@@ -15,7 +15,7 @@ import (
 	"io"
 	"os"
 
-	"tenetlang/go/ph05-pkg-structure/exercises/sol-02-cli-tool/internal/counter"
+	"lattice/go/ph05-pkg-structure/exercises/sol-02-cli-tool/internal/counter"
 )
 
 func main() {

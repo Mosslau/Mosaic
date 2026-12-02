@@ -19,7 +19,7 @@ import (
 	"sort"
 	"sync"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/domain"
+	"lattice/go/ph17-architecture-layering/project/internal/domain"
 )
 
 // File 文件 repository：JSON 数组持久化。

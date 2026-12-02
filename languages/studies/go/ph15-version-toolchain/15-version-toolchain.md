@@ -112,7 +112,7 @@ s += "go version(build): " + bi.GoVersion + "\n"
 // for _, kv := range bi.Settings { … vcs.revision / vcs.time / vcs.modified … }
 ```
 
-**实测（ex01，go1.25.6，TenetLang 仓库内构建）**：`go build -ldflags "-X main.version=v1.2.3"` 后运行，输出 `runtime.Version(): go1.25.6`、`version var: v1.2.3`、`main module: …ex01-buildinfo (devel)`、`go version(build): go1.25.6`、`setting vcs.revision : 10e66b4…`。三个要点：① **模块版本来自 VCS tag**——仓库打了 v1.2.3 的 tag 才显示 v1.2.3，没打 tag 一律 `(devel)`（伪版本机制见 3.7）；② **`-ldflags "-X main.version=…"` 是构建期注入业务版本号的官方手法**（`-X` 写的是包级变量的值），配合 VCS 印章（vcs.revision / vcs.time / vcs.modified，默认在有 .git 的目录构建时自动盖）就构成"这个二进制是谁、哪个 commit、什么 go 版本编出来的"的完整答案——线上排障第一件事 `go version -m`；③ 业务发布层怎么编排这些版本号（灰度对照、回滚判断）属 [ph20 配置管理与发布策略阶段](../ph20-config-release/20-config-release.md)，本阶段只讲"信息怎么进二进制"。
+**实测（ex01，go1.25.6，Lattice 仓库内构建）**：`go build -ldflags "-X main.version=v1.2.3"` 后运行，输出 `runtime.Version(): go1.25.6`、`version var: v1.2.3`、`main module: …ex01-buildinfo (devel)`、`go version(build): go1.25.6`、`setting vcs.revision : 10e66b4…`。三个要点：① **模块版本来自 VCS tag**——仓库打了 v1.2.3 的 tag 才显示 v1.2.3，没打 tag 一律 `(devel)`（伪版本机制见 3.7）；② **`-ldflags "-X main.version=…"` 是构建期注入业务版本号的官方手法**（`-X` 写的是包级变量的值），配合 VCS 印章（vcs.revision / vcs.time / vcs.modified，默认在有 .git 的目录构建时自动盖）就构成"这个二进制是谁、哪个 commit、什么 go 版本编出来的"的完整答案——线上排障第一件事 `go version -m`；③ 业务发布层怎么编排这些版本号（灰度对照、回滚判断）属 [ph20 配置管理与发布策略阶段](../ph20-config-release/20-config-release.md)，本阶段只讲"信息怎么进二进制"。
 
 ### 3.4 go install：@version 后缀与模块代理
 
@@ -441,7 +441,7 @@ func probe() (map[string]string, error) {
 import (
 	"fmt"
 
-	"tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib"
+	"lattice/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib"
 )
 
 // run 组装问候语；抽出来便于 main_test 直接断言（无需子进程）。
@@ -450,7 +450,7 @@ func run() string {
 }
 ```
 
-配套文件（与 main.go 同目录）：`service-a/go.mod` 只写 `require tenetlang/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib v0.0.0`（无 replace）；`go.work` 的 use 列表把该模块路径解析到本地 sharedlib/ 目录（go.work 全文见 ex04-workspace/go.work）。运行（cd examples/ex04-workspace）：`go run ./service-a`；`go test ./service-a/... ./sharedlib/... && go vet ./service-a/... ./sharedlib/... && go test -race ./service-a/... ./sharedlib/...`；`go env GOWORK`。**教学点**：workspace 目录覆盖 require 的版本解析（`go list -m -json` 输出 Main:true）；根目录 `./...` pattern 不可用的实测边界；`go mod tidy`/`go list -m all` 仍需版本元数据——workspace 解决"本地联调"，发布仍要 tag + proxy。
+配套文件（与 main.go 同目录）：`service-a/go.mod` 只写 `require lattice/go/ph15-version-toolchain/examples/ex04-workspace/sharedlib v0.0.0`（无 replace）；`go.work` 的 use 列表把该模块路径解析到本地 sharedlib/ 目录（go.work 全文见 ex04-workspace/go.work）。运行（cd examples/ex04-workspace）：`go run ./service-a`；`go test ./service-a/... ./sharedlib/... && go vet ./service-a/... ./sharedlib/... && go test -race ./service-a/... ./sharedlib/...`；`go env GOWORK`。**教学点**：workspace 目录覆盖 require 的版本解析（`go list -m -json` 输出 Main:true）；根目录 `./...` pattern 不可用的实测边界；`go mod tidy`/`go list -m all` 仍需版本元数据——workspace 解决"本地联调"，发布仍要 tag + proxy。
 
 ## 7. 总结
 

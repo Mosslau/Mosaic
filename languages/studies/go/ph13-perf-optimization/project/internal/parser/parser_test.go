@@ -3,7 +3,7 @@ package parser
 import (
 	"testing"
 
-	"tenetlang/go/ph13-perf-optimization/project/internal/genlog"
+	"lattice/go/ph13-perf-optimization/project/internal/genlog"
 )
 
 // ---- 正确性：三种解析对同一批生成日志结果必须一致 ----

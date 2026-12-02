@@ -19,8 +19,8 @@ import (
 	"syscall"
 	"time"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/collector"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/collector"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
 )
 
 func main() {

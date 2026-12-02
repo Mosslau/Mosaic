@@ -10,7 +10,7 @@ import (
 	"errors"
 	"testing"
 
-	"tenetlang/go/ph18-api-design-compat/exercises/sol-02-error-schema/errs"
+	"lattice/go/ph18-api-design-compat/exercises/sol-02-error-schema/errs"
 )
 
 // legacyClientError 模拟 v1 客户端：结构体只有 code/message。

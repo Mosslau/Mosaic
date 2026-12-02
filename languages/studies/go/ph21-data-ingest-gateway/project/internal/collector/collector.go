@@ -15,8 +15,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/auth"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/auth"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
 )
 
 // ErrSpoolFull 断网缓存满（丢弃策略由调用方决定）。

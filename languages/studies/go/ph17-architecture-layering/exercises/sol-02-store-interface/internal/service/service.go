@@ -16,7 +16,7 @@ import (
 	"fmt"
 	"strings"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-02-store-interface/internal/todo"
 )
 
 // Store 是 Service 对存储的全部需求——只含用得到的方法，接口在消费方声明（主文档 3.3）。

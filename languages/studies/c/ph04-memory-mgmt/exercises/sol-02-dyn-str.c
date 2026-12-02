@@ -70,7 +70,7 @@ int main(void) {
     ds_append(&ds, "World!");
     printf("append 后: \"%s\" (len=%zu, cap=%zu)\n", ds.data, ds.len, ds.cap);
 
-    ds_assign(&ds, "TenetLang");
+    ds_assign(&ds, "Lattice");
     printf("assign 后: \"%s\" (len=%zu)\n", ds.data, ds.len);
 
     ds_clear(&ds);

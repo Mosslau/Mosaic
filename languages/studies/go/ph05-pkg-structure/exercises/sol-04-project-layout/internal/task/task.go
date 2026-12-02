@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"strings"
 
-	"tenetlang/go/ph05-pkg-structure/exercises/sol-04-project-layout/pkg/text"
+	"lattice/go/ph05-pkg-structure/exercises/sol-04-project-layout/pkg/text"
 )
 
 // Task 单条任务

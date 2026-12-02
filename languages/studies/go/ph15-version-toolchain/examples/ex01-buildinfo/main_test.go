@@ -26,7 +26,7 @@ func TestReadBuildInfoMainPath(t *testing.T) {
 	if !ok {
 		t.Skip("build info 不可用")
 	}
-	want := "tenetlang/go/ph15-version-toolchain/examples/ex01-buildinfo"
+	want := "lattice/go/ph15-version-toolchain/examples/ex01-buildinfo"
 	if bi.Main.Path != want {
 		t.Fatalf("main module path = %q, want %q", bi.Main.Path, want)
 	}

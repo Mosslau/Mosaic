@@ -13,7 +13,7 @@ import (
 	"hash/fnv"
 	"sync"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
 )
 
 // partition 单分区有序日志。

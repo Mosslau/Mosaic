@@ -4,7 +4,7 @@ syntax = "proto3";
 // 用户服务（B）拿用户名，组装完整订单响应。生成命令见 generate.sh。
 package comm;
 
-option go_package = "tenetlang/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto;pb";
+option go_package = "lattice/go/ph11-microservice-rpc/exercises/sol-04-grpc-comm-demo/proto;pb";
 
 // 用户服务（服务 B）
 service UserService {

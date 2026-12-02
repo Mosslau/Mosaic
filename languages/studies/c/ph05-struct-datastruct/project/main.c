@@ -29,10 +29,10 @@ int main(void) {
     assert(strcmp(buf, "Tenet") == 0);
 
     /* 3. 覆盖写入（返回 1 且 size 不变） */
-    assert(kv_put(kv, "name", "TenetLang") == 1);
+    assert(kv_put(kv, "name", "Lattice") == 1);
     assert(kv_size(kv) == 3);
     assert(kv_get(kv, "name", buf, sizeof buf) == 1);
-    assert(strcmp(buf, "TenetLang") == 0);
+    assert(strcmp(buf, "Lattice") == 0);
 
     /* 4. 不存在键 */
     assert(kv_get(kv, "missing", buf, sizeof buf) == 0);

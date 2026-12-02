@@ -13,7 +13,7 @@ import (
 	"flag"
 	"log"
 
-	"tenetlang/go/ph05-pkg-structure/exercises/sol-03-config-module/internal/config"
+	"lattice/go/ph05-pkg-structure/exercises/sol-03-config-module/internal/config"
 )
 
 func main() {

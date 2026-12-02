@@ -16,7 +16,7 @@ import (
 	"os"
 	"strings"
 
-	"tenetlang/go/ph05-pkg-structure/exercises/sol-04-project-layout/internal/task"
+	"lattice/go/ph05-pkg-structure/exercises/sol-04-project-layout/internal/task"
 )
 
 func main() {

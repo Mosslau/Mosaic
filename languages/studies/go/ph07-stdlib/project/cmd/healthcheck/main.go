@@ -19,7 +19,7 @@ import (
 	"syscall"
 	"time"
 
-	"tenetlang/go/ph07-stdlib/project/internal/checker"
+	"lattice/go/ph07-stdlib/project/internal/checker"
 )
 
 func main() {

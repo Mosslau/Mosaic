@@ -14,7 +14,7 @@ package sites
 import (
 	"context"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
+	"lattice/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
 )
 
 // Store 是静态内存数据源（repository 角色）。

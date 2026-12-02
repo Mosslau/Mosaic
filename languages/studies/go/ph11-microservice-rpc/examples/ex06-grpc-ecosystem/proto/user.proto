@@ -5,7 +5,7 @@ syntax = "proto3";
 // 无 protoc 环境也能直接 go build / go test。
 package user;
 
-option go_package = "tenetlang/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto;pb";
+option go_package = "lattice/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto;pb";
 
 // UserService：一元 RPC（GetUser）+ 服务端流式 RPC（ListUsers）
 service UserService {

@@ -12,7 +12,7 @@ import (
 	"errors"
 	"net/http"
 
-	"tenetlang/go/ph18-api-design-compat/exercises/sol-02-error-schema/errs"
+	"lattice/go/ph18-api-design-compat/exercises/sol-02-error-schema/errs"
 )
 
 // Map 把 error 翻译成 (HTTP 状态码, 对外错误结构)。调用方负责写响应，

@@ -18,8 +18,8 @@ import (
 	"net/http"
 	"time"
 
-	"tenetlang/go/ph10-database/project/internal/cache"
-	"tenetlang/go/ph10-database/project/internal/store"
+	"lattice/go/ph10-database/project/internal/cache"
+	"lattice/go/ph10-database/project/internal/store"
 )
 
 // Service 组装 Store + Cache，提供业务方法

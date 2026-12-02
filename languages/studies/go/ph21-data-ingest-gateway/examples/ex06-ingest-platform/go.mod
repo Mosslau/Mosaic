@@ -1,3 +1,3 @@
-module tenetlang/go/ph21-data-ingest-gateway/examples/ex06-ingest-platform
+module lattice/go/ph21-data-ingest-gateway/examples/ex06-ingest-platform
 
 go 1.25.0

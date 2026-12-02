@@ -14,8 +14,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/auth"
-	"tenetlang/go/ph21-data-ingest-gateway/project/internal/model"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/auth"
+	"lattice/go/ph21-data-ingest-gateway/project/internal/model"
 )
 
 func gsample(sourceID string, seq uint64) model.Sample {

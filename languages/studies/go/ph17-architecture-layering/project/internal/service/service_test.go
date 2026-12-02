@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/domain"
-	"tenetlang/go/ph17-architecture-layering/project/internal/errs"
+	"lattice/go/ph17-architecture-layering/project/internal/domain"
+	"lattice/go/ph17-architecture-layering/project/internal/errs"
 )
 
 // stubStore 测试替身：map 存数据，可按用例注入故障。

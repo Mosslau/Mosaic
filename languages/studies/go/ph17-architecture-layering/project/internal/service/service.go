@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"tenetlang/go/ph17-architecture-layering/project/internal/domain"
-	"tenetlang/go/ph17-architecture-layering/project/internal/errs"
+	"lattice/go/ph17-architecture-layering/project/internal/domain"
+	"lattice/go/ph17-architecture-layering/project/internal/errs"
 )
 
 // NodeStore 是 Service 对存储的全部需求——接口定义在使用方（本包）。

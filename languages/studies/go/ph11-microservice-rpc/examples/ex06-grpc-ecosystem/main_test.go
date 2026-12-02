@@ -10,7 +10,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	pb "tenetlang/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto"
+	pb "lattice/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem/proto"
 )
 
 // newTestEnv 起真实 gRPC server（随机端口），返回 client 与清理函数

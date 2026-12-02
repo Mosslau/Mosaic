@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"tenetlang/go/ph12-cloud-native/project/internal/metrics"
+	"lattice/go/ph12-cloud-native/project/internal/metrics"
 )
 
 // Server HTTP 服务：持有就绪状态与指标

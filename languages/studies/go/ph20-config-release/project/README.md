@@ -25,7 +25,7 @@
 
 ```
 project/
-├── go.mod                    # module tenetlang/go/ph20-config-release/project（go 1.25.0）
+├── go.mod                    # module lattice/go/ph20-config-release/project（go 1.25.0）
 ├── doc.go                    # 根包文档（依赖方向图）
 ├── e2e_test.go               # 端到端验收（离线、零第三方、可 -race）
 ├── configs/                  # 多环境配置样例 config.{dev,test,prod}.json（演示值，无真实密钥）
@@ -59,9 +59,9 @@ go run ./cmd/release-server -profile test
 go run ./cmd/release-server -profile prod -as-version v2.1.0
 
 # 3. 真实注入构建（-X 打到 internal/version 的导出变量）：
-go build -ldflags "-X tenetlang/go/ph20-config-release/project/internal/version.Version=v2.1.0 \
-    -X tenetlang/go/ph20-config-release/project/internal/version.Commit=abc1234 \
-    -X tenetlang/go/ph20-config-release/project/internal/version.BuildDate=2026-09-03T00:00:00Z" \
+go build -ldflags "-X lattice/go/ph20-config-release/project/internal/version.Version=v2.1.0 \
+    -X lattice/go/ph20-config-release/project/internal/version.Commit=abc1234 \
+    -X lattice/go/ph20-config-release/project/internal/version.BuildDate=2026-09-03T00:00:00Z" \
     -o /tmp/ph20-server ./cmd/release-server
 /tmp/ph20-server -profile prod
 ```

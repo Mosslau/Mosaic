@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/examples/ex05-concurrent
+module lattice/go/ph10-database/examples/ex05-concurrent
 
 go 1.25.0
 

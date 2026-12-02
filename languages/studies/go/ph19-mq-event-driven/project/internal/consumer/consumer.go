@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/process"
-	"tenetlang/go/ph19-mq-event-driven/project/internal/store"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/process"
+	"lattice/go/ph19-mq-event-driven/project/internal/store"
 )
 
 // Log 消费端对数据源的只读需求（接口定义在使用方；fake broker / 真 Kafka 皆可实现）。

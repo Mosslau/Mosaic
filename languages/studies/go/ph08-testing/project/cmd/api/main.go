@@ -14,8 +14,8 @@ import (
 	"log"
 	"net/http"
 
-	"tenetlang/go/ph08-testing/project/internal/api"
-	"tenetlang/go/ph08-testing/project/internal/device"
+	"lattice/go/ph08-testing/project/internal/api"
+	"lattice/go/ph08-testing/project/internal/device"
 )
 
 func main() {

@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/exercises/sol-03-redis-cache
+module lattice/go/ph10-database/exercises/sol-03-redis-cache
 
 go 1.25.0
 

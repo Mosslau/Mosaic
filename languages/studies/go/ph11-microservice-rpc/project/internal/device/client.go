@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"tenetlang/go/ph11-microservice-rpc/project/internal/breaker"
-	"tenetlang/go/ph11-microservice-rpc/project/internal/lb"
-	"tenetlang/go/ph11-microservice-rpc/project/internal/registry"
+	"lattice/go/ph11-microservice-rpc/project/internal/breaker"
+	"lattice/go/ph11-microservice-rpc/project/internal/lb"
+	"lattice/go/ph11-microservice-rpc/project/internal/registry"
 )
 
 // 可重试的瞬时错误

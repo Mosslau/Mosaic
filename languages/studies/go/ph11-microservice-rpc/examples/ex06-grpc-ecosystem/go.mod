@@ -1,4 +1,4 @@
-module tenetlang/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem
+module lattice/go/ph11-microservice-rpc/examples/ex06-grpc-ecosystem
 
 go 1.25.0
 

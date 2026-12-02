@@ -62,7 +62,7 @@ func main() {
 **要求**：
 - `internal/student` 包导出 `Student`、`Manager`，方法返回显式 `error`（空姓名/非法年龄拒绝，删除未找到返回哨兵错误 `ErrNotFound`）
 - `cmd/student-mgr/main.go` 只负责参数解析与打印，调用包前用 `errors.Is` 判断 `ErrNotFound`
-- 模块路径自定（如 `tenetlang/go/ph05-pkg-structure/exercises/sol-01-split-program`）
+- 模块路径自定（如 `lattice/go/ph05-pkg-structure/exercises/sol-01-split-program`）
 
 **验收**：`go build ./...` 通过；`go vet ./...` 零报告；`go run ./cmd/student-mgr demo` 输出添加/列表/删除全流程，非法输入被拒绝并打印原因。
 

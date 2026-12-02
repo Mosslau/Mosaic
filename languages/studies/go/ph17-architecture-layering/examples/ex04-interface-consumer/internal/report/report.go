@@ -15,7 +15,7 @@ import (
 	"context"
 	"fmt"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
+	"lattice/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
 )
 
 // ReportStore 是本包（消费方）对数据源的全部需求。

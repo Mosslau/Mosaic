@@ -9,7 +9,7 @@ package store
 import (
 	"sync"
 
-	"tenetlang/go/ph19-mq-event-driven/project/internal/model"
+	"lattice/go/ph19-mq-event-driven/project/internal/model"
 )
 
 // DeviceState 单台设备的最新快照 + 统计（模拟时序/状态库的一行）。

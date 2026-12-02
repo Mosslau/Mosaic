@@ -15,7 +15,7 @@ import (
 	"errors"
 	"testing"
 
-	"tenetlang/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
+	"lattice/go/ph17-architecture-layering/examples/ex04-interface-consumer/internal/domain"
 )
 
 // fakeStore 是测试替身：可控返回数据与错误，与真实实现互不 import。

@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/examples/ex06-redis-cache
+module lattice/go/ph10-database/examples/ex06-redis-cache
 
 go 1.25.0
 

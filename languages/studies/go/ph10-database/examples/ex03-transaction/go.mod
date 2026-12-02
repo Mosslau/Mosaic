@@ -1,4 +1,4 @@
-module tenetlang/go/ph10-database/examples/ex03-transaction
+module lattice/go/ph10-database/examples/ex03-transaction
 
 go 1.25.0
 

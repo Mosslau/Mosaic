@@ -16,8 +16,8 @@ import (
 	"net/http"
 	"time"
 
-	"tenetlang/go/ph09-web-backend/project/internal/auth"
-	"tenetlang/go/ph09-web-backend/project/internal/device"
+	"lattice/go/ph09-web-backend/project/internal/auth"
+	"lattice/go/ph09-web-backend/project/internal/device"
 )
 
 // ReportReq 上报请求体

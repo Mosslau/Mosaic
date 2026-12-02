@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"sync"
 
-	"tenetlang/go/ph05-pkg-structure/examples/ex02-device-server/internal/bus"
+	"lattice/go/ph05-pkg-structure/examples/ex02-device-server/internal/bus"
 )
 
 // Service 设备数据服务——三个 internal 包在模块内互引无障碍

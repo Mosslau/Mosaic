@@ -16,7 +16,7 @@ import (
 	"fmt"
 	"strings"
 
-	"tenetlang/go/ph17-architecture-layering/exercises/sol-03-service-unit-tests/internal/todo"
+	"lattice/go/ph17-architecture-layering/exercises/sol-03-service-unit-tests/internal/todo"
 )
 
 // Store 消费方声明的存储接口（只有 service 用得到的方法）。
