@@ -58,7 +58,7 @@ Lattice
 - 域目录按主题归口，同一目录跨季度复用（如 vehicle-algorithms 覆盖 Q3、Q4、Q7）。
 - 项目 A–K 各挂一个季度并各有目录；项目 L 为跨季度集成，验收落在协同平台 S1，不单列目录（见 [projects/](projects/README.md)）。
 
-逐季度的学习内容、平台段与季末演示物见[路线执行表](roadmap/ph01-路线图/智能电动车算法路线执行表.md)；平台段验收以 [engineering](engineering/) 各平台文档为准。
+逐季度的学习内容、平台段与季末演示物见[路线执行表](roadmap/ph01-路线图/智能电动车算法路线执行表.md)；全周期要哪些能力、各要到什么深度、什么时候补，见[技能地图](roadmap/ph01-路线图/智能电动车算法技能地图.md)；平台段验收以 [engineering](engineering/) 各平台文档为准。
 
 ## 平台工程（[`engineering/`](engineering/)）
 
@@ -72,4 +72,4 @@ Lattice
 
 ## 路线文档（[`roadmap/`](roadmap/)）
 
-[`ph01-路线图/`](roadmap/ph01-路线图/)：车辆算法三年成长路线、技术全景、路线执行表、路线图总览；与[`ph02-AI能力/`](roadmap/ph02-AI能力/)：「从个人 AI 能力到企业底座」五篇（个人 → FDE → 企业 → 数据底座 → 一人公司）。
+[`ph01-路线图/`](roadmap/ph01-路线图/)：车辆算法三年成长路线、技术全景、路线执行表、技能地图、路线图总览；与[`ph02-AI能力/`](roadmap/ph02-AI能力/)：「从个人 AI 能力到企业底座」五篇（个人 → FDE → 企业 → 数据底座 → 一人公司）。
