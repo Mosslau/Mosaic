@@ -91,10 +91,10 @@
 ### 企业版参照
 
 - **看得见**：知识库管理（文档 / 权限 / 版本）、问答与引用、Agent 编排画布、评测报告、审计回放。
-- **组件**：文档解析（PDF / OCR）、检索（OpenSearch / Elasticsearch + Milvus / Qdrant / pgvector）、RAG 与 Agent 编排（LangGraph / Dify）、LLM 网关（多模型路由、配额、成本）、内容安全、文档级 ACL、人工审批。
+- **组件**：文档解析（PDF / OCR）、检索（OpenSearch / Elasticsearch + Milvus / Qdrant / pgvector）、RAG 与 Agent 编排（LangGraph / Dify）、MCP / Agent Skills / 沙箱、LLM 网关（多模型路由、配额、成本）、内容安全、文档级 ACL、人工审批。
 - **组织**：业务方提场景；AI 平台团队供底座；评测集运营是专职角色。
 - **依赖的隐形平台**：IAM（文档级 ACL）、可观测、LLM 网关。
-- **与本文最小版的差异**：多出 LLM 网关、多租户、内容安全、成本与流量治理。
+- **与本文最小版的差异**：多出 LLM 网关、Agent 运行时与沙箱、MCP / 技能生态、多租户、内容安全、可观测与成本治理。
 
 完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../../企业版参照.md)。
 
