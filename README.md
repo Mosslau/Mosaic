@@ -51,8 +51,6 @@ Lattice
 | Q11 · M31–33 | 汽车电子与架构 | [automotive/](automotive/) | [K](projects/vehicle-edge-system/) | E1–E3、S0 |
 | Q12 · M34–36 | 车云协同 + 系统整合 | [projects/](projects/) | L | V3、A3、E3、S1 |
 
-注：
-
 平台段取自各平台「阶段与验收」表的「挂项目」列：V=数据、M=模型、A=应用、E=部署、S=协同；入口见[平台工程](engineering/)。
 
 门户 P0–P3 与公共规范 C0–C3 贯穿全周期，不逐季挂载。
