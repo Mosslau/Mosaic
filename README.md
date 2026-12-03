@@ -36,7 +36,7 @@ Lattice
 
 按 ph01 路线组织成 6 个平台 + 1 份公共规范：[统一门户](engineering/platforms/portal-platform/README.md)（接入，P0–P3）、[4 个业务平台](engineering/platforms/)（数据 V0–V3 / 模型 M0–M4 / 应用 A0–A3 / 部署 E0–E3）、[云边协同平台](engineering/platforms/vehicle-system-platform/README.md)（集成，S0–S1）、[公共规范](engineering/common/README.md)（C0–C3，含 IdP）。共 27 个阶段，当前只有设计，0 个完成。企业里对应长什么样，见[企业版参照](engineering/企业版参照.md)。
 
-## 语言学习（独立仓 [`languages/`](languages/)）
+## 语言学习（[`languages/`](languages/)）
 
 独立仓：自带 VitePress 站点与构建脚本（[languages/website/](languages/website/)），文档只引用本目录，与车辆主线无交叉，可整体拆出。
 
