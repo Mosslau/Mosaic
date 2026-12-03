@@ -114,6 +114,16 @@
 - **C0**：docker compose 起 IdP、Postgres、MinIO、portal 与 5 个服务；每个服务 `/healthz`；`make up / down / clean / seed` 四个入口；密钥从 `.env.example` 复制，不入库。
 - **C2**：OpenTelemetry 统一 trace；Prometheus + Grafana 指标；Loki 日志；GitHub Actions 跑单测与契约校验；portal → 平台 → 平台的调用链必须能在 trace 里串起来。
 
+### 企业版参照
+
+- **看得见**：开发者门户里的环境自助、流水线状态、trace 检索；统一登录与授权中心。
+- **组件**：K8s + Argo CD、Vault / KMS、Prometheus / Grafana / Loki / Jaeger、企业 IdP（Okta / Azure AD）。
+- **组织**：平台工程 / SRE / 安全合规。
+- **依赖的隐形平台**：本身就是隐形平台层（IAM、CI/CD、可观测、密钥）。
+- **与本文最小版的差异**：本规范只覆盖 compose、CI、IdP、trace 的最小闭环；企业版是独立的基础设施与治理体系。
+
+完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
+
 ## 8. 状态
 
 | 项 | 值 |

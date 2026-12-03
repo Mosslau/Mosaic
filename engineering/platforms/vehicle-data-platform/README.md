@@ -94,6 +94,16 @@ DTC 快照 ───────┘                                        ▼
 
 不引入 Kafka / Flink：ph01 的项目 A/C/D 都是离线批处理；需要实时化时再评估。
 
+### 企业版参照
+
+- **看得见**：数据地图 / 资产目录、SQL 开发 IDE、调度 DAG、质量看板、权限申请、血缘图。
+- **组件**：采集（Kafka / Flink CDC / DataX）→ 湖仓（S3/OSS + Iceberg/Hudi）→ 计算（Spark / Flink / Trino / ClickHouse / Doris）→ 调度（Airflow）→ 元数据（DataHub / Atlas）→ 质量（Great Expectations）→ 权限（Ranger）。
+- **组织**：数据平台团队 + 数据治理委员会，按域设数据 owner / steward。
+- **依赖的隐形平台**：调度中心、元数据与治理、权限、可观测、FinOps。
+- **与本文最小版的差异**：多出采集、调度、治理、权限、成本五块；规模从 GB 到 PB。
+
+完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../../企业版参照.md)。
+
 ## 9. 状态
 
 | 项 | 值 |
