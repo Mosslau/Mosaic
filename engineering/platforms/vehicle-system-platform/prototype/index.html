@@ -1,0 +1,4122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="企业级车联网 TSP 模拟控制台 · 设备接入、MQTT、Shadow、告警与指令">
+  <title>Lattice TSP · 车云接入控制台</title>
+  <style>
+    :root {
+      --bg: #f2f5f1;
+      --surface: #ffffff;
+      --surface-2: #f7f9f5;
+      --surface-3: #edf2ec;
+      --ink: #14221f;
+      --muted: #74817b;
+      --line: #dfe6df;
+      --nav: #0b191d;
+      --nav-2: #10242a;
+      --cyan: #49d6c3;
+      --cyan-strong: #16a898;
+      --lime: #c8f26d;
+      --blue: #5a86e8;
+      --orange: #f3a450;
+      --red: #e66e63;
+      --purple: #9877e8;
+      --shadow: 0 18px 46px rgba(27, 52, 43, 0.07);
+      --shadow-soft: 0 10px 28px rgba(27, 52, 43, 0.055);
+      --radius-xl: 24px;
+      --radius-lg: 17px;
+      --radius-md: 12px;
+      --sidebar-width: 238px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1518;
+      --surface: #122126;
+      --surface-2: #17282d;
+      --surface-3: #1e3439;
+      --ink: #edf5ef;
+      --muted: #91a39d;
+      --line: #293d41;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.19);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% -8%, rgba(73, 214, 195, 0.14), transparent 26%),
+        var(--bg);
+      font-family: "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid rgba(73, 214, 195, 0.27);
+      outline-offset: 2px;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 100vh;
+      padding: 23px 16px 17px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 7%, rgba(73, 214, 195, 0.17), transparent 25%),
+        radial-gradient(circle at 100% 100%, rgba(200, 242, 109, 0.08), transparent 31%),
+        linear-gradient(180deg, var(--nav), #091417 75%);
+      color: #f0f7f1;
+    }
+
+    .sidebar::after {
+      content: "";
+      position: absolute;
+      right: -95px;
+      top: 32%;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(73, 214, 195, 0.11);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(73, 214, 195, 0.025), 0 0 0 72px rgba(73, 214, 195, 0.018);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 1px 8px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--cyan);
+      color: #0c1d20;
+      font-weight: 900;
+      font-size: 17px;
+      position: relative;
+      box-shadow: 0 10px 26px rgba(73, 214, 195, 0.2);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 7px;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #0c1d20;
+      opacity: 0.5;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-caption {
+      display: block;
+      margin-top: 3px;
+      color: #7f9598;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .environment {
+      margin: 0 6px 18px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #a5b7b7;
+      font-size: 9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .environment-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(200, 242, 109, 0.1);
+    }
+
+    .environment strong {
+      color: #eaf4eb;
+      font-size: 9px;
+    }
+
+    .nav-label {
+      margin: 4px 10px 8px;
+      color: #5e7479;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-button {
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #9fb0b2;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+
+    .nav-button svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.78;
+      flex: 0 0 16px;
+    }
+
+    .nav-button:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .nav-button.is-active {
+      background: var(--cyan);
+      color: #0c1e20;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(73, 214, 195, 0.13);
+    }
+
+    .nav-button.is-active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      display: grid;
+      place-items: center;
+      border-radius: 99px;
+      background: rgba(230, 110, 99, 0.18);
+      color: #ff9a91;
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .nav-button.is-active .nav-badge {
+      background: #0c1e20;
+      color: var(--cyan);
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+      min-height: 14px;
+    }
+
+    .sim-card {
+      position: relative;
+      z-index: 1;
+      margin: 8px 2px 14px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .sim-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sim-kicker {
+      color: var(--cyan);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .sim-state {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #9badad;
+      font-size: 8px;
+    }
+
+    .sim-state i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px rgba(200, 242, 109, 0.08);
+    }
+
+    .sim-title {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sim-copy {
+      margin: 0 0 12px;
+      color: #788e91;
+      font-size: 9px;
+      line-height: 1.55;
+    }
+
+    .sim-track {
+      height: 4px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .sim-track span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      transition: width 300ms ease;
+    }
+
+    .sim-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: #6f8589;
+      font-size: 8px;
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 7px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.065);
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: linear-gradient(140deg, #d6f29f, #8dcf9d);
+      color: #173027;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .user-name {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .user-role {
+      display: block;
+      margin-top: 2px;
+      color: #74898d;
+      font-size: 8px;
+    }
+
+    .user-more {
+      margin-left: auto;
+      color: #6e8387;
+      letter-spacing: 0.08em;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(119, 139, 128, 0.15);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(17px);
+    }
+
+    .mobile-menu {
+      display: none;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .breadcrumb {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+    }
+
+    .breadcrumb-root {
+      color: var(--muted);
+    }
+
+    .breadcrumb-sep {
+      color: #b2beb8;
+    }
+
+    .breadcrumb-current {
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-spacer {
+      flex: 1;
+    }
+
+    .live-sim {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid rgba(22, 168, 152, 0.18);
+      border-radius: 99px;
+      background: rgba(73, 214, 195, 0.07);
+      color: #178d83;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .live-sim i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan-strong);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        box-shadow: 0 0 0 5px rgba(73, 214, 195, 0.09);
+      }
+    }
+
+    .top-button {
+      height: 35px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+
+    .top-button:hover {
+      transform: translateY(-1px);
+      border-color: #b9c8c0;
+    }
+
+    .icon-button {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .page-content {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 28px 38px;
+    }
+
+    .view {
+      display: none;
+      animation: view-in 220ms ease both;
+    }
+
+    .view.is-active {
+      display: block;
+    }
+
+    @keyframes view-in {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+    }
+
+    .hero {
+      min-height: 202px;
+      padding: 30px 34px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      gap: 28px;
+      align-items: center;
+      border: 1px solid rgba(116, 137, 126, 0.18);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.95), rgba(244, 250, 244, 0.9)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .hero {
+      background:
+        linear-gradient(115deg, rgba(18, 33, 38, 0.97), rgba(19, 39, 38, 0.94)),
+        var(--surface);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(86, 113, 99, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(86, 113, 99, 0.045) 1px, transparent 1px);
+      background-size: 31px 31px;
+      mask-image: linear-gradient(90deg, transparent 5%, #000 80%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      right: -120px;
+      top: -188px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(73, 214, 195, 0.22), rgba(73, 214, 195, 0) 67%);
+      pointer-events: none;
+    }
+
+    .hero-copy,
+    .broker-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 13px;
+      padding: 5px 9px;
+      border-radius: 99px;
+      background: var(--surface-3);
+      color: #60716a;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    [data-theme="dark"] .eyebrow {
+      color: #afc0b9;
+    }
+
+    .eyebrow i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan-strong);
+      box-shadow: 0 0 0 4px rgba(73, 214, 195, 0.1);
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 690px;
+      font-size: clamp(27px, 3vw, 42px);
+      line-height: 1.13;
+      letter-spacing: -0.045em;
+    }
+
+    .hero h1 span {
+      color: #71807a;
+    }
+
+    [data-theme="dark"] .hero h1 span {
+      color: #9cadA6;
+    }
+
+    .hero-copy p {
+      margin: 14px 0 19px;
+      max-width: 630px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      min-height: 39px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    .button-primary {
+      background: var(--cyan);
+      color: #0c1f20;
+      box-shadow: 0 8px 20px rgba(22, 168, 152, 0.16);
+    }
+
+    .button-primary:hover {
+      background: #67e4d3;
+      box-shadow: 0 10px 25px rgba(22, 168, 152, 0.22);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .button-ghost {
+      min-height: 31px;
+      padding: 0 10px;
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .button-danger {
+      border-color: rgba(230, 110, 99, 0.2);
+      background: rgba(230, 110, 99, 0.08);
+      color: #bd4e45;
+    }
+
+    .broker-card {
+      padding: 18px;
+      border-radius: 17px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(200, 242, 109, 0.13), transparent 38%),
+        #0d2025;
+      color: #edf6f0;
+      box-shadow: 0 18px 38px rgba(4, 23, 27, 0.22);
+    }
+
+    .broker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .broker-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .broker-title i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(200, 242, 109, 0.09);
+    }
+
+    .broker-region {
+      color: #738c8f;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+    }
+
+    .broker-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 15px 0 13px;
+    }
+
+    .broker-stat {
+      min-width: 0;
+    }
+
+    .broker-stat span {
+      display: block;
+      color: #718a8d;
+      font-size: 8px;
+    }
+
+    .broker-stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 18px;
+      letter-spacing: -0.035em;
+    }
+
+    .broker-wave {
+      width: 100%;
+      height: 51px;
+      display: block;
+    }
+
+    .broker-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 5px;
+      color: #6e8588;
+      font-size: 8px;
+    }
+
+    .broker-foot strong {
+      color: #d8e7dc;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      margin: 17px 0;
+    }
+
+    .stat-card {
+      min-height: 108px;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      transition: 160ms ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .stat-icon {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-3);
+    }
+
+    .stat-value {
+      margin: 12px 0 6px;
+      font-size: 26px;
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .stat-value small {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .stat-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #8c9994;
+      font-size: 8px;
+    }
+
+    .positive {
+      color: var(--cyan-strong);
+      font-weight: 800;
+    }
+
+    .warning {
+      color: #c27822;
+      font-weight: 800;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.72fr);
+      gap: 17px;
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(310px, 0.75fr);
+      gap: 17px;
+      margin-top: 17px;
+    }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 19px 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+    }
+
+    .card-caption {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 8px;
+      line-height: 1.55;
+    }
+
+    .card-link {
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: var(--cyan-strong);
+      font-size: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fleet-map {
+      height: 302px;
+      margin: 13px 16px 16px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:
+        linear-gradient(rgba(89, 121, 109, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89, 121, 109, 0.045) 1px, transparent 1px),
+        var(--surface-2);
+      background-size: 28px 28px;
+    }
+
+    [data-theme="dark"] .fleet-map {
+      background:
+        linear-gradient(rgba(117, 156, 142, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(117, 156, 142, 0.05) 1px, transparent 1px),
+        var(--surface-2);
+      background-size: 28px 28px;
+    }
+
+    .map-water {
+      position: absolute;
+      right: -35px;
+      bottom: -65px;
+      width: 230px;
+      height: 210px;
+      border-radius: 50% 35% 0 55%;
+      background: rgba(90, 134, 232, 0.055);
+      transform: rotate(-18deg);
+    }
+
+    .map-road {
+      position: absolute;
+      left: 10%;
+      right: 8%;
+      top: 51%;
+      height: 1px;
+      background: rgba(97, 128, 117, 0.13);
+      transform: rotate(-8deg);
+    }
+
+    .map-road.second {
+      top: 32%;
+      left: 22%;
+      right: 20%;
+      transform: rotate(21deg);
+    }
+
+    .map-city {
+      position: absolute;
+      color: #90a099;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .map-city.a {
+      top: 16%;
+      left: 12%;
+    }
+
+    .map-city.b {
+      top: 61%;
+      left: 42%;
+    }
+
+    .map-city.c {
+      right: 12%;
+      top: 29%;
+    }
+
+    .map-marker {
+      position: absolute;
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--cyan-strong);
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(17, 77, 70, 0.2);
+      cursor: pointer;
+      transition: 180ms ease;
+      z-index: 2;
+    }
+
+    .map-marker:hover {
+      transform: translate(-50%, -50%) scale(1.13);
+      z-index: 4;
+    }
+
+    .map-marker.offline {
+      background: #a3ada8;
+      box-shadow: none;
+    }
+
+    .map-marker.alert {
+      background: var(--red);
+      animation: marker-pulse 2s infinite;
+    }
+
+    @keyframes marker-pulse {
+      50% {
+        box-shadow: 0 0 0 9px rgba(230, 110, 99, 0);
+      }
+    }
+
+    .map-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 11px;
+      display: flex;
+      gap: 12px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 4px;
+      border-radius: 50%;
+      background: var(--cyan-strong);
+    }
+
+    .legend-dot.warn {
+      background: var(--red);
+    }
+
+    .legend-dot.off {
+      background: #a3ada8;
+    }
+
+    .stream-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 380px;
+    }
+
+    .stream {
+      flex: 1;
+      padding: 12px 16px 14px;
+      overflow: hidden;
+    }
+
+    .stream-message {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      animation: message-in 230ms ease both;
+    }
+
+    .stream-message:last-child {
+      border-bottom: 0;
+    }
+
+    .stream-message:hover .message-topic {
+      color: var(--cyan-strong);
+    }
+
+    @keyframes message-in {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+    }
+
+    .message-qos {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-3);
+      color: #6e7e77;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .message-qos.p0 {
+      background: rgba(230, 110, 99, 0.12);
+      color: #b94e45;
+    }
+
+    .message-qos.p1 {
+      background: rgba(243, 164, 80, 0.14);
+      color: #a9661d;
+    }
+
+    .message-topic {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+      font-weight: 700;
+      transition: color 130ms ease;
+    }
+
+    .message-detail {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 7px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .message-time {
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 7px;
+    }
+
+    .event-list {
+      padding: 10px 17px 15px;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 25px minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: start;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .event-item:last-child {
+      border-bottom: 0;
+    }
+
+    .event-icon {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(73, 214, 195, 0.1);
+      color: var(--cyan-strong);
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .event-icon.warn {
+      background: rgba(243, 164, 80, 0.12);
+      color: #b17127;
+    }
+
+    .event-icon.danger {
+      background: rgba(230, 110, 99, 0.12);
+      color: #ba4e45;
+    }
+
+    .event-item strong {
+      display: block;
+      font-size: 8px;
+      line-height: 1.45;
+    }
+
+    .event-item span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 7px;
+      line-height: 1.45;
+    }
+
+    .event-time {
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 7px;
+    }
+
+    .operator-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px 16px 16px;
+    }
+
+    .operator-action {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-2);
+      text-align: left;
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+
+    .operator-action:hover {
+      border-color: rgba(22, 168, 152, 0.36);
+      background: rgba(73, 214, 195, 0.055);
+    }
+
+    .operator-action i {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--cyan-strong);
+      font-style: normal;
+    }
+
+    .operator-action strong {
+      display: block;
+      font-size: 8px;
+    }
+
+    .operator-action span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 7px;
+      line-height: 1.45;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 4px 0 19px;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.035em;
+    }
+
+    .page-head p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .page-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-box {
+      min-width: 220px;
+      max-width: 390px;
+      height: 33px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 9px;
+    }
+
+    .filter-chip {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.is-active {
+      border-color: rgba(22, 168, 152, 0.3);
+      background: rgba(73, 214, 195, 0.1);
+      color: #188f85;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      padding: 9px 16px;
+      background: var(--surface-2);
+      color: #8b9993;
+      font-size: 7px;
+      font-weight: 800;
+      text-align: left;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      font-size: 8px;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 130ms ease;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-2);
+    }
+
+    .vehicle-cell {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .vehicle-avatar {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-3);
+      color: #5c7067;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .vehicle-cell strong {
+      display: block;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+    }
+
+    .vehicle-cell span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 99px;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .status::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-good {
+      background: rgba(22, 168, 152, 0.1);
+      color: #178d83;
+    }
+
+    .status-warn {
+      background: rgba(243, 164, 80, 0.13);
+      color: #b06a1c;
+    }
+
+    .status-danger {
+      background: rgba(230, 110, 99, 0.12);
+      color: #ba4f46;
+    }
+
+    .status-offline {
+      background: rgba(127, 143, 137, 0.12);
+      color: #7d8a85;
+    }
+
+    .status-info {
+      background: rgba(90, 134, 232, 0.1);
+      color: #5275c9;
+    }
+
+    .mini-bar {
+      width: 40px;
+      height: 4px;
+      display: inline-block;
+      margin-right: 6px;
+      border-radius: 99px;
+      background: var(--surface-3);
+      overflow: hidden;
+      vertical-align: middle;
+    }
+
+    .mini-bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--cyan-strong);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      gap: 17px;
+    }
+
+    .three-column {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .topic-tree {
+      padding: 16px;
+    }
+
+    .tree-group {
+      margin-bottom: 13px;
+    }
+
+    .tree-root {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .tree-root i {
+      width: 8px;
+      height: 8px;
+      border: 1px solid #94a59d;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 9px 8px 23px;
+      border-left: 1px solid var(--line);
+      margin-left: 4px;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .topic-row:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .topic-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .topic-tag {
+      margin-left: auto;
+      padding: 3px 5px;
+      border-radius: 5px;
+      background: var(--surface-3);
+      color: var(--muted);
+      font-size: 6px;
+    }
+
+    .form-card {
+      padding: 19px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 37px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: 0;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 9px;
+    }
+
+    .acl-result {
+      margin-top: 12px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+      line-height: 1.6;
+      min-height: 54px;
+    }
+
+    .acl-result.allow {
+      border-color: rgba(22, 168, 152, 0.24);
+      background: rgba(73, 214, 195, 0.07);
+      color: #178d83;
+    }
+
+    .acl-result.deny {
+      border-color: rgba(230, 110, 99, 0.24);
+      background: rgba(230, 110, 99, 0.065);
+      color: #b84e46;
+    }
+
+    .rule-list {
+      padding: 8px 18px 14px;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 9px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 8px;
+      line-height: 1.5;
+    }
+
+    .rule-item:last-child {
+      border-bottom: 0;
+    }
+
+    .rule-item i {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: var(--cyan-strong);
+    }
+
+    .rule-item span {
+      color: var(--muted);
+    }
+
+    .message-feed {
+      min-height: 470px;
+      max-height: 620px;
+      overflow: auto;
+      padding: 7px 16px 15px;
+    }
+
+    .feed-row {
+      display: grid;
+      grid-template-columns: 31px minmax(0, 1fr) 75px 52px;
+      gap: 9px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .feed-row:hover {
+      background: var(--surface-2);
+    }
+
+    .feed-row:hover .feed-topic {
+      color: var(--cyan-strong);
+    }
+
+    .feed-topic {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .feed-sub {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .feed-size,
+    .feed-time {
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 7px;
+    }
+
+    .feed-time {
+      text-align: right;
+    }
+
+    .alert-lanes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .alert-lane {
+      min-height: 94px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .alert-lane.p0 {
+      border-top: 3px solid var(--red);
+    }
+
+    .alert-lane.p1 {
+      border-top: 3px solid var(--orange);
+    }
+
+    .alert-lane.p2 {
+      border-top: 3px solid var(--blue);
+    }
+
+    .alert-lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .alert-lane strong {
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .data-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .data-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .data-card-label {
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .data-card-value {
+      margin-top: 8px;
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+    }
+
+    .data-card-note {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .offline-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 17px;
+      margin-bottom: 17px;
+    }
+
+    .offline-flow {
+      padding: 20px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 20px;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 92px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-2);
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "›";
+      position: absolute;
+      right: -6px;
+      top: 34px;
+      z-index: 2;
+      color: #9ba9a3;
+      font-size: 12px;
+    }
+
+    .flow-step-number {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 11px;
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 8px;
+    }
+
+    .flow-step span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 7px;
+      line-height: 1.45;
+    }
+
+    .offline-control {
+      padding: 20px;
+    }
+
+    .buffer-meter {
+      margin: 17px 0;
+      padding: 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .buffer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 8px;
+    }
+
+    .buffer-top strong {
+      font-size: 13px;
+    }
+
+    .buffer-track {
+      height: 7px;
+      margin: 10px 0 8px;
+      border-radius: 99px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .buffer-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--orange);
+      transition: width 350ms ease;
+    }
+
+    .buffer-note {
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .command-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.72fr) minmax(0, 1.28fr);
+      gap: 17px;
+    }
+
+    .command-history {
+      padding-bottom: 8px;
+    }
+
+    .command-item {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 17px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .command-item:last-child {
+      border-bottom: 0;
+    }
+
+    .command-icon {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-3);
+      color: var(--cyan-strong);
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .command-item strong {
+      display: block;
+      font-size: 8px;
+    }
+
+    .command-item span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .command-status {
+      text-align: right;
+    }
+
+    .command-status time {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 6px;
+    }
+
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 17px;
+    }
+
+    .shadow-hero {
+      padding: 20px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(73, 214, 195, 0.13), transparent 35%),
+        var(--surface);
+    }
+
+    .shadow-vehicle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shadow-vehicle-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #10252a;
+      color: var(--cyan);
+    }
+
+    .shadow-vehicle h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .shadow-vehicle p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+    }
+
+    .reported-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .reported-item {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .reported-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    .reported-item strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .shadow-json {
+      margin: 18px 0 0;
+      padding: 14px;
+      border-radius: 11px;
+      background: #0d2025;
+      color: #cfe5da;
+      overflow: auto;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+      line-height: 1.7;
+    }
+
+    .shadow-json .key {
+      color: #8fd0c8;
+    }
+
+    .shadow-json .value {
+      color: #d9f1a7;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toggle-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .toggle-row span {
+      font-size: 8px;
+    }
+
+    .toggle {
+      width: 34px;
+      height: 19px;
+      padding: 2px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--surface-3);
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+
+    .toggle::after {
+      content: "";
+      display: block;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(22, 42, 34, 0.12);
+      transition: transform 150ms ease;
+    }
+
+    .toggle.on {
+      background: var(--cyan-strong);
+    }
+
+    .toggle.on::after {
+      transform: translateX(15px);
+    }
+
+    .json-lines {
+      margin: 15px 0 0;
+      padding: 15px;
+      max-height: 520px;
+      overflow: auto;
+      border-radius: 11px;
+      background: #0d2025;
+      color: #c9e0d5;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 8px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .empty-state {
+      padding: 42px 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 9px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      visibility: hidden;
+      opacity: 0;
+      background: rgba(4, 17, 20, 0.34);
+      backdrop-filter: blur(3px);
+      transition: 180ms ease;
+    }
+
+    .drawer-backdrop.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      width: min(440px, 95vw);
+      padding: 22px;
+      overflow-y: auto;
+      background: var(--surface);
+      box-shadow: -24px 0 65px rgba(7, 24, 27, 0.2);
+      transform: translateX(105%);
+      transition: transform 230ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 19px;
+    }
+
+    .drawer-kicker {
+      color: var(--muted);
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .drawer h2 {
+      margin: 6px 0 0;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+
+    .close-button {
+      width: 33px;
+      height: 33px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .drawer-kv {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 8px 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-2);
+      font-size: 8px;
+    }
+
+    .drawer-kv dt {
+      color: var(--muted);
+    }
+
+    .drawer-kv dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      visibility: hidden;
+      opacity: 0;
+      background: rgba(5, 18, 21, 0.42);
+      backdrop-filter: blur(4px);
+      transition: 160ms ease;
+    }
+
+    .modal-backdrop.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal {
+      width: min(460px, 96vw);
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: 0 28px 70px rgba(5, 20, 24, 0.22);
+      transform: translateY(9px) scale(0.985);
+      transition: 160ms ease;
+    }
+
+    .modal-backdrop.is-open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 19px;
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 130;
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      max-width: 360px;
+      min-width: 240px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 12px 13px;
+      border: 1px solid rgba(73, 214, 195, 0.17);
+      border-radius: 11px;
+      background: #0d2025;
+      color: #edf5ef;
+      box-shadow: 0 16px 38px rgba(4, 19, 22, 0.26);
+      font-size: 8px;
+      line-height: 1.55;
+      animation: toast-in 190ms ease both;
+    }
+
+    .toast::before {
+      content: "✓";
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 18px;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #0b2022;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .toast.is-leaving {
+      animation: toast-out 170ms ease both;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes toast-out {
+      to {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    @media (max-width: 1160px) {
+      .dashboard-grid,
+      .lower-grid,
+      .two-column,
+      .offline-hero,
+      .command-grid,
+      .shadow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .three-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --sidebar-width: 214px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+
+      .broker-card {
+        max-width: 520px;
+      }
+
+      .operator-grid,
+      .data-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .reported-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 238px;
+        transform: translateX(-105%);
+        transition: transform 210ms ease;
+        box-shadow: 24px 0 65px rgba(1, 14, 17, 0.3);
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu {
+        display: grid;
+      }
+
+      .breadcrumb-root,
+      .breadcrumb-sep,
+      .live-sim {
+        display: none;
+      }
+
+      .topbar {
+        height: 61px;
+        padding: 0 14px;
+      }
+
+      .top-button span {
+        display: none;
+      }
+
+      .page-content {
+        padding: 17px 14px 32px;
+      }
+
+      .hero {
+        padding: 23px 19px;
+        border-radius: 20px;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .stats-grid {
+        gap: 9px;
+      }
+
+      .stat-card {
+        min-height: 100px;
+        padding: 14px;
+      }
+
+      .stat-value {
+        font-size: 23px;
+      }
+
+      .fleet-map {
+        height: 260px;
+        margin: 11px 10px 11px;
+      }
+
+      .stream {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .page-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .page-head h1 {
+        font-size: 22px;
+      }
+
+      .page-actions {
+        width: 100%;
+      }
+
+      .page-actions .button {
+        flex: 1;
+      }
+
+      .table-card {
+        overflow-x: auto;
+      }
+
+      .table-card table {
+        min-width: 760px;
+      }
+
+      .alert-lanes,
+      .three-column {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-step {
+        min-height: 80px;
+      }
+
+      .flow-step:not(:last-child)::after {
+        content: "⌄";
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -13px;
+      }
+
+      .feed-row {
+        grid-template-columns: 29px minmax(0, 1fr) 52px;
+      }
+
+      .feed-size {
+        display: none;
+      }
+
+      .reported-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shadow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toast-region {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .toast {
+        min-width: 0;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .top-button {
+        width: 35px;
+        padding: 0;
+      }
+
+      .table-tools {
+        flex-wrap: wrap;
+      }
+
+      .search-box {
+        min-width: 0;
+        flex-basis: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">T</div>
+        <div>
+          <span class="brand-name">Lattice TSP</span>
+          <span class="brand-caption">Connected vehicle cloud</span>
+        </div>
+      </div>
+
+      <div class="environment">
+        <span class="environment-dot"></span>
+        <strong>SIMULATOR</strong>
+        <span id="sidebarVehicleCount">8 vehicles</span>
+      </div>
+
+      <div class="nav-label">Operations</div>
+      <nav class="nav" aria-label="TSP 产品导航">
+        <button class="nav-button is-active" type="button" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>运行总览</span>
+        </button>
+        <button class="nav-button" type="button" data-view="devices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V9l8-4 8 4v8l-8 4-8-4Z"/><path d="m4 9 8 4 8-4M12 13v8"/></svg>
+          <span>设备与车辆</span>
+        </button>
+        <button class="nav-button" type="button" data-view="topics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v5H4zM13 14h7v5h-7z"/><path d="M7.5 10v4h9"/></svg>
+          <span>Topic 与 ACL</span>
+        </button>
+        <button class="nav-button" type="button" data-view="stream">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 8 9l4 8 4-11 4 8"/><path d="M3 21h18"/></svg>
+          <span>MQTT 消息流</span>
+        </button>
+        <button class="nav-button" type="button" data-view="alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span>告警优先通道</span>
+          <span class="nav-badge" id="alertNavBadge">2</span>
+        </button>
+        <button class="nav-button" type="button" data-view="offline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H7"/><path d="m9 12-3 3 3 3"/><path d="M19 4v16"/></svg>
+          <span>离线与补传</span>
+        </button>
+        <button class="nav-button" type="button" data-view="commands">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 5 7 7-7 7"/><path d="M12 19h8"/></svg>
+          <span>指令与回执</span>
+        </button>
+        <button class="nav-button" type="button" data-view="shadow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>
+          <span>Vehicle Shadow</span>
+        </button>
+        <button class="nav-button" type="button" data-view="archive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 5v4"/><path d="M8 13h8M8 16h5"/></svg>
+          <span>原始消息归档</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sim-card">
+        <div class="sim-top">
+          <span class="sim-kicker">TSP SIMULATION</span>
+          <span class="sim-state"><i></i><span id="simStateText">RUNNING</span></span>
+        </div>
+        <p class="sim-title">8 台虚拟车辆正在接入</p>
+        <p class="sim-copy">模拟 MQTT 连接、断网缓存、消息补传和指令生命周期。</p>
+        <div class="sim-track"><span id="simProgress"></span></div>
+        <div class="sim-foot"><span>S0 车云链路</span><strong id="simPercent">72%</strong></div>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar">LY</div>
+        <div>
+          <span class="user-name">林野</span>
+          <span class="user-role">sys-operator</span>
+        </div>
+        <span class="user-more" aria-hidden="true">···</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="打开导航">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <span class="breadcrumb-root">车联网 TSP</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">运行总览</span>
+        </div>
+        <div class="top-spacer"></div>
+        <span class="live-sim"><i></i>SIMULATOR LIVE</span>
+        <button class="top-button" id="simToggle" type="button">
+          <svg id="simToggleIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>
+          <span id="simToggleText">暂停模拟</span>
+        </button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="系统通知">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+      </header>
+
+      <div class="page-content">
+        <section class="view is-active" id="view-overview" data-title="运行总览">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><i></i>TSP / CONNECTED VEHICLE CONTROL PLANE</div>
+              <h1>8 台虚拟车辆，<br><span>连接一条可信的车云通道。</span></h1>
+              <p>从设备认证、MQTT 上报、优先级队列到指令回执和 Shadow，在一个控制台观察完整车云生命周期。</p>
+              <div class="hero-actions">
+                <button class="button button-primary" type="button" data-go="devices">注册虚拟车辆</button>
+                <button class="button button-secondary" type="button" data-go="stream">
+                  <span class="live-sim" style="display:inline-flex;padding:0;border:0;background:transparent"><i></i></span>
+                  查看 MQTT 消息流
+                </button>
+              </div>
+            </div>
+            <div class="broker-card">
+              <div class="broker-top">
+                <span class="broker-title"><i></i>MQTT BROKER</span>
+                <span class="broker-region">cn-east-1 · mqtts</span>
+              </div>
+              <div class="broker-stats">
+                <div class="broker-stat"><span>连接</span><strong id="brokerConnections">6</strong></div>
+                <div class="broker-stat"><span>消息 / 分</span><strong id="brokerRate">42</strong></div>
+                <div class="broker-stat"><span>P99</span><strong>46<small style="font-size:8px">ms</small></strong></div>
+              </div>
+              <svg class="broker-wave" viewBox="0 0 400 51" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#49d6c3" stop-opacity=".2"/>
+                    <stop offset="1" stop-color="#49d6c3" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 39 C25 39 34 25 56 29 S92 43 116 30 S148 8 175 16 S210 39 235 27 S266 15 292 21 S330 8 400 13 L400 51 L0 51Z" fill="url(#waveFill)"/>
+                <path d="M0 39 C25 39 34 25 56 29 S92 43 116 30 S148 8 175 16 S210 39 235 27 S266 15 292 21 S330 8 400 13" fill="none" stroke="#49d6c3" stroke-width="1.5"/>
+              </svg>
+              <div class="broker-foot">
+                <span>TLS 1.3 <strong>已启用</strong></span>
+                <span>ACL <strong>正常</strong></span>
+                <span>队列 <strong id="brokerQueue">12</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-head"><span>虚拟车辆</span><span class="stat-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 16h16M6 16l2-6h8l2 6"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg>
+              </span></div>
+              <div class="stat-value" id="totalVehicles">8 <small>台</small></div>
+              <div class="stat-meta"><span class="positive" id="onlineVehiclesText">6 在线</span><span>2 台离线缓存</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>上行消息</span><span class="stat-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17 12 4l7 13"/><path d="M8 14h8"/></svg>
+              </span></div>
+              <div class="stat-value" id="messageCount">12,486 <small>条</small></div>
+              <div class="stat-meta"><span class="positive">↑ 8.4%</span><span>最近 30 分钟</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>去重拦截</span><span class="stat-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5h14v14H5z"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
+              </span></div>
+              <div class="stat-value" id="dedupeCount">37 <small>条</small></div>
+              <div class="stat-meta"><span class="positive">100%</span><span>幂等处理</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>待处理告警</span><span class="stat-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 9v5M12 17h.01"/></svg>
+              </span></div>
+              <div class="stat-value" id="openAlertCount">2 <small>条</small></div>
+              <div class="stat-meta"><span class="warning">1 × P0</span><span>需要确认</span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">虚拟车队连接地图</h2>
+                  <p class="card-caption">位置为模拟数据 · 点击车辆查看设备与 Shadow</p>
+                </div>
+                <button class="card-link" type="button" data-go="devices">全部设备 →</button>
+              </div>
+              <div class="fleet-map" id="fleetMap">
+                <div class="map-water"></div>
+                <div class="map-road"></div>
+                <div class="map-road second"></div>
+                <span class="map-city a">SHANGHAI</span>
+                <span class="map-city b">HANGZHOU</span>
+                <span class="map-city c">NINGBO</span>
+                <div class="map-legend">
+                  <span><i class="legend-dot"></i>在线</span>
+                  <span><i class="legend-dot warn"></i>告警</span>
+                  <span><i class="legend-dot off"></i>离线</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card stream-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">实时 MQTT 消息</h2>
+                  <p class="card-caption">Shared subscription → ingest</p>
+                </div>
+                <button class="card-link" type="button" data-go="stream">消息中心 →</button>
+              </div>
+              <div class="stream" id="miniStream"></div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">最近事件</h2>
+                  <p class="card-caption">设备、队列与指令生命周期</p>
+                </div>
+              </div>
+              <div class="event-list" id="eventList"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">快捷操作</h2>
+                  <p class="card-caption">验证 TSP 关键链路</p>
+                </div>
+              </div>
+              <div class="operator-grid">
+                <button class="operator-action" type="button" data-go="offline">
+                  <i>↯</i><strong>模拟断网</strong><span>缓存消息并验证补传</span>
+                </button>
+                <button class="operator-action" type="button" data-go="commands">
+                  <i>›_</i><strong>下发指令</strong><span>观察 PUBACK 与执行回执</span>
+                </button>
+                <button class="operator-action" type="button" data-inject-alert>
+                  <i>!</i><strong>注入 P0 告警</strong><span>验证优先通道与去重</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-devices" data-title="设备与车辆">
+          <div class="page-head">
+            <div>
+              <h1>设备与车辆</h1>
+              <p>设备证书、MQTT Client、车辆绑定和上报策略的统一注册中心。</p>
+            </div>
+            <div class="page-actions">
+              <button class="button button-secondary" type="button" id="seedVehicle">重置 8 台</button>
+              <button class="button button-primary" type="button" id="openRegister">＋ 注册虚拟车辆</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-head"><span>已注册设备</span></div><div class="stat-value" id="registeredCount">8</div><div class="stat-meta"><span>device_id 唯一</span></div></article>
+            <article class="stat-card"><div class="stat-head"><span>在线连接</span></div><div class="stat-value" id="deviceOnlineCount">6</div><div class="stat-meta"><span class="positive">TLS 1.3</span><span>mTLS / Token</span></div></article>
+            <article class="stat-card"><div class="stat-head"><span>证书有效</span></div><div class="stat-value">100%</div><div class="stat-meta"><span>最早 218 天后到期</span></div></article>
+            <article class="stat-card"><div class="stat-head"><span>待补传车辆</span></div><div class="stat-value" id="offlineVehicleCount">2</div><div class="stat-meta"><span class="warning">离线缓存中</span></div></article>
+          </div>
+
+          <article class="card table-card">
+            <div class="table-tools">
+              <label class="search-box">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input type="search" id="deviceSearch" placeholder="搜索 vehicle_id、device_id 或 VIN" aria-label="搜索设备">
+              </label>
+              <button class="filter-chip is-active" type="button" data-device-filter="all">全部</button>
+              <button class="filter-chip" type="button" data-device-filter="online">在线</button>
+              <button class="filter-chip" type="button" data-device-filter="offline">离线</button>
+              <button class="filter-chip" type="button" data-device-filter="alert">告警</button>
+            </div>
+            <table>
+              <thead><tr><th>车辆 / 设备</th><th>VIN</th><th>MQTT 连接</th><th>证书</th><th>上报策略</th><th>Shadow</th><th>缓存</th><th>状态</th></tr></thead>
+              <tbody id="deviceTableBody"></tbody>
+            </table>
+          </article>
+        </section>
+
+        <section class="view" id="view-topics" data-title="Topic 与 ACL">
+          <div class="page-head">
+            <div>
+              <h1>Topic 与 ACL</h1>
+              <p>每台设备只能发布自己的 Topic；通配订阅和共享订阅由云端服务账号使用。</p>
+            </div>
+            <span class="status status-good">Broker ACL 已启用</span>
+          </div>
+
+          <div class="two-column">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Topic 命名空间</h2>
+                  <p class="card-caption">版本、车辆与消息类别分层，不按单个信号建 Topic</p>
+                </div>
+              </div>
+              <div class="topic-tree">
+                <div class="tree-group">
+                  <div class="tree-root"><i></i>v1/vehicles/{vehicle_id}</div>
+                  <div class="topic-row"><strong>telemetry/1s</strong><span class="topic-tag">QoS 1 · 上行</span></div>
+                  <div class="topic-row"><strong>telemetry/10s</strong><span class="topic-tag">QoS 1 · 上行</span></div>
+                  <div class="topic-row"><strong>location/10s</strong><span class="topic-tag">QoS 1 · 上行</span></div>
+                  <div class="topic-row"><strong>status</strong><span class="topic-tag">Retained</span></div>
+                  <div class="topic-row"><strong>event</strong><span class="topic-tag">事件</span></div>
+                  <div class="topic-row"><strong>alarm</strong><span class="topic-tag">优先</span></div>
+                  <div class="topic-row"><strong>fault</strong><span class="topic-tag">QoS 1</span></div>
+                  <div class="topic-row"><strong>cmd</strong><span class="topic-tag">下行</span></div>
+                  <div class="topic-row"><strong>cmd_reply</strong><span class="topic-tag">回执</span></div>
+                </div>
+                <div class="tree-group">
+                  <div class="tree-root"><i></i>cloud ingest subscriptions</div>
+                  <div class="topic-row"><strong>v1/vehicles/+/alarm</strong><span class="topic-tag">P0 lane</span></div>
+                  <div class="topic-row"><strong>$share/ingest/v1/vehicles/+/telemetry/#</strong><span class="topic-tag">Shared</span></div>
+                  <div class="topic-row"><strong>v1/vehicles/+/cmd_reply</strong><span class="topic-tag">Command</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card form-card">
+              <h2 class="card-title">ACL 策略测试</h2>
+              <p class="card-caption" style="margin-bottom:17px">选择设备向任意 Topic 发布，观察 Broker 的授权结果。</p>
+              <div class="field">
+                <label for="aclVehicle">认证设备</label>
+                <select class="select" id="aclVehicle"></select>
+              </div>
+              <div class="field">
+                <label for="aclTopic">发布 Topic</label>
+                <select class="select" id="aclTopic">
+                  <option value="telemetry">v1/vehicles/{self}/telemetry/1s</option>
+                  <option value="alarm">v1/vehicles/{self}/alarm</option>
+                  <option value="cmd">v1/vehicles/{self}/cmd</option>
+                  <option value="other">v1/vehicles/{other}/telemetry/1s</option>
+                  <option value="broadcast">v1/vehicles/all/alarm</option>
+                </select>
+              </div>
+              <button class="button button-primary" type="button" id="testAcl" style="width:100%">执行 Publish 测试</button>
+              <div class="acl-result" id="aclResult">等待执行 ACL 校验…</div>
+            </article>
+          </div>
+
+          <article class="card" style="margin-top:17px">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">ACL 设计原则</h2>
+                <p class="card-caption">设备身份与 Topic 权限由 Broker 强制执行</p>
+              </div>
+            </div>
+            <div class="rule-list">
+              <div class="rule-item"><i></i><div>设备只能发布自己的上行 Topic。<span>禁止跨车辆发布、禁止订阅其他车辆消息。</span></div></div>
+              <div class="rule-item"><i></i><div>设备不能发布云端保留 Topic。<span>例如云端配置、模型下发和运维广播必须由服务账号发布。</span></div></div>
+              <div class="rule-item"><i></i><div>告警 Topic 使用独立共享订阅。<span>优先进入 P0/P1 通道，不与普通遥测争抢消费者。</span></div></div>
+              <div class="rule-item"><i></i><div>Topic 只表达路由，不承载业务字段。<span>VIN、采样值、时间等放在 payload 中，避免 Topic 爆炸。</span></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-stream" data-title="MQTT 消息流">
+          <div class="page-head">
+            <div>
+              <h1>MQTT 消息流</h1>
+              <p>观察上行消息、QoS、接收时间和去重状态；暂停模拟不会中断已有消息。</p>
+            </div>
+            <div class="page-actions">
+              <button class="button button-secondary" type="button" id="injectDuplicate">注入重复消息</button>
+              <button class="button button-primary" type="button" data-toggle-sim>暂停模拟</button>
+            </div>
+          </div>
+
+          <div class="data-cards">
+            <article class="data-card"><div class="data-card-label">今日消息</div><div class="data-card-value" id="streamTotal">12,486</div><div class="data-card-note">接收总数 · 去重前</div></article>
+            <article class="data-card"><div class="data-card-label">有效消息</div><div class="data-card-value" id="streamAccepted">12,449</div><div class="data-card-note">进入解析与归档</div></article>
+            <article class="data-card"><div class="data-card-label">重复拦截</div><div class="data-card-value" id="streamDeduped">37</div><div class="data-card-note">message_id 幂等命中</div></article>
+          </div>
+
+          <article class="card table-card" style="margin-top:17px">
+            <div class="table-tools">
+              <label class="search-box">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input type="search" id="streamSearch" placeholder="搜索 Topic、vehicle_id 或 message_id" aria-label="搜索消息">
+              </label>
+              <button class="filter-chip is-active" type="button" data-stream-filter="all">全部</button>
+              <button class="filter-chip" type="button" data-stream-filter="telemetry">Telemetry</button>
+              <button class="filter-chip" type="button" data-stream-filter="event">Event</button>
+              <button class="filter-chip" type="button" data-stream-filter="alarm">Alarm</button>
+              <button class="filter-chip" type="button" data-stream-filter="cmd_reply">Reply</button>
+            </div>
+            <div class="message-feed" id="messageFeed"></div>
+          </article>
+        </section>
+
+        <section class="view" id="view-alerts" data-title="告警优先通道">
+          <div class="page-head">
+            <div>
+              <h1>告警优先通道</h1>
+              <p>P0/P1 告警独立排队，优先消费；重复上报按车辆、类型和来源去重。</p>
+            </div>
+            <button class="button button-primary" type="button" data-inject-alert>＋ 注入演示告警</button>
+          </div>
+
+          <div class="alert-lanes">
+            <article class="alert-lane p0"><div class="alert-lane-head"><span>P0 · 安全</span><span>立即处理</span></div><strong id="p0Count">1</strong><div class="card-caption" style="margin-top:5px">热失控、碰撞、高压安全</div></article>
+            <article class="alert-lane p1"><div class="alert-lane-head"><span>P1 · 高优先级</span><span>5 分钟内</span></div><strong id="p1Count">1</strong><div class="card-caption" style="margin-top:5px">电池压差、绝缘、动力受限</div></article>
+            <article class="alert-lane p2"><div class="alert-lane-head"><span>P2 · 运营</span><span>常规队列</span></div><strong id="p2Count">0</strong><div class="card-caption" style="margin-top:5px">通信异常、配置错误</div></article>
+          </div>
+
+          <article class="card table-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">告警队列</h2>
+                <p class="card-caption">按优先级和首次发生时间排序</p>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>优先级</th><th>车辆</th><th>告警</th><th>来源</th><th>首次发生</th><th>重复</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="alertTableBody"></tbody>
+            </table>
+          </article>
+        </section>
+
+        <section class="view" id="view-offline" data-title="离线与补传">
+          <div class="page-head">
+            <div>
+              <h1>离线缓存与补传</h1>
+              <p>模拟蜂窝网络中断、本地队列增长、重连后的优先级补传和幂等接收。</p>
+            </div>
+            <button class="button button-primary" type="button" id="replaySelected">模拟重连并补传</button>
+          </div>
+
+          <div class="offline-hero">
+            <article class="card offline-flow">
+              <h2 class="card-title">T-Box 断网恢复流程</h2>
+              <p class="card-caption">本地持久化原始消息与原始采样时间，重连后按优先级补传。</p>
+              <div class="flow-steps">
+                <div class="flow-step"><span class="flow-step-number">01</span><strong>连接中断</strong><span>检测 MQTT Keepalive / 网络状态</span></div>
+                <div class="flow-step"><span class="flow-step-number">02</span><strong>写入缓存</strong><span>alarm → fault → event → telemetry</span></div>
+                <div class="flow-step"><span class="flow-step-number">03</span><strong>恢复连接</strong><span>重新认证并请求未确认消息</span></div>
+                <div class="flow-step"><span class="flow-step-number">04</span><strong>优先补传</strong><span>保留 sample_ts，由云端去重及归档</span></div>
+              </div>
+            </article>
+
+            <article class="card offline-control">
+              <h2 class="card-title">断网控制</h2>
+              <div class="field" style="margin-top:14px">
+                <label for="offlineVehicle">选择虚拟车辆</label>
+                <select class="select" id="offlineVehicle"></select>
+              </div>
+              <div class="buffer-meter">
+                <div class="buffer-top"><span>本地待补传消息</span><strong id="bufferCount">0 条</strong></div>
+                <div class="buffer-track"><span id="bufferFill"></span></div>
+                <div class="buffer-note" id="bufferNote">等待车辆状态变化</div>
+              </div>
+              <button class="button button-secondary" type="button" id="toggleOffline" style="width:100%">切换离线状态</button>
+            </article>
+          </div>
+
+          <article class="card table-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">补传队列</h2>
+                <p class="card-caption">缓存大小可在模拟运行中实时增长</p>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>车辆</th><th>连接状态</th><th>本地缓存</th><th>最早消息</th><th>最后尝试</th><th>补传状态</th><th>操作</th></tr></thead>
+              <tbody id="offlineTableBody"></tbody>
+            </table>
+          </article>
+        </section>
+
+        <section class="view" id="view-commands" data-title="指令与回执">
+          <div class="page-head">
+            <div>
+              <h1>指令与回执</h1>
+              <p>MQTT PUBACK 只代表消息到达 Broker；业务执行结果必须由车辆独立回执确认。</p>
+            </div>
+            <span class="status status-info">command_id 幂等</span>
+          </div>
+
+          <div class="command-grid">
+            <article class="card form-card">
+              <h2 class="card-title">下发远程指令</h2>
+              <p class="card-caption" style="margin-bottom:17px">离线车辆会进入超时，不会因为 Broker PUBACK 而显示成功。</p>
+              <div class="field">
+                <label for="commandVehicle">目标车辆</label>
+                <select class="select" id="commandVehicle"></select>
+              </div>
+              <div class="field">
+                <label for="commandType">指令类型</label>
+                <select class="select" id="commandType">
+                  <option value="request_shadow">刷新 Vehicle Shadow</option>
+                  <option value="diagnostics">请求诊断快照</option>
+                  <option value="set_telemetry_interval">更新上报周期</option>
+                  <option value="open_charge_port">打开充电口</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="commandParam">参数</label>
+                <input class="input" id="commandParam" value="1s" aria-label="指令参数">
+              </div>
+              <button class="button button-primary" type="button" id="sendCommand" style="width:100%">发布指令</button>
+            </article>
+
+            <article class="card command-history">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">指令生命周期</h2>
+                  <p class="card-caption">PUBLISHED → PUBACK → EXECUTED 或 TIMEOUT</p>
+                </div>
+              </div>
+              <div id="commandList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-shadow" data-title="Vehicle Shadow">
+          <div class="page-head">
+            <div>
+              <h1>Vehicle Shadow</h1>
+              <p>保存车辆最后上报状态与云端期望配置；历史仍进入数据平台，Shadow 只回答“现在是什么”。</p>
+            </div>
+            <span class="status status-good" id="shadowSyncState">SYNCED</span>
+          </div>
+
+          <div class="shadow-grid">
+            <article class="card shadow-hero">
+              <div class="shadow-vehicle">
+                <div class="shadow-vehicle-icon">
+                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 15h18M5 15l2-6h10l2 6"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+                </div>
+                <div>
+                  <h2 id="shadowVehicleTitle">veh_1001</h2>
+                  <p id="shadowVehicleMeta">Aurora X · LSV...4821 · tbox-sim-1001</p>
+                </div>
+                <select class="select" id="shadowVehicle" style="width:150px;margin-left:auto"></select>
+              </div>
+              <div class="reported-grid">
+                <div class="reported-item"><span>在线状态</span><strong id="shadowOnline">ONLINE</strong></div>
+                <div class="reported-item"><span>SOC</span><strong id="shadowSoc">73%</strong></div>
+                <div class="reported-item"><span>车速</span><strong id="shadowSpeed">82 km/h</strong></div>
+                <div class="reported-item"><span>Shadow 版本</span><strong id="shadowVersion">v18</strong></div>
+              </div>
+              <pre class="shadow-json"><code><span class="key">"state"</span>: {
+  <span class="key">"reported"</span>: {
+    <span class="key">"online"</span>: <span class="value" id="jsonOnline">true</span>,
+    <span class="key">"soc_pct"</span>: <span class="value" id="jsonSoc">73</span>,
+    <span class="key">"speed_kph"</span>: <span class="value" id="jsonSpeed">82</span>,
+    <span class="key">"telemetry_interval"</span>: <span class="value">"1s"</span>
+  },
+  <span class="key">"desired"</span>: {
+    <span class="key">"telemetry_interval"</span>: <span class="value" id="jsonDesiredInterval">"1s"</span>,
+    <span class="key">"alert_threshold_c"</span>: <span class="value" id="jsonDesiredTemp">55</span>,
+    <span class="key">"config_version"</span>: <span class="value" id="jsonConfigVersion">"v18"</span>
+  },
+  <span class="key">"metadata"</span>: {
+    <span class="key">"last_reported_at"</span>: <span class="value" id="jsonLastReported">"刚刚"</span>
+  }
+}</code></pre>
+            </article>
+
+            <article class="card form-card">
+              <h2 class="card-title">Desired 配置</h2>
+              <p class="card-caption" style="margin-bottom:17px">应用后下发 update_shadow，收到回执才转为 reported。</p>
+              <div class="field">
+                <label for="shadowInterval">遥测上报周期</label>
+                <select class="select" id="shadowInterval">
+                  <option value="1s">每 1 秒</option>
+                  <option value="5s">每 5 秒</option>
+                  <option value="10s">每 10 秒</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shadowTemp">电池温度告警阈值</label>
+                <input class="input" id="shadowTemp" type="number" value="55" min="35" max="70">
+              </div>
+              <div class="toggle-row"><span>优先上报报警</span><button class="toggle on" type="button" data-toggle aria-label="优先上报报警"></button></div>
+              <div class="toggle-row"><span>允许离线补传</span><button class="toggle on" type="button" data-toggle aria-label="允许离线补传"></button></div>
+              <div class="toggle-row"><span>允许远程诊断</span><button class="toggle on" type="button" data-toggle aria-label="允许远程诊断"></button></div>
+              <button class="button button-primary" type="button" id="applyShadow" style="width:100%;margin-top:14px">下发 Desired 配置</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-archive" data-title="原始消息归档">
+          <div class="page-head">
+            <div>
+              <h1>原始消息归档</h1>
+              <p>每条有效上行消息先保留原始 payload，再进入解析、标准化和业务存储。</p>
+            </div>
+            <button class="button button-secondary" type="button" id="exportArchive">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              导出 JSONL
+            </button>
+          </div>
+
+          <div class="data-cards">
+            <article class="data-card"><div class="data-card-label">归档策略</div><div class="data-card-value" style="font-size:16px">Raw First</div><div class="data-card-note">先落不可变原始层</div></article>
+            <article class="data-card"><div class="data-card-label">存储目标</div><div class="data-card-value" style="font-size:16px">MinIO / S3</div><div class="data-card-note">按日期 / 车辆 / 类型分区</div></article>
+            <article class="data-card"><div class="data-card-label">重放能力</div><div class="data-card-value" style="font-size:16px">确定性</div><div class="data-card-note">schema + message_id + sha256</div></article>
+          </div>
+
+          <article class="card table-card" style="margin-top:17px">
+            <div class="table-tools">
+              <label class="search-box">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input type="search" id="archiveSearch" placeholder="搜索归档消息" aria-label="搜索归档">
+              </label>
+              <button class="filter-chip is-active" type="button" data-archive-filter="all">全部</button>
+              <button class="filter-chip" type="button" data-archive-filter="telemetry">Telemetry</button>
+              <button class="filter-chip" type="button" data-archive-filter="alarm">Alarm</button>
+              <button class="filter-chip" type="button" data-archive-filter="event">Event</button>
+              <button class="filter-chip" type="button" data-archive-filter="cmd_reply">Reply</button>
+            </div>
+            <table>
+              <thead><tr><th>接收时间</th><th>Message ID</th><th>车辆</th><th>Topic</th><th>QoS</th><th>大小</th><th>状态</th></tr></thead>
+              <tbody id="archiveTableBody"></tbody>
+            </table>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="详情面板">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker" id="drawerKicker">Message detail</span>
+        <h2 id="drawerTitle">mqtt message</h2>
+      </div>
+      <button class="close-button" id="drawerClose" type="button" aria-label="关闭详情">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="drawerContent"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="registerModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-kicker">Device provisioning</span>
+          <h2 id="registerTitle">注册虚拟车辆</h2>
+        </div>
+        <button class="close-button" type="button" data-close-modal aria-label="关闭注册对话框">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label for="registerDevice">Device ID</label>
+        <input class="input" id="registerDevice" value="tbox-sim-1009">
+      </div>
+      <div class="field">
+        <label for="registerVin">VIN</label>
+        <input class="input" id="registerVin" value="LSVAA2A09R0009009">
+      </div>
+      <div class="field">
+        <label for="registerModel">车型</label>
+        <select class="select" id="registerModel">
+          <option>Aurora X</option>
+          <option>Aurora S</option>
+          <option>Nova Touring</option>
+        </select>
+      </div>
+      <div class="acl-result allow">将为设备签发模拟证书、绑定 vehicle_id，并自动生成仅限自身 Topic 的 ACL。</div>
+      <div class="modal-actions">
+        <button class="button button-secondary" type="button" data-close-modal>取消</button>
+        <button class="button button-primary" type="button" id="confirmRegister">注册并连接</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    const views = {
+      overview: "运行总览",
+      devices: "设备与车辆",
+      topics: "Topic 与 ACL",
+      stream: "MQTT 消息流",
+      alerts: "告警优先通道",
+      offline: "离线与补传",
+      commands: "指令与回执",
+      shadow: "Vehicle Shadow",
+      archive: "原始消息归档"
+    };
+
+    const vehicleSeed = [
+      { id: "veh_1001", device: "tbox-sim-1001", vin: "LSVAA2A01R0004821", model: "Aurora X", online: true, state: "moving", soc: 73, speed: 82, temp: 31.2, buffer: 0, x: 38, y: 40, version: "v18", policy: "1s", lastSeen: "刚刚", alert: false },
+      { id: "veh_1002", device: "tbox-sim-1002", vin: "LSVAA2A02R0005127", model: "Aurora X", online: true, state: "moving", soc: 61, speed: 67, temp: 33.1, buffer: 0, x: 55, y: 56, version: "v18", policy: "1s", lastSeen: "4s", alert: false },
+      { id: "veh_1003", device: "tbox-sim-1003", vin: "LSVAA2A03R0006138", model: "Aurora S", online: true, state: "idle", soc: 88, speed: 0, temp: 29.4, buffer: 0, x: 74, y: 34, version: "v17", policy: "10s", lastSeen: "2s", alert: false },
+      { id: "veh_1004", device: "tbox-sim-1004", vin: "LSVAA2A04R0007331", model: "Nova Touring", online: true, state: "moving", soc: 38, speed: 94, temp: 41.8, buffer: 0, x: 66, y: 67, version: "v18", policy: "1s", lastSeen: "1s", alert: true },
+      { id: "veh_1005", device: "tbox-sim-1005", vin: "LSVAA2A05R0008144", model: "Aurora X", online: false, state: "offline", soc: 52, speed: 0, temp: 30.2, buffer: 84, x: 43, y: 74, version: "v17", policy: "5s", lastSeen: "12m", alert: false },
+      { id: "veh_1006", device: "tbox-sim-1006", vin: "LSVAA2A06R0009672", model: "Aurora S", online: true, state: "moving", soc: 79, speed: 53, temp: 28.7, buffer: 0, x: 24, y: 62, version: "v18", policy: "1s", lastSeen: "刚刚", alert: false },
+      { id: "veh_1007", device: "tbox-sim-1007", vin: "LSVAA2A07R0010283", model: "Nova Touring", online: true, state: "idle", soc: 44, speed: 0, temp: 35.5, buffer: 0, x: 82, y: 55, version: "v18", policy: "5s", lastSeen: "3s", alert: false },
+      { id: "veh_1008", device: "tbox-sim-1008", vin: "LSVAA2A08R0011765", model: "Aurora X", online: false, state: "offline", soc: 67, speed: 0, temp: 27.9, buffer: 126, x: 17, y: 28, version: "v16", policy: "10s", lastSeen: "28m", alert: false }
+    ];
+
+    let vehicles = structuredClone(vehicleSeed);
+    let messages = [];
+    let alerts = [
+      { id: "alarm_001", vehicleId: "veh_1004", level: "P0", type: "电池包温度快速上升", source: "BMS", time: "10:42:18", repeats: 3, state: "open" },
+      { id: "alarm_002", vehicleId: "veh_1007", level: "P1", type: "12V 蓄电池电压偏低", source: "VCU", time: "10:39:06", repeats: 1, state: "open" }
+    ];
+    let commands = [];
+    let events = [
+      { icon: "↗", tone: "", title: "veh_1002 重连并补传 42 条消息", detail: "MQTT session resumed · dedupe 0", time: "10:43" },
+      { icon: "!", tone: "danger", title: "veh_1004 触发 P0 电池高温告警", detail: "BMS → alarm lane → ingest", time: "10:42" },
+      { icon: "→", tone: "warn", title: "veh_1001 指令回执已收到", detail: "request_shadow · EXECUTED", time: "10:40" },
+      { icon: "✓", tone: "", title: "veh_1003 Shadow 配置同步完成", detail: "desired v18 = reported v18", time: "10:38" }
+    ];
+
+    let simulatorRunning = true;
+    let simulatorTimer = null;
+    let clockTimer = null;
+    let currentView = "overview";
+    let deviceFilter = "all";
+    let streamFilter = "all";
+    let archiveFilter = "all";
+    let metrics = {
+      totalMessages: 12486,
+      acceptedMessages: 12449,
+      deduped: 37,
+      rate: 42,
+      queue: 12
+    };
+    let selectedOfflineVehicle = vehicles.find((vehicle) => !vehicle.online)?.id || vehicles[0].id;
+    let selectedShadowVehicle = vehicles[0].id;
+    let latestMessage = null;
+
+    function maskVin(vin) {
+      return `${vin.slice(0, 7)}...${vin.slice(-4)}`;
+    }
+
+    function shortVehicle(vehicleId) {
+      return vehicleId.replace("veh_", "V");
+    }
+
+    function getVehicle(id) {
+      return vehicles.find((vehicle) => vehicle.id === id) || vehicles[0];
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString("zh-CN", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function randomBetween(min, max) {
+      return Math.round((Math.random() * (max - min) + min) * 10) / 10;
+    }
+
+    function makeMessageId() {
+      return `msg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      $("#toastRegion").appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("is-leaving");
+        setTimeout(() => toast.remove(), 180);
+      }, 2800);
+    }
+
+    function addEvent(icon, title, detail, tone = "") {
+      events.unshift({ icon, title, detail, tone, time: nowTime().slice(0, 5) });
+      events = events.slice(0, 8);
+      renderEvents();
+    }
+
+    function switchView(name) {
+      currentView = name;
+      $$(".nav-button").forEach((button) => button.classList.toggle("is-active", button.dataset.view === name));
+      $$(".view").forEach((view) => view.classList.toggle("is-active", view.id === `view-${name}`));
+      $("#breadcrumbCurrent").textContent = views[name];
+      $("#sidebar").classList.remove("is-open");
+      if (name === "devices") renderDevices();
+      if (name === "topics") populateSelectors();
+      if (name === "stream") renderMessageFeed();
+      if (name === "alerts") renderAlerts();
+      if (name === "offline") renderOffline();
+      if (name === "commands") renderCommands();
+      if (name === "shadow") renderShadow();
+      if (name === "archive") renderArchive();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $$(".nav-button").forEach((button) => {
+      button.addEventListener("click", () => switchView(button.dataset.view));
+    });
+    $$("[data-go]").forEach((button) => {
+      button.addEventListener("click", () => switchView(button.dataset.go));
+    });
+
+    $("#mobileMenu").addEventListener("click", () => $("#sidebar").classList.toggle("is-open"));
+
+    function populateSelectors() {
+      const options = vehicles.map((vehicle) => `<option value="${vehicle.id}">${vehicle.id} · ${maskVin(vehicle.vin)}</option>`).join("");
+      ["#aclVehicle", "#offlineVehicle", "#commandVehicle", "#shadowVehicle"].forEach((selector) => {
+        const element = $(selector);
+        if (!element) return;
+        const current = element.value;
+        element.innerHTML = options;
+        if (current && vehicles.some((vehicle) => vehicle.id === current)) element.value = current;
+      });
+      if ($("#offlineVehicle")) $("#offlineVehicle").value = selectedOfflineVehicle;
+      if ($("#shadowVehicle")) $("#shadowVehicle").value = selectedShadowVehicle;
+    }
+
+    function renderOverview() {
+      const online = vehicles.filter((vehicle) => vehicle.online).length;
+      const open = alerts.filter((alert) => alert.state === "open");
+      $("#totalVehicles").innerHTML = `${vehicles.length} <small>台</small>`;
+      $("#onlineVehiclesText").textContent = `${online} 在线`;
+      $("#sidebarVehicleCount").textContent = `${vehicles.length} vehicles`;
+      $("#brokerConnections").textContent = online;
+      $("#brokerRate").textContent = metrics.rate;
+      $("#brokerQueue").textContent = metrics.queue;
+      $("#messageCount").innerHTML = `${metrics.acceptedMessages.toLocaleString("en-US")} <small>条</small>`;
+      $("#dedupeCount").innerHTML = `${metrics.deduped} <small>条</small>`;
+      $("#openAlertCount").innerHTML = `${open.length} <small>条</small>`;
+      $("#alertNavBadge").textContent = open.length;
+      $("#registeredCount").textContent = vehicles.length;
+      $("#deviceOnlineCount").textContent = online;
+      $("#offlineVehicleCount").textContent = vehicles.length - online;
+      $("#streamTotal").textContent = metrics.totalMessages.toLocaleString("en-US");
+      $("#streamAccepted").textContent = metrics.acceptedMessages.toLocaleString("en-US");
+      $("#streamDeduped").textContent = metrics.deduped;
+      renderMap();
+      renderMiniStream();
+    }
+
+    function renderMap() {
+      $$(".map-marker", $("#fleetMap")).forEach((marker) => marker.remove());
+      vehicles.forEach((vehicle) => {
+        const marker = document.createElement("button");
+        marker.type = "button";
+        marker.className = `map-marker ${!vehicle.online ? "offline" : vehicle.alert ? "alert" : ""}`;
+        marker.style.left = `${vehicle.x}%`;
+        marker.style.top = `${vehicle.y}%`;
+        marker.textContent = shortVehicle(vehicle.id);
+        marker.title = `${vehicle.id} · ${vehicle.online ? "在线" : "离线"}`;
+        marker.addEventListener("click", () => openDeviceDrawer(vehicle.id));
+        $("#fleetMap").appendChild(marker);
+      });
+    }
+
+    function renderMiniStream() {
+      const latest = messages.slice(0, 7);
+      $("#miniStream").innerHTML = latest.length ? latest.map((message) => `
+        <div class="stream-message" data-message-id="${message.id}">
+          <span class="message-qos ${message.type === "alarm" ? "p0" : message.type === "fault" ? "p1" : ""}">Q${message.qos}</span>
+          <div>
+            <span class="message-topic">${message.topic}</span>
+            <span class="message-detail">${message.vehicleId} · ${message.summary}</span>
+          </div>
+          <span class="message-time">${message.receivedAt}</span>
+        </div>
+      `).join("") : '<div class="empty-state">等待虚拟车辆产生 MQTT 消息…</div>';
+    }
+
+    function renderEvents() {
+      $("#eventList").innerHTML = events.map((event) => `
+        <div class="event-item">
+          <span class="event-icon ${event.tone}">${event.icon}</span>
+          <div><strong>${event.title}</strong><span>${event.detail}</span></div>
+          <span class="event-time">${event.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderDevices() {
+      const query = $("#deviceSearch").value.trim().toLowerCase();
+      const rows = vehicles.filter((vehicle) => {
+        const matches = !query || `${vehicle.id} ${vehicle.device} ${vehicle.vin}`.toLowerCase().includes(query);
+        const filterMatch =
+          deviceFilter === "all" ||
+          (deviceFilter === "online" && vehicle.online) ||
+          (deviceFilter === "offline" && !vehicle.online) ||
+          (deviceFilter === "alert" && vehicle.alert);
+        return matches && filterMatch;
+      });
+      $("#deviceTableBody").innerHTML = rows.length ? rows.map((vehicle) => {
+        const status = !vehicle.online ? ["离线", "status-offline"] : vehicle.alert ? ["告警", "status-danger"] : ["在线", "status-good"];
+        return `
+          <tr data-device-id="${vehicle.id}">
+            <td><div class="vehicle-cell"><span class="vehicle-avatar">${shortVehicle(vehicle.id)}</span><div><strong>${vehicle.id}</strong><span>${vehicle.device}</span></div></div></td>
+            <td>${maskVin(vehicle.vin)}</td>
+            <td>${vehicle.online ? `mqtts · ${vehicle.lastSeen}` : "disconnected"}</td>
+            <td>valid · 218d</td>
+            <td>${vehicle.policy} · priority alarm</td>
+            <td>${vehicle.version}</td>
+            <td>${vehicle.buffer ? `${vehicle.buffer} 条` : "0 条"}</td>
+            <td><span class="status ${status[1]}">${status[0]}</span></td>
+          </tr>
+        `;
+      }).join("") : '<tr><td colspan="8" class="empty-state">没有匹配的设备</td></tr>';
+      renderOverview();
+    }
+
+    $("#deviceSearch").addEventListener("input", renderDevices);
+    $$("[data-device-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        deviceFilter = button.dataset.deviceFilter;
+        $$("[data-device-filter]").forEach((item) => item.classList.toggle("is-active", item === button));
+        renderDevices();
+      });
+    });
+    $("#deviceTableBody").addEventListener("click", (event) => {
+      const row = event.target.closest("[data-device-id]");
+      if (row) openDeviceDrawer(row.dataset.deviceId);
+    });
+
+    function messageSummary(type, vehicle) {
+      if (type === "telemetry") return `${vehicle.speed} km/h · SOC ${vehicle.soc}% · ${vehicle.temp}°C`;
+      if (type === "event") return `ignition ${Math.random() > 0.5 ? "ON" : "OFF"} · trip marker`;
+      if (type === "alarm") return `${vehicle.temp > 40 ? "BMS_TEMP_HIGH" : "LOW_VOLTAGE"} · P${vehicle.temp > 40 ? "0" : "1"}`;
+      if (type === "fault") return "P0A1F · battery management system";
+      if (type === "cmd_reply") return "command executed · ack";
+      return "status message";
+    }
+
+    function createMessage(vehicle, type = "telemetry", options = {}) {
+      const topicSuffix = type === "telemetry" ? "telemetry/1s" : type === "cmd_reply" ? "cmd_reply" : type;
+      const id = options.id || makeMessageId();
+      return {
+        id,
+        vehicleId: vehicle.id,
+        type,
+        topic: `v1/vehicles/${vehicle.id}/${topicSuffix}`,
+        qos: type === "alarm" || type === "fault" || type === "cmd_reply" ? 1 : options.qos ?? 1,
+        retained: false,
+        receivedAt: nowTime(),
+        summary: messageSummary(type, vehicle),
+        size: Math.floor(randomBetween(180, 860)),
+        priority: type === "alarm" ? "P0" : type === "fault" ? "P1" : "P2",
+        duplicate: Boolean(options.duplicate),
+        payload: {
+          schema: `vehicle.${type}.v1`,
+          message_id: id,
+          vehicle_id: vehicle.id,
+          device_id: vehicle.device,
+          sample_ts_ms: Date.now(),
+          sent_ts_ms: Date.now() + 48,
+          trigger: type === "telemetry" ? "periodic" : "event",
+          signals: type === "telemetry" ? {
+            "vehicle.speed_kph": vehicle.speed,
+            "battery.soc_pct": vehicle.soc,
+            "battery.temp_c": vehicle.temp,
+            "motor.rpm": Math.round(vehicle.speed * 72)
+          } : undefined,
+          event: type === "alarm" ? {
+            code: vehicle.temp > 40 ? "BMS_TEMP_HIGH" : "LOW_VOLTAGE",
+            level: "P0",
+            source: "BMS"
+          } : undefined,
+          quality: { can_lost_frames: 0, clock_synced: true }
+        }
+      };
+    }
+
+    function ingestMessage(message, options = {}) {
+      metrics.totalMessages += 1;
+      if (!options.replay && latestMessage && latestMessage.id === message.id) {
+        metrics.deduped += 1;
+        message.duplicate = true;
+        addEvent("×", `去重拦截 ${message.id.slice(0, 16)}`, `vehicle_id + message_id 幂等命中`, "warn");
+        showToast("消息被去重：message_id 已存在");
+        renderOverview();
+        renderMessageFeed();
+        return false;
+      }
+      metrics.acceptedMessages += 1;
+      messages.unshift(message);
+      messages = messages.slice(0, 120);
+      latestMessage = message;
+      if (message.type === "alarm") {
+        const existing = alerts.find((alert) => alert.vehicleId === message.vehicleId && alert.type.includes("温度") && alert.state === "open");
+        if (existing) {
+          existing.repeats += 1;
+        } else {
+          alerts.unshift({
+            id: `alarm_${String(alerts.length + 1).padStart(3, "0")}`,
+            vehicleId: message.vehicleId,
+            level: message.priority,
+            type: "电池包温度快速上升",
+            source: "BMS",
+            time: message.receivedAt,
+            repeats: 1,
+            state: "open"
+          });
+        }
+      }
+      renderOverview();
+      if (currentView === "stream") renderMessageFeed();
+      if (currentView === "archive") renderArchive();
+      if (currentView === "alerts") renderAlerts();
+      return true;
+    }
+
+    function tick() {
+      if (!simulatorRunning) return;
+      metrics.rate = Math.max(28, metrics.rate + Math.round(randomBetween(-4, 5)));
+      metrics.queue = Math.max(2, metrics.queue + Math.round(randomBetween(-2, 4)));
+      const online = vehicles.filter((vehicle) => vehicle.online);
+      vehicles.forEach((vehicle) => {
+        if (vehicle.online) {
+          vehicle.lastSeen = `${Math.floor(randomBetween(0, 4))}s`;
+          if (vehicle.state === "moving" && Math.random() > 0.3) {
+            vehicle.speed = Math.max(0, Math.min(126, Math.round(vehicle.speed + randomBetween(-5, 6))));
+            vehicle.soc = Math.max(8, Math.min(100, Math.round((vehicle.soc - 0.1) * 10) / 10));
+            vehicle.temp = Math.max(24, Math.min(48, Math.round((vehicle.temp + randomBetween(-0.3, 0.3)) * 10) / 10));
+          }
+        } else {
+          vehicle.buffer += Math.floor(randomBetween(4, 10));
+        }
+      });
+      if (online.length) {
+        const vehicle = online[Math.floor(Math.random() * online.length)];
+        const message = createMessage(vehicle, Math.random() > 0.9 ? "event" : "telemetry");
+        ingestMessage(message);
+      }
+      if (metrics.totalMessages % 9 === 0) {
+        addEvent("↗", `veh_${1000 + Math.floor(randomBetween(1, vehicles.length))} 批量遥测已接收`, "batch signals · schema vehicle.telemetry.v1", "");
+      }
+      if (currentView === "devices") renderDevices();
+      if (currentView === "offline") renderOffline();
+      if (currentView === "shadow") renderShadow();
+    }
+
+    function startSimulator() {
+      simulatorRunning = true;
+      clearInterval(simulatorTimer);
+      simulatorTimer = setInterval(tick, 2300);
+      $("#simStateText").textContent = "RUNNING";
+      $("#simToggleText").textContent = "暂停模拟";
+      $("#simToggleIcon").innerHTML = '<path d="M8 5v14M16 5v14"/>';
+      $$("[data-toggle-sim]").forEach((button) => button.textContent = "暂停模拟");
+    }
+
+    function pauseSimulator() {
+      simulatorRunning = false;
+      clearInterval(simulatorTimer);
+      $("#simStateText").textContent = "PAUSED";
+      $("#simToggleText").textContent = "继续模拟";
+      $("#simToggleIcon").innerHTML = '<path d="m8 5 11 7-11 7V5Z"/>';
+      $$("[data-toggle-sim]").forEach((button) => button.textContent = "继续模拟");
+      showToast("MQTT 模拟已暂停");
+    }
+
+    function toggleSimulator() {
+      if (simulatorRunning) pauseSimulator();
+      else {
+        startSimulator();
+        showToast("MQTT 模拟已恢复");
+      }
+    }
+
+    $("#simToggle").addEventListener("click", toggleSimulator);
+    $$("[data-toggle-sim]").forEach((button) => button.addEventListener("click", toggleSimulator));
+
+    function renderMessageFeed() {
+      const query = $("#streamSearch")?.value.trim().toLowerCase() || "";
+      const rows = messages.filter((message) => {
+        const filterMatch = streamFilter === "all" || message.type === streamFilter;
+        const queryMatch = !query || `${message.topic} ${message.vehicleId} ${message.id}`.toLowerCase().includes(query);
+        return filterMatch && queryMatch;
+      }).slice(0, 60);
+      $("#messageFeed").innerHTML = rows.length ? rows.map((message) => `
+        <div class="feed-row" data-message-id="${message.id}">
+          <span class="message-qos ${message.type === "alarm" ? "p0" : message.type === "fault" ? "p1" : ""}">Q${message.qos}</span>
+          <div>
+            <div class="feed-topic">${message.topic}</div>
+            <span class="feed-sub">${message.id} · ${message.summary}</span>
+          </div>
+          <span class="feed-size">${message.size} B</span>
+          <span class="feed-time">${message.receivedAt}</span>
+        </div>
+      `).join("") : '<div class="empty-state">当前筛选下暂无消息。恢复模拟或切换筛选。</div>';
+    }
+
+    $("#streamSearch").addEventListener("input", renderMessageFeed);
+    $$("[data-stream-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        streamFilter = button.dataset.streamFilter;
+        $$("[data-stream-filter]").forEach((item) => item.classList.toggle("is-active", item === button));
+        renderMessageFeed();
+      });
+    });
+    $("#messageFeed").addEventListener("click", (event) => {
+      const row = event.target.closest("[data-message-id]");
+      if (row) openMessageDrawer(row.dataset.messageId);
+    });
+    $("#miniStream").addEventListener("click", (event) => {
+      const row = event.target.closest("[data-message-id]");
+      if (row) openMessageDrawer(row.dataset.messageId);
+    });
+
+    $("#injectDuplicate").addEventListener("click", () => {
+      if (!latestMessage) {
+        showToast("暂无消息可重复，等待模拟产生消息");
+        return;
+      }
+      const duplicate = structuredClone(latestMessage);
+      duplicate.receivedAt = nowTime();
+      ingestMessage(duplicate);
+      if (currentView === "stream") renderMessageFeed();
+    });
+
+    function alertStatus(alert) {
+      if (alert.state === "resolved") return '<span class="status status-good">已解决</span>';
+      if (alert.state === "acked") return '<span class="status status-info">已确认</span>';
+      return `<span class="status ${alert.level === "P0" ? "status-danger" : "status-warn"}">待处理</span>`;
+    }
+
+    function renderAlerts() {
+      const open = alerts.filter((alert) => alert.state === "open");
+      $("#p0Count").textContent = open.filter((alert) => alert.level === "P0").length;
+      $("#p1Count").textContent = open.filter((alert) => alert.level === "P1").length;
+      $("#p2Count").textContent = open.filter((alert) => alert.level === "P2").length;
+      $("#alertNavBadge").textContent = open.length;
+      $("#openAlertCount").innerHTML = `${open.length} <small>条</small>`;
+      $("#alertTableBody").innerHTML = alerts.map((alert) => `
+        <tr>
+          <td><span class="status ${alert.level === "P0" ? "status-danger" : alert.level === "P1" ? "status-warn" : "status-info"}">${alert.level}</span></td>
+          <td class="vehicle-cell"><strong>${alert.vehicleId}</strong></td>
+          <td>${alert.type}</td>
+          <td>${alert.source}</td>
+          <td>${alert.time}</td>
+          <td>× ${alert.repeats}</td>
+          <td>${alertStatus(alert)}</td>
+          <td>
+            ${alert.state === "open" ? `<button class="button button-ghost" type="button" data-alert-action="ack" data-alert-id="${alert.id}">确认</button>` : ""}
+            ${alert.state !== "resolved" ? `<button class="button button-ghost" type="button" data-alert-action="resolve" data-alert-id="${alert.id}">解决</button>` : ""}
+          </td>
+        </tr>
+      `).join("") || '<tr><td colspan="8" class="empty-state">暂无告警</td></tr>';
+    }
+
+    $("#alertTableBody").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-alert-action]");
+      if (!button) return;
+      const alert = alerts.find((item) => item.id === button.dataset.alertId);
+      if (!alert) return;
+      alert.state = button.dataset.alertAction === "ack" ? "acked" : "resolved";
+      showToast(button.dataset.alertAction === "ack" ? "告警已确认并进入处理队列" : "告警已解决");
+      addEvent("✓", `${alert.id} 状态更新`, alert.state === "acked" ? "ACKED" : "RESOLVED", "");
+      renderAlerts();
+    });
+
+    $$("[data-inject-alert]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const vehicle = vehicles.find((item) => item.online) || vehicles[0];
+        vehicle.temp = 58.6;
+        vehicle.alert = true;
+        const message = createMessage(vehicle, "alarm");
+        ingestMessage(message);
+        addEvent("!", `${vehicle.id} 触发 P0 电池高温告警`, "alarm lane · priority consumer", "danger");
+        renderMap();
+        showToast("P0 告警已进入优先通道");
+      });
+    });
+
+    function renderOffline() {
+      const selected = getVehicle(selectedOfflineVehicle);
+      $("#offlineVehicle").value = selected.id;
+      $("#bufferCount").textContent = `${selected.buffer} 条`;
+      $("#bufferFill").style.width = `${Math.min(100, selected.buffer / 2)}%`;
+      $("#bufferNote").textContent = selected.online
+        ? (selected.buffer ? "已重连，等待补传任务完成" : "车辆在线，本地队列为空")
+        : "MQTT 已断开，消息写入本地持久化队列";
+      $("#toggleOffline").textContent = selected.online ? "模拟断网" : "重新连接";
+      $("#replaySelected").disabled = selected.online && !selected.buffer;
+      $("#offlineTableBody").innerHTML = vehicles.map((vehicle) => `
+        <tr data-offline-id="${vehicle.id}">
+          <td class="vehicle-cell"><strong>${vehicle.id}</strong></td>
+          <td><span class="status ${vehicle.online ? "status-good" : "status-offline"}">${vehicle.online ? "在线" : "离线"}</span></td>
+          <td><span class="mini-bar"><span style="width:${Math.min(100, vehicle.buffer / 2)}%"></span></span>${vehicle.buffer} 条</td>
+          <td>${vehicle.buffer ? "10:37:14" : "—"}</td>
+          <td>${vehicle.buffer ? "刚刚" : "—"}</td>
+          <td>${vehicle.buffer ? '<span class="status status-warn">待补传</span>' : '<span class="status status-good">已同步</span>'}</td>
+          <td><button class="button button-ghost" type="button" data-offline-toggle="${vehicle.id}">${vehicle.online ? "断网" : "重连"}</button></td>
+        </tr>
+      `).join("");
+    }
+
+    $("#offlineVehicle").addEventListener("change", (event) => {
+      selectedOfflineVehicle = event.target.value;
+      renderOffline();
+    });
+
+    function toggleVehicleConnection(vehicle) {
+      if (vehicle.online) {
+        vehicle.online = false;
+        vehicle.state = "offline";
+        vehicle.lastSeen = "now";
+        addEvent("↯", `${vehicle.id} MQTT 连接中断`, "offline buffer enabled", "warn");
+        showToast(`${vehicle.id} 已模拟断网，后续消息进入本地缓存`);
+      } else {
+        vehicle.online = true;
+        vehicle.state = vehicle.speed ? "moving" : "idle";
+        vehicle.lastSeen = "刚刚";
+        addEvent("↗", `${vehicle.id} MQTT 重连成功`, "session resumed · waiting replay", "");
+        showToast(`${vehicle.id} 已重新连接，准备补传 ${vehicle.buffer} 条消息`);
+      }
+      renderOverview();
+      renderOffline();
+      renderDevices();
+      renderMap();
+    }
+
+    $("#toggleOffline").addEventListener("click", () => {
+      const vehicle = getVehicle(selectedOfflineVehicle);
+      toggleVehicleConnection(vehicle);
+    });
+
+    $("#offlineTableBody").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-offline-toggle]");
+      if (button) {
+        const vehicle = getVehicle(button.dataset.offlineToggle);
+        selectedOfflineVehicle = vehicle.id;
+        toggleVehicleConnection(vehicle);
+        return;
+      }
+      const row = event.target.closest("[data-offline-id]");
+      if (row) {
+        selectedOfflineVehicle = row.dataset.offlineId;
+        renderOffline();
+      }
+    });
+
+    async function replaySelectedVehicle() {
+      const vehicle = getVehicle(selectedOfflineVehicle);
+      if (!vehicle.online) {
+        showToast("车辆仍处于离线状态，请先重新连接");
+        return;
+      }
+      const buffered = vehicle.buffer;
+      if (!buffered) {
+        showToast("当前车辆没有待补传消息");
+        return;
+      }
+      const button = $("#replaySelected");
+      button.disabled = true;
+      button.textContent = "补传中…";
+      for (let index = 0; index < Math.min(5, buffered); index += 1) {
+        await sleep(180);
+        const message = createMessage(vehicle, index === 0 ? "alarm" : "telemetry");
+        ingestMessage(message);
+      }
+      vehicle.buffer = Math.max(0, buffered - 42);
+      button.textContent = "模拟重连并补传";
+      button.disabled = !vehicle.buffer;
+      addEvent("↗", `${vehicle.id} 完成一轮补传`, `${Math.min(42, buffered)} 条 · 保留原始 sample_ts`, "");
+      showToast(`补传完成，剩余 ${vehicle.buffer} 条`);
+      renderOffline();
+      renderOverview();
+    }
+
+    $("#replaySelected").addEventListener("click", replaySelectedVehicle);
+
+    function commandLabel(type) {
+      return {
+        request_shadow: "刷新 Shadow",
+        diagnostics: "请求诊断快照",
+        set_telemetry_interval: "更新遥测周期",
+        open_charge_port: "打开充电口"
+      }[type] || type;
+    }
+
+    function renderCommands() {
+      $("#commandList").innerHTML = commands.length ? commands.map((command) => {
+        const tone = command.status === "EXECUTED" ? "status-good" : command.status === "TIMEOUT" ? "status-danger" : command.status === "PUBACK" ? "status-info" : "status-warn";
+        return `
+          <div class="command-item">
+            <span class="command-icon">${command.status === "EXECUTED" ? "✓" : command.status === "TIMEOUT" ? "!" : "→"}</span>
+            <div><strong>${commandLabel(command.type)} · ${command.vehicleId}</strong><span>${command.id} · PUBLISH → ${command.status}</span></div>
+            <div class="command-status"><span class="status ${tone}">${command.status}</span><time>${command.time}</time></div>
+          </div>
+        `;
+      }).join("") : '<div class="empty-state">尚未下发指令。左侧发布一条指令观察完整生命周期。</div>';
+    }
+
+    async function sendCommand() {
+      const vehicle = getVehicle($("#commandVehicle").value);
+      const type = $("#commandType").value;
+      const command = {
+        id: `cmd_${Date.now().toString(36)}`,
+        vehicleId: vehicle.id,
+        type,
+        param: $("#commandParam").value,
+        status: "PUBLISHED",
+        time: nowTime()
+      };
+      commands.unshift(command);
+      renderCommands();
+      const button = $("#sendCommand");
+      button.disabled = true;
+      button.textContent = "等待 Broker 确认…";
+      await sleep(550);
+      command.status = "PUBACK";
+      command.time = nowTime();
+      renderCommands();
+      await sleep(800);
+      if (vehicle.online) {
+        command.status = "EXECUTED";
+        command.time = nowTime();
+        addEvent("✓", `${vehicle.id} 指令执行完成`, `${type} · ${command.id}`, "");
+        showToast("车辆执行回执已收到：EXECUTED");
+      } else {
+        command.status = "TIMEOUT";
+        command.time = nowTime();
+        addEvent("!", `${vehicle.id} 指令回执超时`, `${type} · vehicle offline`, "danger");
+        showToast("Broker 已 PUBACK，但车辆离线，业务执行超时");
+      }
+      button.disabled = false;
+      button.textContent = "发布指令";
+      renderCommands();
+    }
+
+    $("#sendCommand").addEventListener("click", sendCommand);
+
+    function renderShadow() {
+      const vehicle = getVehicle(selectedShadowVehicle);
+      $("#shadowVehicle").value = vehicle.id;
+      $("#shadowVehicleTitle").textContent = vehicle.id;
+      $("#shadowVehicleMeta").textContent = `${vehicle.model} · ${maskVin(vehicle.vin)} · ${vehicle.device}`;
+      $("#shadowOnline").textContent = vehicle.online ? "ONLINE" : "OFFLINE";
+      $("#shadowSoc").textContent = `${vehicle.soc}%`;
+      $("#shadowSpeed").textContent = `${vehicle.speed} km/h`;
+      $("#shadowVersion").textContent = vehicle.version;
+      $("#jsonOnline").textContent = String(vehicle.online);
+      $("#jsonSoc").textContent = vehicle.soc;
+      $("#jsonSpeed").textContent = vehicle.speed;
+      $("#jsonLastReported").textContent = vehicle.lastSeen;
+      $("#shadowSyncState").textContent = vehicle.online ? "SYNCED" : "OFFLINE · DESIRED PENDING";
+      $("#shadowSyncState").className = `status ${vehicle.online ? "status-good" : "status-offline"}`;
+    }
+
+    $("#shadowVehicle").addEventListener("change", (event) => {
+      selectedShadowVehicle = event.target.value;
+      renderShadow();
+    });
+
+    $("#applyShadow").addEventListener("click", async () => {
+      const vehicle = getVehicle(selectedShadowVehicle);
+      const interval = $("#shadowInterval").value;
+      const temp = $("#shadowTemp").value;
+      $("#jsonDesiredInterval").textContent = `"${interval}"`;
+      $("#jsonDesiredTemp").textContent = temp;
+      $("#shadowSyncState").textContent = "DESIRED PENDING";
+      $("#shadowSyncState").className = "status status-warn";
+      showToast("Desired 配置已写入 Shadow，等待车辆回执");
+      await sleep(1200);
+      if (vehicle.online) {
+        vehicle.policy = interval;
+        vehicle.version = `v${Number(vehicle.version.slice(1)) + 1}`;
+        vehicle.temp = Number(temp) > vehicle.temp ? vehicle.temp : vehicle.temp;
+        $("#jsonConfigVersion").textContent = `"${vehicle.version}"`;
+        $("#shadowVersion").textContent = vehicle.version;
+        $("#shadowSyncState").textContent = "SYNCED";
+        $("#shadowSyncState").className = "status status-good";
+        addEvent("✓", `${vehicle.id} Shadow 配置已同步`, `desired ${vehicle.version} = reported ${vehicle.version}`, "");
+        showToast("车辆回执已收到，desired 转为 reported");
+      } else {
+        $("#shadowSyncState").textContent = "OFFLINE · DESIRED PENDING";
+        $("#shadowSyncState").className = "status status-offline";
+        addEvent("!", `${vehicle.id} Shadow 配置待下发`, "vehicle offline · desired pending", "warn");
+        showToast("车辆离线，配置保留为 desired pending");
+      }
+    });
+
+    $$("[data-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.classList.toggle("on");
+        showToast(`Shadow 选项已${button.classList.contains("on") ? "开启" : "关闭"}`);
+      });
+    });
+
+    function renderArchive() {
+      const query = $("#archiveSearch").value.trim().toLowerCase();
+      const rows = messages.filter((message) => {
+        const filterMatch = archiveFilter === "all" || message.type === archiveFilter;
+        const queryMatch = !query || `${message.topic} ${message.vehicleId} ${message.id} ${message.summary}`.toLowerCase().includes(query);
+        return filterMatch && queryMatch;
+      }).slice(0, 60);
+      $("#archiveTableBody").innerHTML = rows.length ? rows.map((message) => `
+        <tr data-message-id="${message.id}">
+          <td>${message.receivedAt}</td>
+          <td class="signal-code" style="font-family:ui-monospace,monospace">${message.id}</td>
+          <td>${message.vehicleId}</td>
+          <td>${message.topic}</td>
+          <td>Q${message.qos}</td>
+          <td>${message.size} B</td>
+          <td><span class="status ${message.duplicate ? "status-warn" : "status-good"}">${message.duplicate ? "已拦截" : "已归档"}</span></td>
+        </tr>
+      `).join("") : '<tr><td colspan="7" class="empty-state">暂无归档消息，恢复模拟以生成数据。</td></tr>';
+    }
+
+    $("#archiveSearch").addEventListener("input", renderArchive);
+    $$("[data-archive-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        archiveFilter = button.dataset.archiveFilter;
+        $$("[data-archive-filter]").forEach((item) => item.classList.toggle("is-active", item === button));
+        renderArchive();
+      });
+    });
+    $("#archiveTableBody").addEventListener("click", (event) => {
+      const row = event.target.closest("[data-message-id]");
+      if (row) openMessageDrawer(row.dataset.messageId);
+    });
+
+    $("#exportArchive").addEventListener("click", () => {
+      const content = messages.map((message) => JSON.stringify(message)).join("\n");
+      const blob = new Blob([content], { type: "application/x-ndjson" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "tsp-raw-messages.jsonl";
+      anchor.click();
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${messages.length} 条原始消息`);
+    });
+
+    function openDrawer(title, kicker, content) {
+      $("#drawerTitle").textContent = title;
+      $("#drawerKicker").textContent = kicker;
+      $("#drawerContent").innerHTML = content;
+      $("#drawerBackdrop").classList.add("is-open");
+      $("#drawer").classList.add("is-open");
+      $("#drawer").setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      $("#drawerBackdrop").classList.remove("is-open");
+      $("#drawer").classList.remove("is-open");
+      $("#drawer").setAttribute("aria-hidden", "true");
+    }
+
+    function openMessageDrawer(messageId) {
+      const message = messages.find((item) => item.id === messageId);
+      if (!message) return;
+      openDrawer(message.type.toUpperCase(), "MQTT raw message", `
+        <dl class="drawer-kv">
+          <dt>message_id</dt><dd>${message.id}</dd>
+          <dt>vehicle_id</dt><dd>${message.vehicleId}</dd>
+          <dt>topic</dt><dd>${message.topic}</dd>
+          <dt>QoS</dt><dd>${message.qos}</dd>
+          <dt>received_at</dt><dd>${message.receivedAt}</dd>
+          <dt>payload_size</dt><dd>${message.size} bytes</dd>
+          <dt>status</dt><dd>${message.duplicate ? "DEDUPED" : "ARCHIVED"}</dd>
+        </dl>
+        <pre class="json-lines">${JSON.stringify(message.payload, null, 2)}</pre>
+      `);
+    }
+
+    function openDeviceDrawer(vehicleId) {
+      const vehicle = getVehicle(vehicleId);
+      openDrawer(vehicle.id, "Vehicle / device binding", `
+        <dl class="drawer-kv">
+          <dt>device_id</dt><dd>${vehicle.device}</dd>
+          <dt>vehicle_id</dt><dd>${vehicle.id}</dd>
+          <dt>VIN</dt><dd>${vehicle.vin}</dd>
+          <dt>model</dt><dd>${vehicle.model}</dd>
+          <dt>connection</dt><dd>${vehicle.online ? "ONLINE · mqtts" : "OFFLINE"}</dd>
+          <dt>certificate</dt><dd>VALID · 218 days</dd>
+          <dt>policy</dt><dd>${vehicle.policy} telemetry · priority alarm</dd>
+          <dt>shadow</dt><dd>${vehicle.version}</dd>
+          <dt>local buffer</dt><dd>${vehicle.buffer} messages</dd>
+        </dl>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="button ${vehicle.online ? "button-danger" : "button-primary"}" type="button" data-drawer-connection="${vehicle.id}" style="flex:1">${vehicle.online ? "模拟断网" : "重新连接"}</button>
+          <button class="button button-secondary" type="button" data-drawer-shadow="${vehicle.id}" style="flex:1">查看 Shadow</button>
+        </div>
+        <div class="rule-item" style="margin-top:18px"><i></i><div>ACL：仅允许发布 v1/vehicles/${vehicle.id}/# 下的设备上行 Topic。<span>命令 Topic 仅允许云端服务账号发布。</span></div></div>
+      `);
+    }
+
+    $("#drawerContent").addEventListener("click", (event) => {
+      const connection = event.target.closest("[data-drawer-connection]");
+      if (connection) {
+        toggleVehicleConnection(getVehicle(connection.dataset.drawerConnection));
+        closeDrawer();
+        return;
+      }
+      const shadow = event.target.closest("[data-drawer-shadow]");
+      if (shadow) {
+        selectedShadowVehicle = shadow.dataset.drawerShadow;
+        closeDrawer();
+        switchView("shadow");
+      }
+    });
+
+    $("#drawerClose").addEventListener("click", closeDrawer);
+    $("#drawerBackdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDrawer();
+        $("#registerModal").classList.remove("is-open");
+      }
+    });
+
+    $("#testAcl").addEventListener("click", () => {
+      const vehicle = getVehicle($("#aclVehicle").value);
+      const requested = $("#aclTopic").value;
+      const allowed = requested === "telemetry" || requested === "alarm";
+      const topicMap = {
+        telemetry: `v1/vehicles/${vehicle.id}/telemetry/1s`,
+        alarm: `v1/vehicles/${vehicle.id}/alarm`,
+        cmd: `v1/vehicles/${vehicle.id}/cmd`,
+        other: `v1/vehicles/veh_9999/telemetry/1s`,
+        broadcast: "v1/vehicles/all/alarm"
+      };
+      const topic = topicMap[requested];
+      const result = $("#aclResult");
+      result.className = `acl-result ${allowed ? "allow" : "deny"}`;
+      result.textContent = allowed
+        ? `PUBLISH ALLOWED\nclient=${vehicle.device}\ntopic=${topic}\nmatched_rule=device:self:uplink`
+        : `PUBLISH DENIED\nclient=${vehicle.device}\ntopic=${topic}\nreason=ACL: topic not owned by device`;
+      addEvent(allowed ? "✓" : "×", `ACL ${allowed ? "允许" : "拒绝"} ${vehicle.id}`, topic, allowed ? "" : "danger");
+      showToast(allowed ? "ACL 校验通过" : "ACL 已拒绝越权发布");
+    });
+
+    $("#themeToggle").addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      document.documentElement.dataset.theme = dark ? "light" : "dark";
+      $("#themeIcon").innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+        : '<path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/>';
+      showToast(dark ? "已切换至浅色主题" : "已切换至深色主题");
+    });
+
+    function openRegisterModal() {
+      $("#registerModal").classList.add("is-open");
+      setTimeout(() => $("#registerDevice").focus(), 50);
+    }
+
+    $("#openRegister").addEventListener("click", openRegisterModal);
+    $$("[data-close-modal]").forEach((button) => {
+      button.addEventListener("click", () => $("#registerModal").classList.remove("is-open"));
+    });
+    $("#registerModal").addEventListener("click", (event) => {
+      if (event.target === $("#registerModal")) $("#registerModal").classList.remove("is-open");
+    });
+
+    $("#confirmRegister").addEventListener("click", () => {
+      if (vehicles.length >= 10) {
+        showToast("演示环境最多注册 10 台虚拟车辆");
+        return;
+      }
+      const index = vehicles.length + 1;
+      const vehicle = {
+        id: `veh_${String(1000 + index)}`,
+        device: $("#registerDevice").value.trim() || `tbox-sim-${1000 + index}`,
+        vin: $("#registerVin").value.trim() || `LSVAA2A09R001${String(index).padStart(4, "0")}`,
+        model: $("#registerModel").value,
+        online: true,
+        state: "idle",
+        soc: Math.round(randomBetween(45, 92)),
+        speed: 0,
+        temp: Math.round(randomBetween(27, 35) * 10) / 10,
+        buffer: 0,
+        x: Math.round(randomBetween(18, 82)),
+        y: Math.round(randomBetween(22, 76)),
+        version: "v1",
+        policy: "5s",
+        lastSeen: "刚刚",
+        alert: false
+      };
+      vehicles.push(vehicle);
+      $("#registerModal").classList.remove("is-open");
+      populateSelectors();
+      renderOverview();
+      renderDevices();
+      renderOffline();
+      addEvent("＋", `${vehicle.id} 注册并连接成功`, `${vehicle.device} ↔ ${maskVin(vehicle.vin)}`, "");
+      showToast(`已注册 ${vehicle.id}，ACL 仅开放自身 Topic`);
+    });
+
+    $("#seedVehicle").addEventListener("click", () => {
+      vehicles = structuredClone(vehicleSeed);
+      selectedOfflineVehicle = vehicles.find((vehicle) => !vehicle.online).id;
+      selectedShadowVehicle = vehicles[0].id;
+      populateSelectors();
+      renderOverview();
+      renderDevices();
+      renderOffline();
+      renderShadow();
+      showToast("已恢复 8 台初始虚拟车辆");
+    });
+
+    function updateClock() {
+      const vehicle = vehicles[Math.floor(Math.random() * vehicles.length)];
+      if (vehicle.online && Math.random() > 0.65) vehicle.lastSeen = `${Math.floor(randomBetween(0, 4))}s`;
+      if (currentView === "devices") {
+        const query = $("#deviceSearch").value.trim();
+        if (!query) renderDevices();
+      }
+      if (currentView === "shadow") renderShadow();
+    }
+
+    function initialize() {
+      populateSelectors();
+      renderOverview();
+      renderEvents();
+      renderDevices();
+      renderOffline();
+      renderCommands();
+      renderShadow();
+      renderAlerts();
+      for (let index = 0; index < 12; index += 1) {
+        const vehicle = vehicles[index % vehicles.length];
+        const message = createMessage(vehicle, index % 6 === 0 ? "event" : "telemetry");
+        message.receivedAt = `10:${String(41 - Math.floor(index / 3)).padStart(2, "0")}:${String(58 - index * 3).padStart(2, "0")}`;
+        messages.push(message);
+      }
+      latestMessage = messages[0];
+      renderMiniStream();
+      renderMessageFeed();
+      renderArchive();
+      startSimulator();
+      clockTimer = setInterval(updateClock, 3500);
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
