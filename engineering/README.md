@@ -41,7 +41,7 @@
 
 ## 阶段与验收
 
-保留原阶段编号。E0 归算法中台，E1–E3 归车端运行平台，S0–S1 归 TSP。阶段合计 27 段，已完成 0 段。逐季安排见[路线执行表](../roadmap/ph01-路线图/智能电动车算法路线执行表.md)，跨平台项目 L 的验收见 [TSP S1](vehicle-telematics-platform/README.md)。
+保留原阶段编号。E0 归算法中台，E1–E3 归车端运行平台，S0–S1 归 TSP。阶段合计 27 段，已完成 0 段。逐季安排见[成长路线](../roadmap/ph01-路线图/智能电动车算法技术成长路线.md)的「同步建设」，跨平台项目 L 的验收见 [TSP S1](vehicle-telematics-platform/README.md)。
 
 ## ph01 建设范围
 
