@@ -1,9 +1,9 @@
-# 车辆数据平台（Vehicle Data Platform）
+# 数据中台
 
-> 单元 VDP · 承接 [vehicle-data](../../../vehicle-data/README.md) · 状态 **⬜ 0/4**（设计，无实现）
-> 上游 [公共规范](../../common/README.md) ｜ 下游 [模型平台](../vehicle-model-platform/README.md)、[应用平台](../vehicle-application-platform/README.md) ｜ 总图 [engineering](../../README.md)
+> 单元 VDP · 承接 [vehicle-data](../../vehicle-data/README.md) · 状态 **⬜ 0/4**（设计，无实现）
+> 上游 [公共规范](../common/README.md) ｜ 下游 [算法中台](../vehicle-algorithm-platform/README.md)、[AI 应用平台](../ai-application-platform/README.md) ｜ 总图 [engineering](../README.md)
 
-## 1. 一句话与边界
+## 1. 职责与边界
 
 一句话：把车上的原始信号变成**可训练、可追溯**的数据。
 
@@ -39,13 +39,14 @@ DTC 快照 ───────┘                                        ▼
                                                   服务层（API + SSO + 审计）
 ```
 
-## 4. 契约
+## 4. 输入与输出
 
 | 方向 | 契约 | 说明 |
 |---|---|---|
-| 输入 | 原始日志 / 文件 / 车端回流 | CAN 日志、BMS 导出、GPS 轨迹、DTC 快照 |
-| 输出 | `DatasetRef`、`FeatureRef` | 字段与版本规则见[公共规范 C1](../../common/README.md) |
-| 不生产 | `ModelRef`、`AnswerRef` | 训练在模型平台，回答在应用平台 |
+| 输入 | 原始日志、TSP 回流、诊断和复核记录 | CAN、BMS、GPS、DTC 等信号及关联标签 |
+| 输入 | 样本、标签与特征口径 | 算法中台定义，数据中台保留规则版本和原始来源 |
+| 输出 | `DatasetRef`、`FeatureRef` | 字段与版本规则见[公共规范 C1](../common/README.md) |
+| 不生产 | `ModelRef`、`AnswerRef` | 训练在算法中台，回答在 AI 应用平台 |
 
 ## 5. 阶段与验收
 
@@ -54,7 +55,7 @@ DTC 快照 ───────┘                                        ▼
 | **V0** | 样例与起停 | V0-1 一条命令起（复用 C0）· V0-2 CAN/BMS/GPS/DTC 各一份样例可查 · V0-3 信号数据字典（单位/频率/范围） | A |
 | **V1** | 信号接入 | V1-1 一份 CAN 日志 + DBC → 标准帧表 · V1-2 同一日志重放两次结果一致 · V1-3 DTC 与行程关联 | A |
 | **V2** | 时序湖 | V2-1 行程切片（点火 → 熄火）· V2-2 窗口/对齐/重采样可复现 · V2-3 删库后能从原始层重建 | A、C、D |
-| **V3** | 特征与数据服务 | V3-1 能耗特征集 · V3-2 故障数据集（含故障前窗口）· V3-3 `DatasetRef` / `FeatureRef` API + SSO + 审计 | C、D、L |
+| **V3** | 特征与数据服务 | V3-1 能耗特征集 · V3-2 以带来源的标签生成故障数据集（含故障前窗口与数据集版本）· V3-3 `DatasetRef` / `FeatureRef` API + SSO + 审计 | C、D、L |
 
 ## 6. 接入门户
 
@@ -62,8 +63,8 @@ DTC 快照 ───────┘                                        ▼
 |---|---|
 | 门户路由 | `/data/*` |
 | 子应用 | 独立构建，注册到门户的 `apps.json` |
-| 登录 / 登出 | 由[门户 P1](../portal-platform/README.md) 统一处理；本平台不实现登录页 |
-| `client_id` / 角色 | `vdp` / `data-viewer`、`data-operator`、`data-admin`（配置见[公共规范 C3](../../common/README.md)） |
+| 登录 / 登出 | 由[门户 P1](../unified-portal/README.md) 统一处理；本平台不实现登录页 |
+| `client_id` / 角色 | `vdp` / `data-viewer`、`data-operator`、`data-admin`（配置见[公共规范 C3](../common/README.md)） |
 | 服务账号 | `svc-vmp`（`dataset:read`、`feature:read`）、`svc-vap`（`feature:read`） |
 
 **依赖与适配（公共规范）**：
@@ -79,7 +80,9 @@ DTC 快照 ───────┘                                        ▼
 
 ## 7. 与相邻平台
 
-- **模型平台**：按 `DatasetRef` / `FeatureRef` 拉数据（服务账号），不直接读存储。
+- **TSP**：接收设备上报消息并转发回流事件；数据中台负责接入校验、信号标准化、存储和治理。
+- **算法中台**：提供数据与特征 API，按其样本、标签和特征口径加工与版本化。
+
 - **应用平台**：只读特征/指标；不写。
 - **协同系统**：接收 `TelemetryRef` 回流，落回时序层（后续段）。
 
@@ -102,7 +105,7 @@ DTC 快照 ───────┘                                        ▼
 - **依赖的隐形平台**：调度中心、元数据与治理、权限、可观测、FinOps。
 - **与本文最小版的差异**：多出采集、调度、治理、权限、成本五块；规模从 GB 到 PB。
 
-完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../../企业版参照.md)。
+完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
 
 ## 9. 状态
 

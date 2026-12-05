@@ -1,11 +1,11 @@
 # 统一门户（Web Shell）—— 微前端基座 + SSO 接入
 
 > 平台 Portal · **接入平台**（微前端基座 + SSO） · 状态 **⬜ 0/4**（设计，无实现）
-> 依赖 [公共规范](../../common/README.md)（IdP 与契约） ｜ 承载 [4 个业务平台](../) 与 [云边协同平台](../vehicle-system-platform/README.md) ｜ 总图 [engineering](../../README.md)
+> 依赖 [公共规范](../common/README.md)（IdP 与契约） ｜ 承载[车端运行](../vehicle-runtime-platform/README.md)、[数据中台](../vehicle-data-platform/README.md)、[算法中台](../vehicle-algorithm-platform/README.md)、[AI 应用](../ai-application-platform/README.md)和 [TSP](../vehicle-telematics-platform/README.md)的入口 ｜ 总图 [engineering](../README.md)
 
-## 1. 一句话与边界
+## 1. 职责与边界
 
-一句话：**一个入口、一次登录**，把 4 个平台和协同控制台拼成一个系统。
+一句话：**一个入口、一次登录**，统一承载 5 个平台与中台的入口。
 
 | 做 | 不做 |
 |---|---|
@@ -16,7 +16,7 @@
 
 ## 2. 为什么单独成平台
 
-4 个平台由不同季度建设、独立构建、独立部署；如果做成单体前端，任何一处改动都要整站发布。门户只做三件事：**壳、登录、注册表**，平台各自上线，互不阻塞。
+五个子应用按不同季度接入，各自构建和发布。门户维护微前端容器、登录与注册表。
 
 同时，SSO 只在壳里做一次：登录、会话、token、登出、401 全部由门户统一处理，平台不再各写一套登录页。
 
@@ -25,11 +25,11 @@
 ```text
 浏览器
   └─ portal（Vue 3 + qiankun 基座）
-       ├─ /data    → 数据平台子应用
-       ├─ /model   → 模型平台子应用
+       ├─ /data    → 数据中台子应用
+       ├─ /model   → 算法中台子应用
        ├─ /app     → AI 应用子应用
-       ├─ /edge    → 部署平台子应用
-       └─ /system  → 云边协同控制台
+       ├─ /edge    → 车端运行控制台
+       └─ /system  → TSP 控制台
   portal BFF ── OIDC ── Keycloak（common C3）
        └─ /api/* ── 各平台 API（服务端注入 token）
 ```
@@ -38,7 +38,7 @@
 
 | 方案 | 隔离 | 独立部署 | 学习成本 | 适用 |
 |---|---|---|---|---|
-| **qiankun**（推荐） | JS / CSS 沙箱 | 是 | 中 | 4 个子应用、独立发布 |
+| **qiankun**（推荐） | JS / CSS 沙箱 | 是 | 中 | 多个子应用独立发布 |
 | wujie | iframe 沙箱 | 是 | 低 | 技术栈杂、需要强隔离 |
 | Module Federation | 构建级共享 | 半 | 中高 | 同构栈、共享依赖多 |
 
@@ -52,17 +52,21 @@
 - **依赖的隐形平台**：IAM / 权限中心、API 网关、可观测、CI/CD。
 - **与本文最小版的差异**：多租户、应用市场、审批流、埋点、灰度发布；入口从 5 个到数百个。
 
-完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../../企业版参照.md)。
+完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
 
-## 4. 路由与子应用注册
+## 4. 输入与输出
+
+门户接收身份服务结果与子应用注册表，输出人员会话、按权限展示的菜单和控制台入口。
+
+### 路由与子应用注册
 
 | 路由 | 子应用 | 角色 |
 |---|---|---|
-| `/data/*` | 车辆数据平台 | `data-viewer` / `data-operator` / `data-admin` |
-| `/model/*` | 车辆模型平台 | `model-viewer` / `model-trainer` / `model-admin` |
-| `/app/*` | 车辆 AI 应用平台 | `app-user` / `app-operator` / `app-admin` |
-| `/edge/*` | 车端部署平台 | `edge-operator` / `edge-admin` |
-| `/system/*` | 云边协同控制台 | `sys-operator` / `sys-admin` |
+| `/data/*` | 数据中台 | `data-viewer` / `data-operator` / `data-admin` |
+| `/model/*` | 算法中台 | `model-viewer` / `model-trainer` / `model-admin` |
+| `/app/*` | AI 应用平台 | `app-user` / `app-operator` / `app-admin` |
+| `/edge/*` | 车端运行控制台 | `edge-operator` / `edge-admin` |
+| `/system/*` | TSP 控制台 | `sys-operator` / `sys-admin` |
 
 注册表 `apps.json`（基座构建时拉取，改注册表不用改基座代码）：
 
@@ -105,7 +109,7 @@ export async function unmount(props) {}
 
 ## 6. SSO 接入（P1）
 
-> IdP、realm、客户端、角色、审计在 [公共规范 C3](../../common/README.md)；这里只讲浏览器侧怎么接。
+> IdP、realm、客户端、角色、审计在 [公共规范 C3](../common/README.md)；这里只讲浏览器侧怎么接。
 
 1. 浏览器访问 `/`；BFF 检查会话 cookie，没有 → `/auth/login`。
 2. BFF 生成 `state` / `nonce` / PKCE，302 到 Keycloak `/authorize`。
@@ -139,14 +143,14 @@ export async function unmount(props) {}
 |---|---|---|---|
 | **P0** | 基座与路由 | P0-1 基座启动，菜单按角色显示 5 个入口 · P0-2 一个空子应用可挂载/卸载且无残留 · P0-3 新增子应用只改 `apps.json` | ⬜ |
 | **P1** | SSO 接入 | P1-1 登录 → 回调 → 会话建立 · P1-2 浏览器存储中无 token（只有 HttpOnly cookie）· P1-3 登出清会话并广播 · P1-4 401 带 `continue` 回登录 · P1-5 刷新由 BFF 完成，子应用无感 | ⬜ |
-| **P2** | 子应用接入 | P2-1 4 个平台子应用均可挂载 · P2-2 子应用独立发布、基座不重建 · P2-3 跨应用跳转不丢会话 · P2-4 样式互不污染 | ⬜ |
+| **P2** | 子应用接入 | P2-1 数据中台、算法中台、AI 应用平台和车端运行控制台 4 个子应用均可挂载 · P2-2 子应用独立发布、基座不重建 · P2-3 跨应用跳转不丢会话 · P2-4 样式互不污染 | ⬜ |
 | **P3** | 系统控制台 | P3-1 控制台展示下发/版本/健康 · P3-2 能触发一次回滚并留记录 · P3-3 仅 `sys-*` 角色可见可操作 | ⬜ |
 
 ## 10. 与相邻平台
 
 - **公共规范**：提供 IdP、客户端注册、角色与审计；门户不自己存用户。
-- **4 个平台**：提供子应用与 API；门户不碰业务数据。
-- **协同系统**：`/system` 控制台的数据来自它的账本与演练接口。
+- **数据中台、算法中台、AI 应用平台与车端运行控制台**：提供子应用与各自 API。
+- **TSP**：`/system` 控制台的数据来自它的账本与演练接口。
 - **外部**：Keycloak 是唯一登录页；门户不实现密码逻辑。
 
 ## 11. 状态

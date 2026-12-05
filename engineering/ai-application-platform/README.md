@@ -1,9 +1,9 @@
-# 车辆 AI 应用平台（Vehicle AI Application Platform）
+# AI 应用平台
 
-> 单元 VAP · 承接 [vehicle-ai](../../../vehicle-ai/README.md) · ph01 原名 **Vehicle AI Platform**（应用侧） · 状态 **⬜ 0/4**（设计，无实现）
-> 上游 [模型平台](../vehicle-model-platform/README.md)、[数据平台](../vehicle-data-platform/README.md) ｜ 用户与 [协同平台](../vehicle-system-platform/README.md) ｜ 总图 [engineering](../../README.md)
+> 单元 VAP · 承接 [vehicle-ai](../../vehicle-ai/README.md) · ph01 原名 **Vehicle AI Platform**（应用侧） · 状态 **⬜ 0/4**（设计，无实现）
+> 上游 [算法中台](../vehicle-algorithm-platform/README.md)、[数据中台](../vehicle-data-platform/README.md) ｜ 用户与 [TSP](../vehicle-telematics-platform/README.md) ｜ 总图 [engineering](../README.md)
 
-## 1. 一句话与边界
+## 1. 职责与边界
 
 一句话：**模型怎么用**——把知识、模型和工具编排成带证据的答案与动作。
 
@@ -14,6 +14,8 @@
 | 生成、证据、置信、负例处理 | 端侧运行时、量化、下发 |
 | Agent 工具调用、审批、审计 | 业务系统本身（工单/派单在外部） |
 
+应用面向电池健康趋势、电池异常告警、电机故障预警、续航预估、智能问诊和 Agent 等场景。当前阶段优先验收问诊、工具调用与项目 L 的跨平台集成。
+
 ## 2. 承接路线
 
 | 季度 · 项目 | 路线原句（节选） | 本平台接哪一段 |
@@ -21,7 +23,7 @@
 | Q8 · H | 「LLM、RAG、Agent、Embedding、多模态」；「车辆数据查询、车辆指标分析、异常检测模型调用、能耗模型调用、电池分析模型调用、DTC 知识检索、维修知识检索、车辆诊断报告、Agent 工具调用、权限控制、结果审计」 | A0–A3 全部 |
 | Q12 · L | 「AI Agent、车辆诊断 AI」 | A3 |
 
-> Q8 学习表里的 `Fine-tuning / MLOps / Evaluation` 拆开：模型侧进[模型平台](../vehicle-model-platform/README.md)的 M1–M3；本平台只用 `model:predict` 与评估结果。
+> Q8 学习表里的 `Fine-tuning / MLOps / Evaluation` 拆开：模型侧进[算法中台](../vehicle-algorithm-platform/README.md)的 M1–M3；本平台只用 `model:predict` 与评估结果。
 
 ## 3. 架构
 
@@ -31,16 +33,17 @@
 用户问题 ─▶ Agent（意图 / 工具）─▶ 检索 / 重排 ─▶ 生成（引用 / 置信）─▶ AnswerRef
                  │                                           ▲
                  ├──▶ 车辆数据查询（数据平台）──────────────────┤
-                 └──▶ 模型 predict（模型平台）──────────────────┘
+                 └──▶ 模型 predict（算法中台）──────────────────┘
 ```
 
-## 4. 契约
+## 4. 输入与输出
 
 | 方向 | 契约 | 说明 |
+| 输入 | 云端预测与车端结果 | 调用算法中台预测 API，按授权从数据中台读取车端结果与版本上下文 |
 |---|---|---|
 | 输入 | 文档/工单/图片、`ModelRef`（经 predict API） | 不直接持有模型文件 |
 | 输出 | `AnswerRef` | 必须有 `evidence[]`；无证据只能标「推测」 |
-| 调用 | 数据平台查询、模型平台 predict | 服务账号 + 用户上下文（审计用） |
+| 调用 | 数据平台查询、算法中台 predict | 服务账号 + 用户上下文（审计用） |
 
 ## 5. 阶段与验收
 
@@ -57,9 +60,9 @@
 |---|---|
 | 门户路由 | `/app/*` |
 | 子应用 | 独立构建，注册到门户的 `apps.json` |
-| 登录 / 登出 | 由[门户 P1](../portal-platform/README.md) 统一处理；本平台不实现登录页 |
-| `client_id` / 角色 | `vap` / `app-user`、`app-operator`、`app-admin`（配置见[公共规范 C3](../../common/README.md)） |
-| 服务账号 | 调模型平台用 `svc-vap`（`model:predict`）；无对外写入账号 |
+| 登录 / 登出 | 由[门户 P1](../unified-portal/README.md) 统一处理；本平台不实现登录页 |
+| `client_id` / 角色 | `vap` / `app-user`、`app-operator`、`app-admin`（配置见[公共规范 C3](../common/README.md)） |
+| 服务账号 | 调算法中台用 `svc-vap`（`model:predict`）；无对外写入账号 |
 
 **依赖与适配（公共规范）**：
 
@@ -67,16 +70,16 @@
 |---|---|
 | token 校验 | `aud=vap`、`exp`、`app-*` 角色 |
 | 契约 SDK | `AnswerRef` 读写，`evidence[]` 必填 |
-| 模型调用 | `svc-vap` 调模型平台 predict |
+| 模型调用 | `svc-vap` 调算法中台 predict |
 | 日志 / trace | OTel 导出，复用规范的 trace 格式 |
 
 > API 侧仍校验 `aud` 与角色；每次问答的 `sub` 写入 `AnswerRef` 供审计。
 
 ## 7. 与相邻平台
 
-- **模型平台**：只调 predict，不训练；评估结果用于选择模型版本。
-- **数据平台**：查询车辆/指标（只读）；不写数据。
-- **协同系统**：Agent 的诊断结论可作为 `TelemetryRef`/工单的输入（后续）。
+- **算法中台**：只调 predict，不训练；评估结果用于选择模型版本。
+- **数据中台**：查询车辆/指标（只读）；不写数据。
+- **TSP**：Agent 的诊断结论可作为 `TelemetryRef`/工单的输入（后续）。
 - **外部业务系统**：工单/派单通过工具调用，动作与结果在平台外。
 
 ## 8. 选型与自研边界
@@ -84,7 +87,7 @@
 | 层 | 集成 | 自研 |
 |---|---|---|
 | 索引 | pgvector / Qdrant | 切块规则、引用定位 |
-| 模型 | 云端 LLM API 或自托管推理（经模型平台） | 提示词、工具 schema |
+| 模型 | 云端 LLM API 或自托管推理（经算法中台） | 提示词、工具 schema |
 | 检索 | 关键词 + 向量 + 重排器 | 重排策略、实体链接 |
 | 评测 | 自建 100 题集 | 引用准确率/覆盖率/幻觉率口径 |
 
@@ -96,7 +99,7 @@
 - **依赖的隐形平台**：IAM（文档级 ACL）、可观测、LLM 网关。
 - **与本文最小版的差异**：多出 LLM 网关、Agent 运行时与沙箱、MCP / 技能生态、多租户、内容安全、可观测与成本治理。
 
-完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../../企业版参照.md)。
+完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
 
 ## 9. 状态
 
