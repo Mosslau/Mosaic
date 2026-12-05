@@ -1,7 +1,7 @@
 # 车联网中台（TSP）
 
 > 承接 Q11 · K 和 Q12 · L · S0–S1 · 状态 **⬜ 0/2 · 设计**
-> 上级 [平台工程](../README.md) ｜ [控制台原型](prototype/index.html)（演示数据：覆盖车云接入、指令与版本账本/灰度视图，按钮未接逻辑） ｜ 下游 [车端运行平台](../vehicle-runtime-platform/README.md)、[数据中台](../vehicle-data-platform/README.md)
+> 上级 [平台工程](../README.md) ｜ 下游 [车端运行平台](../vehicle-runtime-platform/README.md)、[数据中台](../vehicle-data-platform/README.md)
 
 ## 1. 职责与边界
 
@@ -125,7 +125,7 @@ downloaded ─▶ verified ─▶ activated ─▶ rolling_back ─▶ rolled_ba
 | 设备身份 | PKI / 证书（公共规范 C3） | 注册码、吊销与绑定 |
 | 可观测 | OTel、Prometheus | 下发成功率与回报时延口径 |
 
-原型阶段以 Postgres 账本、简单队列和脚本演练为初始选型，设备传输按能力选择 MQTT 或 HTTPS。
+初始实现以 Postgres 账本、简单队列和脚本演练为选型，设备传输按能力选择 MQTT 或 HTTPS。
 
 ## 9. 状态
 
@@ -133,5 +133,4 @@ downloaded ─▶ verified ─▶ activated ─▶ rolling_back ─▶ rolled_ba
 |---|---|
 | 段 | ⬜ 0/2 |
 | 代码 | 无 |
-| 原型 | [控制台原型](prototype/index.html)，演示数据；已含接入、消息、指令、版本账本与灰度视图，按钮与筛选未接逻辑 |
 | 下一步 | S0：冻结 `DeployRef` / `TelemetryRef`，跑通注册设备上报与账本查询 |

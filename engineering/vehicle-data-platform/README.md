@@ -1,6 +1,6 @@
 # 数据中台
 
-> 单元 VDP · 承接 [vehicle-data](../../vehicle-data/README.md) · 状态 **⬜ 0/4 · 设计** ｜ [原型](prototype/index.html)（演示数据，覆盖 V0–V2 视图）
+> 单元 VDP · 承接 [vehicle-data](../../vehicle-data/README.md) · 状态 **⬜ 0/4 · 设计**
 > 上游 [公共规范](../common/README.md) ｜ 下游 [算法中台](../vehicle-algorithm-platform/README.md)、[AI 应用平台](../ai-application-platform/README.md) ｜ 总图 [engineering](../README.md)
 
 ## 1. 职责与边界
@@ -118,5 +118,4 @@ CAN 日志 / DBC / BMS / GPS / DTC
 |---|---|
 | 段 | ⬜ 0/4 |
 | 代码 | 无 |
-| 原型 | [数据平台原型](prototype/index.html)，演示数据；覆盖总览 / 接入 / 处理任务 / 行程 / 质量 / 字典，V3 的特征集与数据集版本视图未实现 |
 | 下一步 | V0 样例数据 + V1 一份 CAN 日志跑通 |
