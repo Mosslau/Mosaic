@@ -120,9 +120,9 @@ Lattice
 
 ## 语言学习（[`languages/`](languages/)）
 
-独立仓：自带 VitePress 站点与构建脚本（[languages/website/](languages/website/)），文档只引用本目录，与车辆主线无交叉，可整体拆出。
+独立仓：自带 VitePress 站点与构建脚本（[languages/website/](languages/website/)），文档只引用本目录。
 
-三条路线：学（6 门语言 × 126 阶段）、析（语言设计解剖）、合（Tenet 语言与 3 个编译器，2405 项测试），外加一份[计算机经典书单](languages/books/CS计算机经典书籍集.md)。
+三条路线：学（6门语言）、析（语言设计解剖）、合（Tenet语言与编译器），外加一份[计算机经典书单](languages/books/CS计算机经典书籍集.md)。
 
 ## 路线文档（[`roadmap/`](roadmap/)）
 
