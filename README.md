@@ -16,17 +16,17 @@ Lattice
 
 按三年路线（36 个月 / 12 个季度）组织的工程目录。路线主文档：智能电动车算法技术成长路线，另有技术全景与路线图总览。
 
-| 能力块 | 目录 | 主题 | 对应季度 |
-|------|------|------|------|
-| 车辆数据 | vehicle-data | CAN、BMS、GPS、DTC、时序 | 第 1 季度 |
-| 数学基础 | mathematics | 线性代数、统计、概率、优化 | 第 1 季度 |
-| 机器学习 | machine-learning | 回归、分类、聚类、异常检测 | 第 2 季度 |
-| 车辆算法 | vehicle-algorithms | 驾驶行为、能耗、电池、诊断、健康 | 第 3–4、7 季度 |
-| 深度学习 | deep-learning | PyTorch、CNN、LSTM、TCN、Transformer | 第 5–6 季度 |
-| 车辆 AI | vehicle-ai | 时序 AI、多模态、Agent、评估 | 第 6、8 季度 |
-| 嵌入式与端侧 AI | embedded-ai | C++、Linux、ARM、ONNX、量化 | 第 9–10 季度 |
-| 汽车电子与架构 | automotive | CAN、AUTOSAR、ECU、整车架构 | 第 11 季度 |
-| 项目 | projects | A–K 验收物：时序、驾驶行为、能耗、诊断、电池、Agent、端侧 | 贯穿 |
+```text
+vehicle-data/         车辆数据 · CAN、BMS、GPS、DTC、时序 · 第 1 季度
+mathematics/          数学基础 · 线性代数、统计、概率、优化 · 第 1 季度
+machine-learning/     机器学习 · 回归、分类、聚类、异常检测 · 第 2 季度
+vehicle-algorithms/   车辆算法 · 驾驶行为、能耗、电池、诊断、健康 · 第 3–4、7 季度
+deep-learning/        深度学习 · PyTorch、CNN、LSTM、TCN、Transformer · 第 5–6 季度
+vehicle-ai/           车辆 AI · 时序 AI、多模态、Agent、评估 · 第 6、8 季度
+embedded-ai/          嵌入式与端侧 AI · C++、Linux、ARM、ONNX、量化 · 第 9–10 季度
+automotive/           汽车电子与架构 · CAN、AUTOSAR、ECU、整车架构 · 第 11 季度
+projects/             项目 · A–K 验收物：时序、驾驶行为、能耗、诊断、电池、Agent、端侧 · 贯穿
+```
 
 每个目录（含子目录）一篇 README，固定三节：学什么 / 产出 / 验收；跨能力块的项目统一放 projects。
 
@@ -48,7 +48,7 @@ Lattice
 ├── 本地规则引擎服务
 └── 本地缓存、断网续传与设备安全
 
-车联网中台 / TSP(vehicle-telematics-platform)
+车联网中台TSP(vehicle-telematics-platform)
 ├── 车辆资产与设备管理服务
 ├── MQTT / HTTPS 接入、上报消息解析与转发
 ├── 车辆状态与模型版本管理（下发目标、激活结果、实际运行版本）
