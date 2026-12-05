@@ -9,7 +9,7 @@
 | [统一门户](unified-portal/README.md) | 统一登录、会话、微前端导航和控制台入口 | P0–P3 |
 | [车端运行平台](vehicle-runtime-platform/README.md) | 采集与推理、端侧指标、OTA 验签和激活、本地回退 | Q9–Q12 · I、J、K、L · E1–E3 |
 | [车联网中台（TSP）](vehicle-telematics-platform/README.md) | 车云连接、车辆和设备管理、指令与诊断、OTA 编排、版本账本和数据转发 | Q11–Q12 · K、L · S0–S1 · [原型](vehicle-telematics-platform/prototype/index.html) |
-| [数据中台](vehicle-data-platform/README.md) | 数据接入与治理、样本标签、特征集、数据集与版本 | Q1、Q3、Q4、Q12 · A、C、D、L · V0–V3 · [原型](vehicle-data-platform/prototype/index.html) |
+| [数据中台](vehicle-data-platform/README.md) | 数据接入、消息总线与实时计算、质量与治理、样本标签、特征集、数据集与版本 | Q1、Q3、Q4、Q12 · A、C、D、L · V0–V3 · [原型](vehicle-data-platform/prototype/index.html) |
 | [算法中台](vehicle-algorithm-platform/README.md) | 训练和评估、模型仓库、转换量化、目标硬件验证、制包签名、发布审批和模型监控 | Q2–Q10 · B–H、J · M0–M4、E0 |
 | [AI 应用平台](ai-application-platform/README.md) | 消费数据和模型结果，提供预测、告警、问诊与 Agent | Q8、Q12 · H、L · A0–A3 |
 | [公共规范](common/README.md) | 环境与起停（C0）、契约（C1）、可观测与 CI（C2）、身份基础设施（C3） | C0–C3 |
@@ -56,7 +56,6 @@
 | R155 / R156 合规 | 个人路线不涉及量产认证 | 量产/出海合规 |
 | HA/DR、FinOps | 单机、单用户 | 生产化、成本核算 |
 | 语义本体 | 只需指标与实体，不需要本体推理 | 企业知识图谱 |
-| Flink / Spark 流批 | 项目 A/C/D 离线批处理足够 | 实时数据量上来 |
 | 企业知识引擎（合同/会议） | 项目 H 只需 DTC/维修知识 | 企业文档场景 |
 
 这些能力在企业里的形态见[企业版参照](企业版参照.md)；它们只作对照，不进入 27 段。
@@ -64,5 +63,5 @@
 ## 文档维护
 
 - 各能力的阶段与验收在对应 README 维护，跨平台契约统一在[公共规范](common/README.md)维护。
-- 完成状态需要日期和实测证据。界面原型用于验证交互与展示。
+- 完成状态需要日期和实测证据。界面原型用于验证交互与展示，页内标注「演示数据」，不计入完成度。
 - [企业版参照](企业版参照.md)记录企业形态与扩展能力。

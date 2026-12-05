@@ -1,6 +1,6 @@
 # AI 应用平台
 
-> 单元 VAP · 承接 [vehicle-ai](../../vehicle-ai/README.md) · ph01 原名 **Vehicle AI Platform**（应用侧） · 状态 **⬜ 0/4**（设计，无实现）
+> 单元 VAP · 承接 [vehicle-ai](../../vehicle-ai/README.md) · ph01 原名 **Vehicle AI Platform**（应用侧） · 状态 **⬜ 0/4 · 设计**
 > 上游 [算法中台](../vehicle-algorithm-platform/README.md)、[数据中台](../vehicle-data-platform/README.md) ｜ 用户与 [TSP](../vehicle-telematics-platform/README.md) ｜ 总图 [engineering](../README.md)
 
 ## 1. 职责与边界
@@ -39,8 +39,8 @@
 ## 4. 输入与输出
 
 | 方向 | 契约 | 说明 |
-| 输入 | 云端预测与车端结果 | 调用算法中台预测 API，按授权从数据中台读取车端结果与版本上下文 |
 |---|---|---|
+| 输入 | 云端预测、数据集/特征 | 调用算法中台预测 API；按授权从数据中台读取数据集、特征与版本上下文 |
 | 输入 | 文档/工单/图片、`ModelRef`（经 predict API） | 不直接持有模型文件 |
 | 输出 | `AnswerRef` | 必须有 `evidence[]`；无证据只能标「推测」 |
 | 调用 | 数据平台查询、算法中台 predict | 服务账号 + 用户上下文（审计用） |
@@ -62,7 +62,7 @@
 | 子应用 | 独立构建，注册到门户的 `apps.json` |
 | 登录 / 登出 | 由[门户 P1](../unified-portal/README.md) 统一处理；本平台不实现登录页 |
 | `client_id` / 角色 | `vap` / `app-user`、`app-operator`、`app-admin`（配置见[公共规范 C3](../common/README.md)） |
-| 服务账号 | 调算法中台用 `svc-vap`（`model:predict`）；无对外写入账号 |
+| 服务账号 | 调算法中台用 `svc-vap`（`model:predict`）；调数据中台用 `svc-vap`（`dataset:read`、`feature:read`，按授权）；无对外写入账号 |
 
 **依赖与适配（公共规范）**：
 
@@ -71,6 +71,7 @@
 | token 校验 | `aud=vap`、`exp`、`app-*` 角色 |
 | 契约 SDK | `AnswerRef` 读写，`evidence[]` 必填 |
 | 模型调用 | `svc-vap` 调算法中台 predict |
+| 数据查询 | `svc-vap` 以 `dataset:read`、`feature:read` 按授权读取 |
 | 日志 / trace | OTel 导出，复用规范的 trace 格式 |
 
 > API 侧仍校验 `aud` 与角色；每次问答的 `sub` 写入 `AnswerRef` 供审计。
@@ -78,7 +79,7 @@
 ## 7. 与相邻平台
 
 - **算法中台**：只调 predict，不训练；评估结果用于选择模型版本。
-- **数据中台**：查询车辆/指标（只读）；不写数据。
+- **数据中台**：按授权读取数据集与特征（只读）；不写数据。
 - **TSP**：Agent 的诊断结论可作为 `TelemetryRef`/工单的输入（后续）。
 - **外部业务系统**：工单/派单通过工具调用，动作与结果在平台外。
 
@@ -93,13 +94,7 @@
 
 ### 企业版参照
 
-- **看得见**：知识库管理（文档 / 权限 / 版本）、问答与引用、Agent 编排画布、评测报告、审计回放。
-- **组件**：文档解析（PDF / OCR）、检索（OpenSearch / Elasticsearch + Milvus / Qdrant / pgvector）、RAG 与 Agent 编排（LangGraph / Dify）、MCP / Agent Skills / 沙箱、LLM 网关（多模型路由、配额、成本）、内容安全、文档级 ACL、人工审批。
-- **组织**：业务方提场景；AI 平台团队供底座；评测集运营是专职角色。
-- **依赖的隐形平台**：IAM（文档级 ACL）、可观测、LLM 网关。
-- **与本文最小版的差异**：多出 LLM 网关、Agent 运行时与沙箱、MCP / 技能生态、多租户、内容安全、可观测与成本治理。
-
-完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
+企业形态与差距只在[企业版参照](../企业版参照.md)维护：§2.4 为本单元的企业对应，§3 为隐形平台，§5 为 27 段映射。
 
 ## 9. 状态
 

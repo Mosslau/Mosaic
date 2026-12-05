@@ -1,6 +1,6 @@
 # 公共规范（Platform Common）
 
-> 统一门户、两个业务平台和三个中台共享的工程规范 · 状态 **⬜ 0/4**（设计）
+> 统一门户、两个业务平台和三个中台共享的工程规范 · 状态 **⬜ 0/4 · 设计**
 > 上级 [平台工程](../README.md) ｜ 使用者 [门户](../unified-portal/README.md)、[车端运行平台](../vehicle-runtime-platform/README.md)、[TSP](../vehicle-telematics-platform/README.md)、[数据中台](../vehicle-data-platform/README.md)、[算法中台](../vehicle-algorithm-platform/README.md)、[AI 应用平台](../ai-application-platform/README.md)
 
 ## 1. 一句话与边界
@@ -53,7 +53,7 @@
 | 账号 | 调用方 | 被调方 | scope |
 |---|---|---|---|
 | `svc-vmp` | 算法中台 | 数据中台 | `dataset:read`、`feature:read` |
-| `svc-vap` | AI 应用平台 | 算法中台、数据中台 | 算法中台授予 `model:predict`；数据中台授予 `vehicle-results:read`，按授权读取车端结果 |
+| `svc-vap` | AI 应用平台 | 算法中台、数据中台 | 算法中台授予 `model:predict`；数据中台授予 `dataset:read`、`feature:read`（按授权，只读） |
 | `svc-vsys` | TSP | 算法中台、数据中台 | 算法中台授予 `package:read`、`model:read`；数据中台授予 `telemetry:write` |
 
 用 client credentials，密钥轮换；需要用户上下文的审计场景再做 token exchange（RFC 8693），MVP 不做。
@@ -115,13 +115,7 @@
 
 ### 企业版参照
 
-- **看得见**：开发者门户里的环境自助、流水线状态、trace 检索；统一登录与授权中心。
-- **组件**：K8s + Argo CD、Vault / KMS、Prometheus / Grafana / Loki / Jaeger、企业 IdP（Okta / Azure AD）。
-- **组织**：平台工程 / SRE / 安全合规。
-- **依赖的隐形平台**：本身就是隐形平台层（IAM、CI/CD、可观测、密钥）。
-- **与本文最小版的差异**：本规范只覆盖 compose、CI、IdP、trace 的最小闭环；企业版是独立的基础设施与治理体系。
-
-完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
+企业形态与差距只在[企业版参照](../企业版参照.md)维护：§2.7 为本单元的企业对应，§3 为隐形平台，§5 为 27 段映射。
 
 ## 8. 状态
 

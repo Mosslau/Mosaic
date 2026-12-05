@@ -1,6 +1,6 @@
 # 算法中台
 
-> 单元 VMP · 承接 [machine-learning](../../machine-learning/README.md)、[deep-learning](../../deep-learning/README.md)、[vehicle-algorithms](../../vehicle-algorithms/README.md) · 状态 **⬜ 0/6**（设计，无实现）
+> 单元 VMP · 承接 [machine-learning](../../machine-learning/README.md)、[deep-learning](../../deep-learning/README.md)、[vehicle-algorithms](../../vehicle-algorithms/README.md) · 状态 **⬜ 0/6 · 设计**
 > 上游 [数据中台](../vehicle-data-platform/README.md) ｜ 下游 [AI 应用平台](../ai-application-platform/README.md)、[车联网中台（TSP）](../vehicle-telematics-platform/README.md) ｜ 总图 [engineering](../README.md)
 
 ## 1. 职责与边界
@@ -115,13 +115,7 @@ DatasetRef / FeatureRef ─▶ 实验环境（配置 / 种子 / 数据版本）
 
 ### 企业版参照
 
-- **看得见**：实验对比、Notebook、流水线 DAG、模型卡、上线审批、监控大盘。
-- **组件**：实验追踪（MLflow / W&B）、流水线（Kubeflow / Argo）、训练调度（K8s + Volcano / Ray）、特征平台（Feast）、模型仓库（MLflow Registry / Harbor）、推理（KServe / Triton）、监控（Evidently / Prometheus）。
-- **组织**：算法团队提需求；平台团队供 GPU 配额、环境与发布通道；模型治理决定谁能上线、如何回滚。
-- **依赖的隐形平台**：调度中心、可观测、FinOps（GPU 成本）。
-- **与本文最小版的差异**：多出特征平台、GPU 多租户、配额计费、模型审批与合规。
-
-完整对照（隐形平台、非功能、27 段映射）见[企业版参照](../企业版参照.md)。
+企业形态与差距只在[企业版参照](../企业版参照.md)维护：§2.3 为本单元的企业对应，§3 为隐形平台，§5 为 27 段映射。
 
 ## 9. 状态
 
